@@ -1,5 +1,5 @@
 ---
-name: design-director
+name: Design Director
 description: Describe what this custom agent does and when to use it.
 tools: ['read', 'search', 'edit', 'execute']
 ---
