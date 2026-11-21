@@ -59,3 +59,27 @@
 ## Status of Decisions
 - **Confirmed:** Brand concept, Colors, Typography, Launch Pages, and Motion moments.
 - **Recommended (Awaiting Approval):** Specific grid measurements, specific motion intensity.
+
+## User-directed homepage refinement — 2026-11-21
+
+The user requested a smaller opening brand treatment, the official expanded logo in the header, a more distinctive navigator, clearer AVC resource grouping, more natural copy and more varied layouts. Gradients, glows and other effects are explicitly welcome when the result remains alive, sleek and professional. These directions supersede the earlier oversized-logo proposal. The implemented second preview uses directional lighting, original ribbon artwork and optional motion; final composition and draft copy remain under visual review. See docs/HOMEPAGE_AUDIT.md and docs/HOMEPAGE_HANDOFF.md.
+
+## Styling implementation — 2026-11-21
+
+The current composition is preserved through semantic tokens, Tailwind utilities in reusable React components, and colocated CSS Modules for complex artwork/motion. See [STYLING_ARCHITECTURE.md](STYLING_ARCHITECTURE.md) for ownership, exact breakpoints, migration verification, and limitations. These tokens name existing values; this refactor introduces no new visual approval decisions.
+
+## Product palettes and refinement — 2026-11-21
+
+The user approved distinct project identities:
+
+- **Speedbreak:** blurple `#555CFD`, hot pink `#F50170`, and dark purple background `#10003C`. The homepage chapter and dedicated route share these values, with blurple actions, pink editorial/status details, and purple artwork/surfaces.
+- **Advanced Vehicle Camera:** hot pink `#F50170` as the sole chromatic accent, with neutral dark surfaces. Its homepage article, dedicated route, resources, player controls, and navigation indicators inherit the same theme.
+- **Hydrogen Vehicle Physics:** retains the studio's existing blue palette and original tread artwork.
+
+`ProductTheme.module.css` scopes inherited semantic project tokens; `tokens.css` exposes them to Tailwind utilities. The exact brand colors are used in decorative/large treatments. Lighter text tints preserve contrast, and pink action backgrounds use `#C9005B` (white contrast 5.78:1) with `#DA0064` on hover (5.04:1). Speedbreak actions use the exact blurple (4.84:1 against white). Studio blue actions retain `#2A67FE` (4.70:1 against white) and darken on hover.
+
+The refinement retains local Big Shoulders Display and Bai Jamjuree. Sentence/display headings now use line heights of approximately 1.1–1.15 instead of tightly stacked sub-1 values. Short Speedbreak display headings remain uppercase; longer headings retain sentence case.
+
+Primary project actions are filled buttons with arrows and an underline on hover; in-page jumps and supporting resources use quieter, visibly underlined links. Hover transitions change colors rather than switching between gradient and solid backgrounds. Keyboard focus remains visibly outlined and motion preferences still suppress transitions/animations.
+
+Primary header navigation consistently opens project pages. “Our work” contains full project names plus “Who we are” and “Find us” anchors, all using body typography. A compact introduction using the user's supplied team description sits before Speedbreak. The former studio section is replaced by four icon-and-label contact/social links. The user confirmed the studio Discord destination also serves AVC support, so it can be used for “Join Discord” while support links retain their product labels. URLs live in `src/lib/studio-links.ts`.

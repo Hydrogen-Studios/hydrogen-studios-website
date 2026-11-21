@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  devIndicators: false,
   experimental: {
     agentFeedback: true,
   },
@@ -11,8 +11,8 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: {
       "*.css": {
+        // Preserve .module.css extensions so Next.js can scope their classes.
         loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
       },
     },
   },

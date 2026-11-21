@@ -1,0 +1,14 @@
+import DemoPlayer from "@/components/media/DemoPlayer";
+import { site } from "@/lib/site-config";
+import ProductShowcase from "./ProductShowcase";
+
+export default function AvcPreview() {
+  return (
+    <ProductShowcase id="avc" identifier="01 / CAMERA SYSTEM" title={site.products.avc.toUpperCase()}
+      description="A customizable, modular camera system for pawns. Drop it into your project, choose a camera profile, and tune its behavior in real time."
+      features={["Drag-and-drop integration", "Camera Profile Data Assets with real-time tuning", "Blueprint and C++ accessible camera controls"]}
+      href={site.routes.avc} cta="EXPLORE AVC">
+      <DemoPlayer />
+    </ProductShowcase>
+  );
+}

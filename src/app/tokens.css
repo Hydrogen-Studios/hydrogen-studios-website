@@ -1,0 +1,84 @@
+/* Existing palette and dimensions, named by role rather than by page. */
+@theme {
+  --container-page: 1440px;
+  --radius-button: .375rem;
+  --color-background: #090c12;
+  --color-foreground: #f1f4f9;
+  --color-breaker-blue: #2a67fe;
+  --color-accent: var(--color-breaker-blue);
+  --color-accent-hover: #1956df;
+  --color-footer: #070b12;
+  --color-dark-blue: #023455;
+  --color-muted: #a6b3c8;
+  --color-border: #2b3445;
+  --color-surface: #0f1725;
+  --color-surface-hero: #090e17;
+  --color-copy: #b9c6da;
+  --color-caption: #9eafc9;
+  --color-focus: #a7cbff;
+  --color-speedbreak-blurple: #555cfd;
+  --color-hot-pink: #f50170;
+  --color-speedbreak-background: #10003c;
+  --color-display-accent: #6998ff;
+  --text-xs--line-height: inherit;
+  --text-sm--line-height: inherit;
+  --text-base--line-height: inherit;
+  --text-detail: .8125rem;
+  --text-detail--line-height: inherit;
+  --text-body-sm: .9375rem;
+  --text-body-sm--line-height: inherit;
+  --text-label: .8125rem;
+  --text-label--line-height: 1.5;
+  --text-section: clamp(3.5rem, 6.2vw, 6.25rem);
+  --text-section--line-height: 1.05;
+  --text-product: clamp(2.75rem, 4.4vw, 4.5rem);
+  --text-product--line-height: 1.06;
+  --spacing-section: clamp(4.5rem, 8vw, 8rem);
+  --default-transition-timing-function: ease;
+  --breakpoint-compact: 375px;
+  --breakpoint-tablet: 760px;
+  --breakpoint-desktop: 1100px;
+  --breakpoint-wide: 1680px;
+}
+
+@theme inline {
+  --font-heading: var(--font-big-shoulders), sans-serif;
+  --font-body: var(--font-bai-jamjuree), sans-serif;
+  --font-sans: var(--font-bai-jamjuree), sans-serif;
+  --color-project-accent: var(--project-accent);
+  --color-project-text: var(--project-text);
+  --color-project-soft: var(--project-soft);
+  --color-project-border: var(--project-border);
+  --color-project-surface: var(--project-surface);
+}
+
+:root {
+  --page-gutter: 40px;
+  --scroll-offset: 106px;
+  --font-display: var(--font-big-shoulders), sans-serif;
+  --motion-fast: 200ms;
+  --glass-background: #0c1422f5;
+  --glass-tint: #101925a8;
+  --glass-blur: 16px;
+  --glass-edge-light: #edf6ff80;
+  --glass-edge-soft: #c4ddff24;
+  --glass-border: #dcecff14;
+  --glass-shadow: 0 12px 40px #0004, 0 2px 8px #0002;
+  --radius-header: 20px;
+  --project-accent: #6395ff;
+  --project-secondary: var(--color-breaker-blue);
+  --project-text: #c1d8ff;
+  --project-soft: #b4ceff;
+  --project-border: #344861;
+  --project-surface: #101c30;
+  --project-background: var(--color-background);
+  --project-action: var(--color-breaker-blue);
+  --project-action-hover: #1956df;
+}
+
+@media (min-width: 760px) {
+  :root { --page-gutter: 64px; --scroll-offset: 128px; }
+}
+@media (min-width: 1100px) {
+  :root { --page-gutter: 112px; }
+}

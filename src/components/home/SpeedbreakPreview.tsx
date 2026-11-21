@@ -1,0 +1,33 @@
+import Container from "@/components/layout/Container";
+import ActionLink from "@/components/ui/ActionLink";
+import ChapterLabel from "@/components/ui/ChapterLabel";
+import { site } from "@/lib/site-config";
+import styles from "./SpeedbreakPreview.module.css";
+
+export default function SpeedbreakPreview() {
+  return (
+    <section id="speedbreak" className={styles.section} aria-labelledby="speedbreak-title">
+      <Container className="relative z-1">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+          <ChapterLabel>HYDROGEN STUDIOS PRESENTS</ChapterLabel>
+          <p className="flex items-center gap-2.5 text-label tracking-widest text-muted">
+            <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />IN DEVELOPMENT
+          </p>
+        </div>
+        <div className="mt-12 desktop:mt-16">
+          <h2 id="speedbreak-title" className="text-[clamp(3.8rem,13vw,10rem)] leading-none tracking-[-.025em]">SPEEDBREAK</h2>
+          <p className="mt-5 text-body-sm tracking-[.16em] text-muted tablet:text-lg">WELCOME TO BLACKWATER</p>
+          <p className="mt-7 max-w-[460px] text-base text-copy">An open-world street-racing RPG where car culture meets a gritty crime story. Build your ride, earn your place in Blackwater&apos;s underground, and uncover the corruption beneath its streets.</p>
+          <ActionLink href={site.routes.speedbreak} tone="studio" className="mt-8 w-full tablet:w-auto">DISCOVER THE GAME</ActionLink>
+        </div>
+        <div className={styles.artwork}>
+          <p className="text-label text-muted">Artwork placeholder · Not a game screenshot</p>
+        </div>
+        <dl className="mt-12 flex flex-col gap-5 border-t border-border pt-6 text-label tablet:flex-row tablet:gap-10 desktop:mt-20">
+          <div><dt className="mb-1 tracking-widest text-muted">CURRENT VERSION</dt><dd className="wrap-anywhere text-copy">[CONFIRM CURRENT VERSION]</dd></div>
+          <div className="tablet:border-l tablet:border-border tablet:pl-10"><dt className="mb-1 tracking-widest text-muted">UP NEXT</dt><dd>ALPHA COMING SOON</dd></div>
+        </dl>
+      </Container>
+    </section>
+  );
+}

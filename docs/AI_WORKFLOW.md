@@ -1,24 +1,19 @@
 # AI Workflow - Hydrogen Studios Website
 
-## Overview
-This project uses a dual-agent workflow to ensure high-quality design and robust implementation. We alternate between a **Design Agent (Gemma)** and an **Implementation Agent (Qwen)**.
+## Current responsibilities
+The user has chosen Codex for creative direction and Gemma for implementation.
 
-## Workflow Steps
+1. Codex establishes the visual composition and provides a working preview or a concrete implementation brief.
+2. The user reviews the direction and requests revisions.
+3. Gemma implements the specific approved design or bounded follow-up changes. Gemma should preserve the established composition instead of inventing a new direction.
+4. Compare rendered desktop and mobile results with the brief and correct deviations.
 
-### Phase 1: Design (Gemma)
-1. **Briefing:** Design Agent reads `website-spec.md` and `docs/DESIGN_SYSTEM.md`.
-2. **Proposal:** Design Agent proposes a layout, motion treatment, or content structure for a specific page.
-3. **Approval:** The user reviews the proposal.
-4. **Spec Generation:** Design Agent produces a detailed "Implementation Spec" for the approved design.
-
-### Phase 2: Implementation (Qwen)
-1. **Briefing:** Implementation Agent reads the approved "Implementation Spec" and `docs/DESIGN_SYSTEM.md`.
-2. **Coding:** Implementation Agent generates Next.js and Tailwind CSS code.
-3. **Verification:** Implementation Agent verifies code against the "Acceptance Checks" in `website-spec.md`.
-4. **Feedback:** If bugs or design deviations are found, the Implementation Agent reports them for Design Agent refinement or direct fixing.
+See docs/HOMEPAGE_HANDOFF.md for the current homepage design and affected files.
 
 ## Rules
-- **No Autonomous Execution:** Neither agent should make final design decisions or deploy code without user approval.
-- **Source of Truth:** `website-spec.md` is the authoritative requirement source.
-- **Context:** Always refer to `docs/DESIGN_SYSTEM.md` for brand consistency.
-- **Placeholders:** Implementation Agent must use clearly marked placeholders for missing media/links.
+- website-spec.md remains the source for product requirements, content and scope.
+- Preserve the supplied branding and established fonts.
+- Keep draft visual choices distinguishable from approved permanent decisions.
+- Clearly identify missing media and destinations; never invent product claims or URLs.
+- Verify actual rendered behavior and report checks honestly.
+- Keep work local until the user requests publication.

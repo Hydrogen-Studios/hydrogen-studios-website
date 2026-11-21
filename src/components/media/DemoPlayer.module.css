@@ -1,0 +1,3 @@
+.overlay { background: linear-gradient(0deg, color-mix(in srgb, var(--project-background) 93%, transparent) 0, transparent 55%); }
+.play { background: color-mix(in srgb, var(--project-action) 78%, #080b12); box-shadow: 0 0 40px color-mix(in srgb, var(--project-accent) 25%, transparent); }
+.launch:hover .play { background: var(--project-action); box-shadow: 0 0 52px color-mix(in srgb, var(--project-accent) 40%, transparent); }

@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hydrogen Studios website
 
-## Getting Started
+The four-route local preview uses Next.js 16.4.6, React 19.3.0, TypeScript, Tailwind CSS 4.3.3, and React Compiler. Use the existing installed dependencies; package changes require approval.
 
-First, run the development server:
+## Development and checks
 
-```bash
+```sh
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run typecheck
+npm run build
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The development preview defaults to http://localhost:3000. Build before starting the production preview.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Styling
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/tokens.css`: semantic palette, type roles, exact existing breakpoints, and shared page dimensions.
+- `src/app/globals.css`: Tailwind entry point, document defaults, focus treatment, shared reveal enhancement, and motion policy.
+- `src/components/ui`: shared action links, text links, chapter labels, and availability information.
+- `src/components/layout`: container, header, and footer.
+- `src/components/home`: homepage sections and their artwork.
+- `src/components/projects`: shared dedicated-route structure.
+- `src/components/media`: click-to-play demonstration player shared by the homepage and AVC route.
 
-## Learn More
+Use Tailwind utilities for normal component layout and responsive styles. Keep complex gradients, masks, artwork, pseudo-element choreography, and custom keyframes in colocated CSS Modules. Do not add page selectors to the global stylesheet.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [styling architecture and verification](docs/STYLING_ARCHITECTURE.md) for migration details, conventions, and checks. Product requirements remain in [website-spec.md](website-spec.md); [content status](docs/CONTENT_STATUS.md) tracks the existing launch placeholders. Project palettes are scoped in `src/components/projects/ProductTheme.module.css`; confirmed studio/social destinations live in `src/lib/studio-links.ts`. Assets and fonts are local; the YouTube embed is created only after activation.

@@ -1,0 +1,1 @@
+export const speedbreakPitch = "Speedbreak is an open-world street-racing RPG where car culture meets a gritty crime story. Build and tune your ride, earn your place in Blackwater’s underground, and uncover the corruption beneath its streets.";

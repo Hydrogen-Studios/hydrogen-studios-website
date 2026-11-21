@@ -1,0 +1,29 @@
+/* Product identity is inherited by artwork, actions, and resources in this scope. */
+.speedbreak {
+  --project-accent: var(--color-speedbreak-blurple);
+  --project-secondary: var(--color-hot-pink);
+  --project-text: #d0ceff;
+  --project-soft: #b9b6ff;
+  --project-border: #594386;
+  --project-surface: #23134f;
+  --project-background: var(--color-speedbreak-background);
+  --project-action: var(--color-speedbreak-blurple);
+  --project-action-hover: #484ee0;
+}
+
+.avc {
+  --project-accent: var(--color-hot-pink);
+  --project-secondary: var(--color-hot-pink);
+  --project-text: #ffb0d3;
+  --project-soft: #ff88bd;
+  --project-border: #77405b;
+  --project-surface: #28101e;
+  --project-background: #120a11;
+  /* White text needs a darker pink than the exact decorative brand accent. */
+  --project-action: #c9005b;
+  --project-action-hover: #da0064;
+}
+
+.page {
+  background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--project-accent) 12%, transparent), transparent 60%), var(--project-background);
+}

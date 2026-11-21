@@ -1,4 +1,4 @@
-# Hydrogen Studios — AI Development Instructions
+# Hydrogen Studios — Agent Instructions
 
 <!-- BEGIN:nextjs-agent-rules -->
 
@@ -10,395 +10,157 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-## 1. Project Overview
+## 1. Project and responsibilities
 
-This repository contains the official website for **Hydrogen Studios, LLC**, a game development studio creating original games and Unreal Engine development assets.
+This repository is the official website for **Hydrogen Studios, LLC**, an indie game development studio creating original games and Unreal Engine development assets. The current site presents:
 
-The website serves two equally important destinations:
+- **Speedbreak**, an open-world street-racing RPG in development.
+- **Advanced Vehicle Camera (AVC)** and **Hydrogen Vehicle Physics (HVP)**, Unreal Engine products.
 
-- **Speedbreak:** An open-world street-racing RPG currently in development.
-- **Fab Assets:** Advanced Vehicle Camera (AVC) and Hydrogen Vehicle Physics (HVP), two Unreal Engine products.
+The current site has four primary routes: the studio homepage, Speedbreak, AVC, and HVP. Keep work within the requested scope. Do not add pages, services, or visitor-data features without authorization.
 
-The website must feel distinctive, technically sophisticated, immersive, and visually memorable. Its creative direction combines **precision engineering with high-energy arcade aesthetics**.
+The implementation agent owns architecture, code, styling, accessibility, performance, and verification for its assigned task. The design agent owns visual direction and critique when that role is assigned. These are task responsibilities, not model identities. Older instructions that name particular models or prescribe a model-specific handoff are historical; do not require them.
 
-### Launch Scope
+## 2. Source of truth and project facts
 
-The initial website contains four pages:
+Before work, read relevant instructions and the files being changed. Use this order:
 
-1. Homepage — studio identity, Speedbreak preview, both asset previews, and contact information.
-2. Speedbreak — game presentation, screenshots, development status, Discord, and Patreon.
-3. Advanced Vehicle Camera — features, demonstration media, documentation, support, and Fab destination.
-4. Hydrogen Vehicle Physics — features, demonstration media, documentation, support, and Fab destination.
+1. The user's current request and confirmed decisions.
+2. `website-spec.md` for product requirements, accepted scope, and content.
+3. `AGENTS.md` for repository-wide implementation rules.
+4. `docs/DESIGN_SYSTEM.md` and `docs/STYLING_ARCHITECTURE.md` for approved visual identity and styling implementation.
+5. `docs/CONTENT_STATUS.md` for current content, assets, links, and placeholders.
+6. Relevant `.github/instructions/` and other documentation.
 
-Do not introduce additional pages, services, or functionality without authorization.
+If two sources conflict, follow the higher source and call out any material unresolved conflict. Some project notes may lag current decisions: the current deployment direction is **GitHub for source control and Vercel for hosting/deployment**, using **hydrogenstudios.us**. Do not describe the host or domain as undecided. This direction does not authorize changing DNS, production settings, or publishing.
 
-## 2. Source of Truth
+Do not invent product capabilities, compatibility, performance claims, links, screenshots, videos, dates, or availability. Clearly mark local-preview placeholders and track outstanding content in `docs/CONTENT_STATUS.md` when content status changes.
 
-Before beginning a task, read the relevant project instructions and existing files.
+### Confirmed identity
 
-Use the following hierarchy:
+- Creative identity: precision engineering with high-energy arcade character; polished, immersive, technically clear, and distinctive.
+- Studio colors: Breaker Blue `#2a67fe` and Dark Blue `#023455`.
+- Speedbreak identity: blurple `#555CFD`, hot pink `#F50170`, and dark purple `#10003C`.
+- AVC identity: hot pink `#F50170` as its chromatic accent on neutral dark surfaces.
+- HVP retains the studio blue identity and its approved tread artwork.
+- Big Shoulders Display is for display headings; Bai Jamjuree is for body, navigation, controls, and details. Dark Dimension and TJF Hardhatt Extra Bold are occasional accents. Prefer supplied local font assets.
+- Preserve the existing Hydrogen Studios brand assets and proportions. Reference sites inform inspiration only; do not reuse their assets.
 
-1. **`website-spec.md`** — authoritative product requirements, confirmed decisions, scope, and acceptance criteria.
-2. **`AGENTS.md`** — repository-wide development instructions and agent responsibilities.
-3. **`docs/DESIGN_SYSTEM.md`** — approved visual language, typography, colors, and component styling.
-4. **`docs/CONTENT_STATUS.md`** — current content availability, missing assets, pending links, and placeholders.
-5. **`.github/instructions/`** — specialized design and implementation instructions.
-6. **`docs/AI_WORKFLOW.md`** — recommended collaboration and handoff procedures.
+Use the latest approved details in `docs/DESIGN_SYSTEM.md` and the project styling docs. The site can use gradients, glows, and motion when they serve the composition and remain professional, accessible, and performant. Avoid generic repeated card grids, decorative effects without purpose, filler copy, repetitive section labels, and final-looking fabricated media.
 
-Current user instructions take precedence over earlier project decisions when they explicitly revise them.
+### Content guardrails
 
-If documents conflict, identify the conflict rather than silently choosing an interpretation. Do not modify authoritative specifications without permission.
+- Preserve the approved Speedbreak public pitch: “Speedbreak is an open-world street-racing RPG where car culture meets a gritty crime story. Build and tune your ride, earn your place in Blackwater’s underground, and uncover the corruption beneath its streets.” The game is in development and an alpha demo is coming soon. No public demo, store page, release date, or confirmed alpha feature list exists unless a newer user-approved source says otherwise.
+- Do not expose unreleased story spoilers or internal development details.
+- AVC/HVP claims must come from supplied product materials or approved project documentation. Do not infer features from product names.
+- Prefer intentional omission over a fabricated URL or functional-looking purchase/download action. Mark preview placeholders clearly.
 
-Read only the documents relevant to the current task. Avoid unnecessarily loading the entire repository into context.
+## 3. Technology and documentation
 
-## 3. AI Agent Responsibilities
+Current project stack (confirm against `package.json` before relying on version-specific behavior):
 
-Two local AI models are used through Ollama and VS Code.
+- Next.js 16.4.6, App Router
+- React and React DOM 19.3.0
+- TypeScript 5
+- Tailwind CSS 4.3.3
+- React Compiler enabled in the project
 
-### Design Agent — Gemma
+For framework/library behavior, use the installed version's documentation first. Next.js guides are installed under `node_modules/next/dist/docs/`; also consult the official docs linked below when useful. Do not copy conventions from a different framework version or a boilerplate merely because it is popular.
 
-Gemma is responsible for:
+## 4. Styling system
 
-- Art direction and visual identity.
-- Page composition, hierarchy, and layout.
-- Typography, spacing, and color relationships.
-- Responsive design concepts.
-- Animation and interaction proposals.
-- Component appearance and design consistency.
-- Visual critique and design refinement.
+Use Tailwind CSS 4 utilities for most component styling, shared CSS theme tokens for repeated visual decisions, and CSS Modules for complex component-specific styling that is clearer in CSS (for example, intricate artwork, pseudo-element compositions, or keyframes). These approaches can coexist.
 
-Before proposing a design, Gemma should inspect the website specification, available brand assets, existing components, and relevant design documentation.
+### Tokens and reusable styles
 
-Design proposals must be sufficiently specific for another agent to implement.
+- Treat approved design values as a shared API: colors and semantic color roles, typography, spacing, breakpoints, content widths, radii, borders, shadows, and motion values should be centralized when repeated.
+- Put values that should generate Tailwind utilities in the existing Tailwind v4 `@theme` token system, currently `src/app/tokens.css`. Keep ordinary CSS custom properties for values that should not create utilities, scoped product themes, or runtime-adjustable values.
+- Name tokens for their meaning/use (for example, foreground, surface, focus, section spacing), not just their appearance. Keep product-scoped colors scoped to the relevant theme.
+- Check `docs/STYLING_ARCHITECTURE.md` and existing tokens before adding or changing a token. Do not create near-duplicate tokens or silently change an approved visual value.
+- Tailwind arbitrary values are appropriate for genuinely one-off geometry, artwork, or a unique composition. Promote a value to a token when it represents a repeated design decision; do not ban arbitrary values or create a token for every isolated pixel.
+- Prefer composing utility classes in markup. Extract a component when a meaningful interface/behavior is reused or a distinct responsibility improves clarity. Do not create abstractions solely to shorten a long class list.
+- Avoid runtime-generated Tailwind class fragments (such as `bg-${color}-500`) that the scanner cannot detect. Use complete class strings, CSS variables, or explicit maps.
 
-Where appropriate, specify layout structure, spacing relationships, typography, visual assets, interactive states, responsive behavior, and motion.
+### Global CSS and CSS Modules
 
-Do not invent product imagery, logos, game screenshots, or unsupported product information.
+- Keep `src/app/globals.css` limited to Tailwind imports, global theme imports, document-level defaults, reset/base styles, global focus/selection behavior, and truly site-wide animation or reduced-motion rules.
+- Do not put page layouts, product artwork, component selectors, one-off overrides, or growing collections of unrelated styles in `globals.css`.
+- Use Tailwind classes for straightforward component layout and states. Use a colocated `*.module.css` when styling needs complex selectors, pseudo-elements, custom keyframes, or a cohesive set of rules that is easier to reason about as CSS.
+- CSS Modules must stay scoped and colocated with the component/feature they serve. They may consume shared CSS custom properties/tokens; do not redeclare global brand values inside modules.
+- Avoid competing styles for the same component spread among global CSS, Tailwind, and modules. Keep ownership clear and remove obsolete styles when replacing them.
+- Put reusable custom Tailwind utilities/variants in the existing shared styling system only when they describe a general-purpose behavior, not a one-page visual treatment.
 
-Gemma should not make substantial application-code changes unless explicitly instructed.
+## 5. React components and code organization
 
-### Implementation Agent — Qwen
+- Follow the existing `src/app`, `src/components`, `src/lib`, and feature-specific organization. Keep route entry points in `src/app`; colocate route-private pieces with that route and put cross-route components in the shared components area.
+- Keep data/content separate from presentation when it is repeated, structured, or needs one authoritative edit. Keep simple static content close to its only consumer. Avoid building an abstraction for a single trivial use.
+- Use descriptive PascalCase component filenames/names consistent with nearby code; use lowercase/kebab-case for route segments and follow existing conventions for utilities and styles.
+- Components should have one clear reason to change. Split a large component when distinct sections, stateful interaction, or independently reusable behavior warrant it, not by arbitrary line count.
+- Prefer semantic HTML and small, typed props. Use explicit union types for finite variants and avoid `any`, unnecessary type assertions, duplicated types, and boolean props that create unclear combinations.
+- Keep data flow explicit; lift state only to the lowest common owner that needs it. Do not introduce global state/context for local UI state.
+- Keep render pure: do not mutate props/state, access time/randomness or browser globals as render-time data, or perform side effects during render.
+- Use Effects only to synchronize with an external system (such as a DOM API, subscription, or browser API). Derive values during render and handle user-triggered work in event handlers instead of using Effects as a general data-flow mechanism. Clean up subscriptions/listeners and async work.
+- Follow the Rules of Hooks. Prefer readable control flow and direct implementations over clever abstractions.
 
-Qwen is responsible for:
+## 6. Next.js server/client boundaries
 
-- Next.js and React implementation.
-- TypeScript development.
-- Styling and responsive behavior.
-- Component architecture and reuse.
-- Accessibility and semantic HTML.
-- Animation implementation.
-- Media optimization and performance.
-- Debugging, testing, and refactoring.
+- App Router pages and layouts are Server Components by default. Keep static content, page composition, metadata, and server-capable work on the server.
+- Add `'use client'` only at the smallest component boundary that needs state, event handlers, Effects, browser APIs, or client-only hooks. A client boundary pulls its imports into the client module graph; do not mark an entire page/layout client-only for a small interaction.
+- Compose server-rendered content into client components through props/children where appropriate. Keep providers as deep in the tree as possible.
+- Never expose secrets or server-only values in client modules or public environment variables. Use documented server/client boundaries for imports.
+- Avoid unnecessary client fetching and waterfalls. For independent asynchronous work, start it in parallel where the data flow permits; stream or defer noncritical content only when it improves the actual experience.
+- Follow the installed Next.js docs for route conventions, caching, metadata, images, fonts, navigation, and data APIs. Do not assume an older convention still applies.
 
-Qwen must implement the approved design rather than independently redesigning major visual elements.
+## 7. React 19 and React Compiler
 
-Minor implementation-level adjustments are permitted when they preserve the intended appearance and behavior.
+- Write idiomatic React that follows purity and Hook rules; the compiler depends on these invariants.
+- The project uses React Compiler. Rely on compiler memoization for ordinary components and values. Do not add `useMemo`, `useCallback`, or `memo` by habit.
+- Manual memoization remains valid when profiling or a concrete API/effect dependency requires it. Explain non-obvious cases and verify behavior; do not remove existing memoization mechanically.
+- Do not disable the compiler or add compiler directives as a workaround without investigating the cause and documenting the reason.
+- Use React 19 and Next.js APIs as documented for the installed versions. Do not introduce legacy patterns solely for familiarity.
 
-Significant visual changes should be proposed for review before implementation.
+## 8. Accessibility, design, and performance
 
-### Shared Responsibilities
+- Use semantic landmarks, a logical heading hierarchy, descriptive link/button names, and useful alt text. Decorative images should have empty alt text.
+- All interactive elements must work by keyboard, show a visible focus indicator, and have adequate target size and contrast. Do not communicate status by color alone.
+- Respect `prefers-reduced-motion`; essential information and navigation must remain available without animation. Do not autoplay audio. Demonstration media should be click-to-play.
+- Ensure responsive layouts work at narrow viewports and zoom without clipping, horizontal scroll, or hidden essential content.
+- Prefer Next.js image/font facilities and correctly sized local media when appropriate. Lazy-load noncritical media, keep first-screen content usable while large assets load, and avoid sending client JavaScript for static content.
+- Use animation and visual effects selectively. Preserve accessibility and maintainability when pursuing visual impact.
 
-Both agents must:
+## 9. Dependencies and project boundaries
 
-- Follow the project specification.
-- Preserve established branding.
-- Inspect existing code before modifying it.
-- Avoid unnecessary changes.
-- Distinguish confirmed facts from assumptions.
-- Report uncertainty and tool failures.
-- Verify completed work.
-- Preserve existing functionality unless a change is authorized.
+Use existing dependencies and native platform features when they suffice. Before adding a package, inspect the current stack, identify the need it solves, and present the reason and alternatives for user approval before installation. Do not add a comprehensive pre-styled UI library (including Material UI, Bootstrap, or shadcn/ui) without approval. Do not add an animation library unless an approved interaction requires it.
 
-Neither agent should claim to have inspected, tested, or modified something unless the corresponding operation actually succeeded.
+Unless requested, do not add authentication, accounts, CMS, database, newsletter collection, contact forms, analytics/tracking, checkout, or locally hosted product documentation. Use direct contact links and the approved external destinations already documented.
 
-## 4. Design Direction
+## 10. Workflow and verification
 
-The Hydrogen Studios website combines:
+1. Identify the task, read relevant docs/code, inspect the current implementation and local changes, and note conflicts or missing source content.
+2. Make the smallest coherent change that satisfies the task. Preserve unrelated and uncommitted work. Ask for a decision only when a missing fact or major design/scope choice blocks safe progress.
+3. For UI work, compare the result with the approved design system, check narrow and wide layouts, keyboard interaction, focus, contrast, and reduced motion.
+4. Run only checks that are relevant and configured by the project. Available scripts are `npm run typecheck`, `npm run lint`, and `npm run build`; do not claim a check passed unless it was run and passed. Do not install dependencies without approval.
+5. Report changed files, meaningful behavior, checks actually performed, and any unresolved content or limitations.
 
-**Precision engineering:** Technical clarity, deliberate composition, sharp geometry, structured layouts, and polished product demonstrations.
+For code changes, read the relevant installed Next.js guide before implementation as required by the generated rules at the top of this file. Inspect configured scripts rather than inventing commands. If a check cannot run, say why.
 
-**High-energy arcade:** Oversized typography, dramatic imagery, speed-inspired graphics, bold contrast, and selective expressive motion.
+## 11. Authoritative references
 
-### Brand Colors
+Use these as focused references, not text to copy wholesale into the project:
 
-Confirmed brand colors:
+- [Next.js App Router documentation](https://nextjs.org/docs/app)
+- [Next.js project structure](https://nextjs.org/docs/app/getting-started/project-structure)
+- [Next.js Server and Client Components](https://nextjs.org/docs/app/getting-started/server-and-client-components)
+- [Next.js CSS and styling](https://nextjs.org/docs/app/getting-started/css)
+- [Next.js production checklist](https://nextjs.org/docs/app/guides/production-checklist)
+- [Tailwind CSS theme variables](https://tailwindcss.com/docs/theme)
+- [Tailwind CSS utility classes](https://tailwindcss.com/docs/styling-with-utility-classes)
+- [Tailwind CSS custom styles](https://tailwindcss.com/docs/adding-custom-styles)
+- [React Compiler introduction](https://react.dev/learn/react-compiler/introduction)
+- [React Rules](https://react.dev/reference/rules)
+- [You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect)
+- [Vercel React Best Practices](https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/AGENTS.md)
 
-- Handel Blue: `#2a67fe`
-- Dark Blue: `#023455`
+## Guiding principle
 
-The overall website uses near-black and deep-blue backgrounds, white typography, and bright-blue accents.
-
-Additional colors must be documented as proposed or approved design tokens.
-
-### Typography
-
-- **Big Shoulders Display:** Headlines and oversized display typography.
-- **Bai Jamjuree:** Body text, navigation, controls, and product details.
-- **Dark Dimension:** Occasional expressive accents.
-- **TJF Hardhatt Extra Bold:** Occasional expressive accents.
-
-Use the supplied local font files where appropriate. Preserve their intended weights and styles.
-
-Do not substitute generic fonts without justification.
-
-### Visual References
-
-The approved direction draws inspiration from:
-
-- Ferve Design — https://fervedesign.com/
-- Heretic — https://www.heretic.wtf/
-- Second Star Games — https://www.secondstargames.co.uk/
-
-The intended combination emphasizes oversized typography, a memorable vehicle focal point, and immersive game imagery.
-
-These websites are creative references, not sources of reusable assets.
-
-### Avoid Generic AI Website Design
-
-Avoid:
-
-- Repetitive card grids without a clear design purpose.
-- Excessive rounded rectangles and pill-shaped elements.
-- Decorative gradients and glows without visual justification.
-- Generic marketing language and invented value propositions.
-- Repetitive eyebrow headings above every section.
-- Excessive microanimations and unnecessary scroll effects.
-- Identical layouts for visually distinct products.
-- Placeholder content presented as finished marketing copy.
-
-Favor purposeful composition, distinctive typography, strong imagery, thoughtful negative space, and intentional visual hierarchy.
-
-The homepage should open with oversized Hydrogen Studios branding and a short statement, then reveal Speedbreak and the Fab assets with equal prominence.
-
-## 5. Content Integrity
-
-Treat `website-spec.md` as authoritative for product descriptions, capabilities, and development status.
-
-### Speedbreak
-
-Use the approved public pitch:
-
-> Speedbreak is an open-world street-racing RPG where car culture meets a gritty crime story. Build and tune your ride, earn your place in Blackwater’s underground, and uncover the corruption beneath its streets.
-
-The game is in development. An alpha demo is coming soon, but no public demo, store page, or release date has been confirmed.
-
-Do not imply that planned gameplay systems are already playable or guaranteed for the alpha.
-
-Avoid unreleased story spoilers and internal development details.
-
-### Unreal Engine Assets
-
-Use only confirmed product information.
-
-Do not infer features, compatibility, documentation, availability, or performance claims from product names.
-
-Advanced Vehicle Camera and Hydrogen Vehicle Physics must each have a dedicated product page.
-
-### Missing Content
-
-When information is unavailable:
-
-- Use clearly labeled placeholders in the local preview.
-- Do not invent URLs, screenshots, videos, release dates, or product features.
-- Do not create functional-looking purchase or download buttons with fabricated destinations.
-- Track unresolved items in `docs/CONTENT_STATUS.md`.
-- Ask for missing information when it blocks meaningful progress.
-
-Placeholders are acceptable during development but must be resolved or intentionally omitted before launch.
-
-## 6. Engineering Standards
-
-### Framework and Dependencies
-
-Use the existing project scaffold and installed dependencies.
-
-Before implementing framework-specific functionality:
-
-1. Inspect the installed Next.js version.
-2. Read the relevant documentation under `node_modules/next/dist/docs/`.
-3. Check existing project conventions and configuration.
-4. Follow the documented APIs for the installed version.
-
-Do not assume older Next.js conventions are valid.
-
-Do not add packages without a clear technical justification.
-
-### Component Architecture
-
-Prefer:
-
-- Reusable components where reuse is meaningful.
-- Clear component responsibilities.
-- Type-safe interfaces.
-- Semantic HTML.
-- Consistent design tokens.
-- Maintainable styling.
-- Simple, understandable implementations.
-
-Avoid premature abstraction, unnecessary dependencies, oversized components, and duplicated logic.
-
-Follow the existing repository's conventions for file organization, styling, and naming.
-
-### Accessibility
-
-Implement:
-
-- Keyboard-accessible navigation and controls.
-- Visible focus indicators.
-- Semantic headings and landmarks.
-- Appropriate image alternatives.
-- Readable contrast.
-- Responsive layouts.
-- Reduced-motion support.
-- Accessible media controls.
-
-Essential content and navigation must remain available when animations are disabled.
-
-### Performance
-
-Prioritize:
-
-- A usable first screen before large media finishes loading.
-- Optimized images and fonts.
-- Minimal unnecessary client-side JavaScript.
-- Lazy loading for noncritical media.
-- Click-to-play embedded demonstrations.
-- No autoplay audio.
-- Smooth motion without excessive rendering cost.
-
-Do not sacrifice accessibility or maintainability for visual effects.
-
-## 7. Development Workflow
-
-### Before Starting
-
-1. Identify the requested task and its scope.
-2. Read relevant instructions and documentation.
-3. Inspect affected files and existing functionality.
-4. Identify dependencies and potential conflicts.
-5. Determine whether the task requires design approval.
-6. Plan the smallest reasonable implementation.
-
-For substantial tasks, provide a brief plan before modifying files.
-
-### Design-to-Implementation Handoff
-
-For significant visual work:
-
-1. Gemma reviews requirements and existing assets.
-2. Gemma proposes the design and explains key decisions.
-3. The user approves or requests revisions.
-4. Approved decisions are recorded in the design documentation.
-5. Qwen implements the design.
-6. The implementation is reviewed against the approved direction.
-7. Identified discrepancies are corrected.
-
-Routine bug fixes, minor styling adjustments, and refactoring do not require a full design handoff.
-
-### Incremental Development
-
-Work in manageable milestones.
-
-Prefer completing and verifying one component or section before starting another.
-
-Do not rewrite unrelated files, introduce additional features, or reorganize the project without authorization.
-
-Preserve user changes and existing work.
-
-Do not overwrite uncommitted modifications without reviewing them first.
-
-## 8. Verification and Quality Assurance
-
-### Before Modifying Code
-
-- Inspect relevant existing files.
-- Check applicable project instructions.
-- Read the installed Next.js documentation when relevant.
-- Identify affected components and dependencies.
-
-### After Modifying Code
-
-Perform applicable checks:
-
-- TypeScript validation.
-- Linting.
-- Production build.
-- Functional behavior.
-- Responsive layout.
-- Accessibility.
-- Browser rendering and visual consistency.
-- Reduced-motion behavior.
-- Broken links and missing assets.
-
-Use the project's actual configured commands.
-
-Do not invent test results or claim checks passed without executing them.
-
-If a check cannot be performed, explain why.
-
-### File Operation Verification
-
-After creating or editing files:
-
-1. Confirm the operation succeeded.
-2. Verify the expected file exists.
-3. Inspect the resulting content when appropriate.
-4. Confirm unrelated content was preserved.
-5. Report failures accurately.
-
-A generated response describing intended changes is not evidence that those changes were written to disk.
-
-### Completion Reports
-
-At the end of an implementation task, briefly report:
-
-- Files created or modified.
-- Functionality implemented.
-- Verification performed and results.
-- Remaining issues or placeholders.
-- Any decisions requiring user input.
-
-Do not report unperformed work as complete.
-
-## 9. Project Boundaries
-
-The initial website is a polished local preview intended for eventual public launch.
-
-Unless explicitly requested, do not add:
-
-- Authentication or visitor accounts.
-- Content management systems.
-- Databases.
-- Newsletter collection.
-- Contact forms.
-- Analytics or tracking services.
-- On-site checkout.
-- Locally hosted product documentation.
-- Additional pages outside the agreed scope.
-
-Hosting and deployment decisions remain open.
-
-Prefer solutions compatible with inexpensive or free hosting, but do not select a provider without approval.
-
-## 10. Maintaining Project Documentation
-
-Keep documentation accurate as the project evolves.
-
-- Update `docs/DESIGN_SYSTEM.md` when visual decisions are approved.
-- Update `docs/CONTENT_STATUS.md` when content or asset availability changes.
-- Update `docs/AI_WORKFLOW.md` when the collaboration process changes.
-- Update specialized instructions when recurring practices are established.
-
-Do not automatically rewrite `website-spec.md` when implementation details change.
-
-Propose specification updates separately when new decisions alter the agreed requirements.
-
-Keep agent instructions concise and avoid duplicating large portions of the specification across files.
-
-## 11. Guiding Principle
-
-**Build a distinctive, polished Hydrogen Studios website that accurately represents the studio and its products.**
-
-Visual creativity must serve the brand and visitor experience. Engineering decisions must support performance, accessibility, and maintainability.
-
-Follow the specification, respect approved design decisions, verify actual results, and prioritize quality over unnecessary complexity.
+Build a distinctive, polished Hydrogen Studios website that represents the studio and its products accurately. Let the approved identity lead visual decisions; let the simplest maintainable implementation lead technical decisions. Keep content truthful, reusable decisions consistent, and results verified.

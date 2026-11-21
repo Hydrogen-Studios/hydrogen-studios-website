@@ -1,0 +1,114 @@
+[
+  {
+    "header": "true",
+    "media": [
+      {
+        "loaded": true,
+        "loading": "lazy"
+      }
+    ],
+    "order": [
+      {
+        "left": 20,
+        "tag": "DIV",
+        "top": 1037
+      },
+      {
+        "left": 20,
+        "tag": "DIV",
+        "top": 1400
+      },
+      {
+        "left": 20,
+        "tag": "A",
+        "top": 1647
+      }
+    ],
+    "overflow": false,
+    "width": 390
+  },
+  {
+    "header": "true",
+    "media": [
+      {
+        "loaded": true,
+        "loading": "lazy"
+      }
+    ],
+    "order": [
+      {
+        "left": 32,
+        "tag": "DIV",
+        "top": 1038
+      },
+      {
+        "left": 32,
+        "tag": "DIV",
+        "top": 1356
+      },
+      {
+        "left": 32,
+        "tag": "A",
+        "top": 1876
+      }
+    ],
+    "overflow": false,
+    "width": 900
+  },
+  {
+    "header": "true",
+    "media": [
+      {
+        "loaded": true,
+        "loading": "lazy"
+      }
+    ],
+    "order": [
+      {
+        "left": 755,
+        "tag": "DIV",
+        "top": 1091
+      },
+      {
+        "left": 56,
+        "tag": "DIV",
+        "top": 1102
+      },
+      {
+        "left": 755,
+        "tag": "A",
+        "top": 1433
+      }
+    ],
+    "overflow": false,
+    "width": 1440
+  },
+  {
+    "header": "true",
+    "media": [
+      {
+        "loaded": true,
+        "loading": "lazy"
+      }
+    ],
+    "order": [
+      {
+        "left": 1002,
+        "tag": "DIV",
+        "top": 1150
+      },
+      {
+        "left": 232,
+        "tag": "DIV",
+        "top": 1149
+      },
+      {
+        "left": 1002,
+        "tag": "A",
+        "top": 1501
+      }
+    ],
+    "overflow": false,
+    "width": 1920
+  }
+]
