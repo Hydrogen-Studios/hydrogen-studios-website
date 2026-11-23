@@ -1,4 +1,4 @@
-export type SocialIconName = "instagram" | "fab" | "discord" | "email";
+export type SocialIconName = "instagram" | "fab" | "discord" | "email" | "youtube";
 
 export default function SocialIcon({ name }: { name: SocialIconName }) {
   if (name === "discord") {
@@ -8,6 +8,7 @@ export default function SocialIcon({ name }: { name: SocialIconName }) {
   return (
     <svg className="size-6 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
       {name === "instagram" && <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></>}
+      {name === "youtube" && <><rect x="2" y="5" width="20" height="14" rx="4" /><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none" /></>}
       {name === "fab" && <><path d="m12 2 9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5" /></>}
       {name === "email" && <><rect x="2.5" y="4.5" width="19" height="15" rx="1" /><path d="m3 6 9 7 9-7" /></>}
     </svg>

@@ -12,8 +12,8 @@ export default function SpeedbreakPage() {
         <p>{speedbreakPitch}</p>
         <Availability />
       </ProjectOverview>
-      <div className="border border-project-border border-l-[3px] border-l-hot-pink p-6 [background:radial-gradient(ellipse_at_left,color-mix(in_srgb,var(--project-accent)_24%,transparent),transparent_75%),var(--project-surface)] tablet:p-[35px]">
-        <p className="mb-3 font-heading text-[2rem] leading-[1.1] font-bold">More from Blackwater</p>
+      <div data-reveal className="border border-project-border border-l-[3px] border-l-hot-pink p-6 [background:radial-gradient(ellipse_at_left,color-mix(in_srgb,var(--project-accent)_24%,transparent),transparent_75%),var(--project-surface)] tablet:p-[35px]">
+        <p className="mb-3 font-heading text-[2rem] font-bold">More from Blackwater</p>
         <span className="text-body-sm text-project-text">Gameplay imagery and community destinations will be added here when they’re ready to share.</span>
       </div>
     </ProjectPage>

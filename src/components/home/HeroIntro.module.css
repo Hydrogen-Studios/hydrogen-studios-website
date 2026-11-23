@@ -1,0 +1,49 @@
+.stage[data-intro-state="pending"] [data-intro-logo],
+.stage[data-intro-state="pending"] [data-intro-support] {
+  visibility: hidden;
+}
+
+.stage[data-intro-state="playing"] [data-intro-support] { opacity: 0; }
+
+.stage[data-intro-state="playing"] [data-intro-shape] {
+  fill-opacity: 0;
+  stroke: white;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trace 900ms cubic-bezier(.45, 0, .55, 1) forwards, fill 450ms 800ms ease-out forwards;
+}
+
+@keyframes trace { to { stroke-dashoffset: 0; } }
+@keyframes fill { to { fill-opacity: 1; stroke-opacity: 0; } }
+
+.replay {
+  position: absolute;
+  z-index: 2;
+  right: 20px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 300ms ease-out, color var(--motion-fast);
+}
+
+.stage[data-intro-state="complete"] .replay { opacity: 1; visibility: visible; }
+.replay:hover, .replay:focus-visible { color: var(--color-foreground); }
+.replay svg { width: 16px; height: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage[data-intro-state] [data-intro-logo],
+  .stage[data-intro-state] [data-intro-support] { visibility: visible; opacity: 1; }
+  .stage[data-intro-state] [data-intro-shape] { fill-opacity: 1; stroke: none; }
+}

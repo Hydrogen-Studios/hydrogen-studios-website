@@ -1,73 +1,67 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import styles from "./Header.module.css";
+import { heroIntroEvents, heroIntroMoveDelay } from "@/lib/hero-intro";
 
 export default function HeaderVisibility({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const home = pathname === "/";
-  const headerRef = useRef<HTMLElement>(null);
+  const rootRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const header = headerRef.current;
-    if (!header) return;
-    let threshold = Infinity;
-    let frame = 0;
-    let visible = !home;
-    let active = true;
-
-    function reconcile() {
-      if (!header) return;
-      const next = !home || window.scrollY > threshold;
-      if (!next && header.contains(document.activeElement)) {
-        document.getElementById("hero-title")?.focus({ preventScroll: true });
-      }
-      if (visible && !next) header.dispatchEvent(new Event("studio:header-hidden"));
-      visible = next;
-      header.dataset.visible = String(next);
-      header.inert = !next;
-      header.setAttribute("aria-hidden", String(!next));
-    }
-
-    function measure() {
-      if (!active) return;
-      const hero = document.getElementById("studio-hero");
-      if (hero) {
-        const bounds = hero.getBoundingClientRect();
-        threshold = window.scrollY + bounds.top + bounds.height / 2;
-      }
-      reconcile();
-    }
-
-    function onScroll() {
-      if (frame) return;
-      frame = requestAnimationFrame(() => { frame = 0; reconcile(); });
-    }
-
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(document.body);
-    const hero = document.getElementById("studio-hero");
-    if (hero) observer.observe(hero);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", measure);
-    window.addEventListener("pageshow", measure);
-    window.addEventListener("hashchange", measure);
-    document.fonts.ready.then(() => { if (header.isConnected) measure(); });
-    return () => {
-      active = false;
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", measure);
-      window.removeEventListener("pageshow", measure);
-      window.removeEventListener("hashchange", measure);
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let animation: Animation | undefined;
+    const finish = () => {
+      animation?.cancel();
+      animation = undefined;
+      root.style.visibility = "visible";
     };
-  }, [home, pathname]);
+    const prepare = () => {
+      finish();
+      if (!motion.matches) root.style.visibility = "hidden";
+    };
+    const start = () => {
+      finish();
+      if (motion.matches || typeof root.animate !== "function") return;
+      // Use the hero's actual start time, including when this boundary hydrates later.
+      const startedAt = Number(document.getElementById("studio-hero")?.dataset.introStartedAt);
+      const elapsed = Number.isFinite(startedAt) ? performance.now() - startedAt : 0;
+      const delay = Math.max(0, heroIntroMoveDelay - elapsed);
+      const current = root.animate([
+        { opacity: 0, translate: "0 -10px" },
+        { opacity: 1, translate: "none" },
+      ], { delay, duration: 220, easing: "ease-out", fill: "both" });
+      animation = current;
+      void current.finished.then(() => { if (animation === current) finish(); }, () => {});
+    };
+    const onMotionChange = () => { if (motion.matches) finish(); };
+    window.addEventListener(heroIntroEvents.prepare, prepare);
+    window.addEventListener(heroIntroEvents.start, start);
+    window.addEventListener(heroIntroEvents.complete, finish);
+    const hero = document.getElementById("studio-hero");
+    let introPlayed = false;
+    try { introPlayed = sessionStorage.getItem("hydrogen-hero-intro-played") === "1"; } catch { /* Storage can be unavailable. */ }
+    if (hero?.dataset.introState === "playing") start();
+    else if (location.pathname === "/" && !introPlayed && !location.hash && scrollY <= 100 && hero?.dataset.introState !== "complete") prepare();
+    else finish();
+    root.addEventListener("focusin", finish);
+    motion.addEventListener("change", onMotionChange);
+    return () => {
+      finish();
+      window.removeEventListener(heroIntroEvents.prepare, prepare);
+      window.removeEventListener(heroIntroEvents.start, start);
+      window.removeEventListener(heroIntroEvents.complete, finish);
+      root.removeEventListener("focusin", finish);
+      motion.removeEventListener("change", onMotionChange);
+    };
+  }, []);
 
   return (
-    <header ref={headerRef} className={styles.header} data-visible={!home} inert={home} aria-hidden={home}>
+    <header ref={rootRef} className={styles.header} data-header-glass="header">
+      <noscript><style>{`.${styles.header}{visibility:visible!important}`}</style></noscript>
       <div key={pathname} className={styles.inner}>{children}</div>
     </header>
   );

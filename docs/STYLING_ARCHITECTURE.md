@@ -1,5 +1,91 @@
 # Styling architecture and migration verification
 
+## Parallax image quality — 2026-11-23
+
+Parallax images default to `quality={90}`; Next's image quality allowlist is `[75, 90]` so other images retain their existing default. The component measures the cover-rendered image width using aspect ratio, section height, and parallax margin, then supplies that width through `sizes` for browser DPR/srcset selection. Explicit `sizes` still overrides automatic sizing; `quality` can be 75 or 90. Measurements update on image load, section resize, viewport resize, or motion-preference changes, not scrolling. The current user-selected source remains `/media/wallpaper2.png` (4403×2458), with speed and vignette settings preserved. Mobile verification requested `w=1080&q=90` with a 1027px cover width inside a 375px box. Build and focused lint passed.
+
+Parallax framing adjustment: Who We Are now uses `speed={0.75}`. Overscan covers only the visible viewport intersection instead of the entire offscreen travel range, eliminating unnecessary zoom. At the checked desktop size the image layer is approximately the section height (742px vs 739px); 180px page scroll produced 135px image motion, confirming 75% speed. Type check passed.
+
+## Reusable parallax background — 2026-11-23
+
+`StudioIntro` uses `ParallaxBackground` from `components/media` with `/media/whowearebg.jpg` at `speed={0.5}`. The component is decorative, absolutely fills its positioned/isolated parent, uses a cover image with calculated overscan to prevent exposed edges, and clips only its own background layer. A subtle gradient overlay preserves text readability. Content layout and scroll reveals remain independent.
+
+Reuse inside a `relative isolate` section: `<ParallaxBackground src="/media/example.jpg" speed={0.5} />`. Speed is viewport-relative: 0 stays stationary, 0.5 moves at half scroll speed, 1 moves normally. Optional `position`, `overlay` (empty string disables), and `sizes` props control crop, tint, and responsive image sizing. Scroll work uses passive listeners and animation-frame transforms only while intersecting the viewport; resize observation keeps coverage correct. Reduced-motion users receive a static cover image. Desktop measurement confirmed 288px scroll produced 144px image movement. Build and focused lint passed.
+
+## Header coordinated with every hero intro — 2026-11-23
+
+Removed the separate header session timer/marker. Hero preparation, actual start, and completion now emit shared events, including on manual Replay. The header uses the hero's start timestamp and shared 1250ms move delay for its existing 220ms fade/10px entrance; late hydration can recover that timing from the hero DOM. Ordinary route changes keep the header visible and do not trigger an entrance. Focus, reduced motion, and intro interruption reveal it immediately. Checked desktop/mobile Replay (header opacity zero during trace), completion, and Speedbreak/Home navigation (header opacity stays one). Footer logo width is now 160px, and the trademark notice ends after “Epic Games, Inc.” Build and focused lint passed.
+
+## Compact footer and CTA hover — 2026-11-23
+
+Removed the secondary CTA hover underline; primary and secondary action links now keep their existing fill/border/arrow hover treatments without underlining. Removed the footer tagline. Footer link lists use a shared scoped 13px font size, 32px minimum rows, 4px vertical link padding, and zero list gap; column headings retain their original typography. Subtle dividers separate columns on desktop and stacked sections on mobile. The lower footer places copyright left, an Unreal Engine trademark notice in the center, and Back to top right on desktop, stacking on narrow screens. Notice wording was checked against Epic's official EULA: https://www.unrealengine.com/eula/unreal. Build and focused lint passed; desktop/mobile rows measured 32px with no horizontal overflow.
+
+## Hero startup, mobile replay, and spacing corrections — 2026-11-23
+
+CTA label-to-chevron spacing is 12px (previously 24px). Header social links consume the exact same color/state selectors as navigation links: white at 25% opacity normally, solid white on hover/focus/active. Hero logo maximum widths are reduced 20% to 224/304/400px. Below the tablet breakpoint its copy group centers the logo, tagline, and Discord CTA.
+
+`HeroIntro` now retains one controller per mounted hero; replay calls that controller instead of remounting an effect through state. It measures after fonts and two animation frames so instant scrolling settles first. The session marker is written on completion or intentional interruption, rather than before startup. Its own programmatic scroll and mobile address-bar height changes no longer cancel the sequence. User wheel/touch movement, keyboard navigation, focus into hero links, reduced motion, or a real width change can still complete the intro immediately. The replay button has z-index 2 above the hero layout container (z-index 1); that transparent container previously intercepted mobile pointer clicks. Verified automatic first-load tracing in fresh desktop/mobile production sessions, mobile pointer replay, centered copy, 12px CTA gap, matching social/nav colors, and normal return fades with a steady header. Build and focused lint passed.
+
+## Return hero fades and session header entrance — 2026-11-23
+
+When the session intro has already played, `HeroIntro` releases its `data-reveal-skip` boundary before the page reveal controller initializes. The hero therefore receives the regular 2000ms staggered fades on return visits, without replaying the trace/move intro. Manual Replay dispatches a scoped `reveal:takeover` event to cancel any pending or running generic fades inside the hero before starting the intro.
+
+`HeaderVisibility` now owns the header entrance through Web Animations and a separate sessionStorage marker. Its existing 220ms/10px entrance is delayed 1250ms on a first Home visit with an unplayed intro, matching the logo's move phase; other first entries use 150ms. Later navigation and manual hero replays keep the header visible. Removed the unconditional CSS entrance. Initial CSS visibility, no-script overrides, keyboard-focus completion, and reduced-motion handling prevent flashes or blocked navigation. Verified return fades and steady header state in development and production previews, plus manual replay after returning.
+
+## Hero logo intro — 2026-11-23
+
+The bottom-right “Replay intro” button fades in over 300ms after completion. It scrolls the hero into view and explicitly replays the full intro without clearing the session marker. A consumed replay-request ref distinguishes a button press from a cached page becoming active again, preserving the once-per-session automatic behavior. The button hides while the sequence plays and remains keyboard accessible afterward. Narrow layouts reserve extra bottom space to keep the caption and replay control separate from the hero links.
+
+`HeroLogo.tsx` retains the original color logo's 17 vector shapes as inline SVG. `HeroIntro` traces their white outlines for 900ms, fills their original colors over 350ms, then moves the logo from the viewport center to its normal layout position over 700ms. The tagline, Discord CTA, four hero links, and preview caption fade in during that move. On mobile the final position is above the viewport center, so the logo eases upward. A sessionStorage marker limits playback to once per tab/browser session; later Home visits show the final hero immediately. Deep links and reduced motion bypass the intro. Focus, scrolling away, or resizing finishes the sequence immediately. CSS hides the pending hero content before initialization, with no-script and reduced-motion fallbacks. The hero uses `data-reveal-skip` so its own sequence does not compete with generic scroll reveals. Header motion is unchanged.
+
+## Scroll reveals — 2026-11-23
+
+First-paint guard: `ScrollReveal.module.css` starts each boundary with `visibility: hidden`; initialization reveals the boundary only after all block animations are armed. Cleanup restores that baseline before inactive pages can be preserved. This also closes the initial hydration gap. Reduced-motion CSS and a `noscript` override show content immediately. A temporary animation-frame sampler caught the previous fully-visible → hidden → fading sequence; after the guard, initial load and desktop/mobile return navigation recorded hidden → fading → fully visible. The sampler was removed after verification.
+
+Return-navigation correction: the shared-layout controller is replaced by a scoped `ScrollReveal` boundary in `app/template.tsx`. Each page initializes its own observers in its layout effect before paint, including cached returns. It never scans another route's preserved DOM. The persistent footer has a separate boundary. Removed the registration-time check that skipped blocks above the viewport, since scroll restoration can still be in progress. Preserved the user's updated 2000ms duration. Checked Home → Speedbreak → Home repeatedly through header links, the section return link, and mobile logo navigation; initial Home opacity starts near zero and progresses to one, with below-fold blocks still pending. Build and focused lint passed.
+
+`ScrollReveal.tsx` observes content blocks in `main` and `footer`, leaving the header entrance unchanged. Headings, paragraphs, standalone links, lists, definition lists, and media figures fade in while moving down 12px over 500ms. Blocks entering together are ordered by vertical position (then horizontal position), staggered by 80ms with a 320ms delay cap. Nested content follows its outer block; `data-reveal` groups custom artwork or callouts. Each block reveals once per route visit and is then unobserved. Native Web Animations avoid changing React-owned attributes during hydration and are removed after completion. Reduced motion shows content immediately, keyboard focus bypasses the reveal, and content remains visible without JavaScript. Route changes clean up observers and animations before initializing the next page.
+
+## Shared Anton metrics — 2026-11-23
+
+Anton display text now uses `--tracking-display: 0em` and `--leading-display: 1.1` from `tokens.css`. Global display headings, `font-heading` text (including the HVP art label and supporting Speedbreak heading), section/product type sizes, and hero navigation destination labels all consume these values. Removed local tracking/leading overrides from homepage headings, project titles/overviews, and AVC documentation heading. MADE font roles retain their own tracking and line-height behavior. Browser computed styles confirmed matching display metrics across all four routes; narrow product layouts had no horizontal overflow. Production build passed.
+
+## Header social links — 2026-11-23
+
+The header Contact action is replaced by Discord, Instagram, and YouTube icon links, in that order. `HeaderSocialLinks.tsx` reuses the existing Discord/Instagram artwork and adds an inline outline-style YouTube glyph through `SocialIcon.tsx`. The user-confirmed YouTube channel is stored in `studio-links.ts`. Desktop icons align right with 6px gaps and 22px artwork; on mobile the row appears right-aligned inside the menu with 44px tap targets. Links have accessible names, tooltips, and visible keyboard focus. The removed Contact-current hash subscription is no longer needed. Desktop/mobile alignment, destinations, keyboard focus movement, Escape dismissal, and narrow-layout overflow were checked in Chromium.
+
+## Header entrance on load — 2026-11-23
+
+The header now runs a single 220ms fade/10px slide entrance when its element first mounts. It remains visible while scrolling in either direction, including at the top of the homepage. `HeaderVisibility.tsx` retains only the pathname key for resetting navigation state; scroll listeners, hero measurements, visibility/inert attributes, resize observation, font-readiness handling, and the obsolete header-hidden navigation event are removed. Route changes within the layout do not restart the header animation. Global reduced-motion rules disable the entrance. The homepage hero reserves the shared scroll-offset space above its content to clear the now-visible fixed header.
+
+## Shared MADE tracking — 2026-11-23
+
+Light and Bold now share `--tracking-body: .04em`; Thin uses `--tracking-subheading: .18em`. Font-role utilities set the inherited `--font-tracking` property so child text resolves em spacing at its own font size. Display headings reset the inherited role to normal and retain their explicit tracking. Removed the old Thin-label tracking overrides and replaced the header's zero-spacing override. Browser checks confirmed the computed roles and mobile wrapping without horizontal overflow.
+
+## MADE Outer Sans roles — 2026-11-23
+
+`layout.tsx` loads MADE Outer Sans Thin (100), Light (300), and Bold (700) from the supplied local OTFs through a single `next/font/local` family. It replaces all Bai Jamjuree loading and the duplicate standalone MADE Bold loader. `tokens.css` maps body/sans utilities to `--font-made-outer-sans`; document body weight is 300. Shared action links and navigation use 700, as do native button labels. Small tracked subheadings and labels use 100, including “WELCOME TO BLACKWATER” at its existing `.16em` tracking, chapter labels, product identifiers, and footer/contact group headings. Current display headings retain their existing font. No Regular, Medium, or Black MADE files are loaded. Historical font references below predate this decision.
+
+Checked computed family/weights/spacing, homepage desktop and mobile rendering, header/navigation, expanded mobile plugin links, Escape dismissal, and all product routes at mobile width with no horizontal page overflow.
+
+## Single-pass refraction — 2026-11-23
+
+At the user's request, `HeaderGlass.tsx` now uses one displacement pass at scale 202 for each glass surface. This replaces the three RGB passes (204/202/200), three channel-isolation matrices, and two recombination blends. The shaped map, responsive measurements, blur, and separate inset highlights are retained; chromatic separation is removed. This reduces filter operations; CPU/GPU savings have not been measured. The RGB implementation described below is historical.
+
+## Glass inset shadow layering — 2026-11-23
+
+Inset highlights now render on `::after` at z-index -1, above the refracting/tinted `::before` at z-index -2 and below navigation controls. Previously the surface's own inset shadow painted underneath the glass pseudo-element and was obscured. `tokens.css` separates the existing values into `--glass-inset-shadow` (the three inset highlights) and `--glass-shadow` (the two outer shadows). Both decorative layers ignore pointer input. Desktop inline navigation and the nested mobile plugin list suppress both layers; standalone dropdowns retain them. Desktop and mobile rendering, dropdown opening, and Escape dismissal were checked in Chromium.
+
+## Header glass replacement — 2026-11-22
+
+The user rejected the earlier FreeFrontend adaptation and supplied the complete shader from [Hire Digital's liquid glass generator](https://hiredigital.com/tools/liquid-glass-css-generator). `HeaderGlass.tsx` now implements that shaped red/green displacement map, neutral rounded center, RGB displacement scales of 204/202/200, channel isolation, and screen blending. The previous turbulence filter is removed.
+
+Each glass surface (header, mobile menu, desktop plugins dropdown) has a separate filter and image map. A `ResizeObserver` keeps the SVG image dimensions, embedded map geometry, and rounded center matched to the actual surface, including open-menu resizing and responsive changes. Observation reconnects after route changes because navigation markup remounts. The reference's 12px bezel and 2px map smoothing are retained; the center radius follows the surface's 42px radius, clamped to half its height.
+
+`Header.module.css` applies the supplied `blur(1.5px) → SVG lens → blur(3px) → saturate(1.5) → brightness(1.1)` sequence to decorative backdrop layers. Controls remain unfiltered. `tokens.css` contains the supplied 12% white fill, four inset/outer shadows, and radius. The generator documents its lens as Chromium-only: enhancement is enabled for Chromium with URL-filter syntax support; other engines retain the supplied 12px frosted blur/saturation/brightness/contrast fallback. Safari and Firefox rendering remain unverified.
+
+Verification: viewed refraction over scrolled page text/media, opened the desktop dropdown and mobile menu, checked actual surface dimensions against map dimensions, expanded the nested mobile links, navigated from AVC to HVP and reopened the menu, confirmed Escape dismissal/focus restoration, and checked narrow-layout overflow in the connected Chromium browser. No animation was added; existing global reduced-motion rules still control the header visibility transition.
+
 This document records the architecture migration. The subsequent user-directed product palettes and layout refinements are documented in [REFINEMENT_QA.md](REFINEMENT_QA.md) and `DESIGN_SYSTEM.md`; its visual baseline conclusions apply to the migration before that refinement.
 
 ## Updated instruction alignment — 2026-11-21

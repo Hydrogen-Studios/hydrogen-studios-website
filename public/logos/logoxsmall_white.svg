@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 431.43 491.15">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        font-family: DarkDimension, 'Dark Dimension';
+        font-size: 357.07px;
+        letter-spacing: 0em;
+      }
+    </style>
+  </defs>
+  <g id="finalshort">
+    <text class="cls-2" transform="translate(300.94 370.51) rotate(-9.3) scale(.56) skewX(-16.67)"><tspan x="0" y="0">2</tspan></text>
+    <g>
+      <path class="cls-1" d="m288.04,372.83l16.77-130.62c-25.8,4.75-60.4,11.86-96.32,21.44l-15.67,124.82,95.22-15.64Z"/>
+      <path class="cls-1" d="m83.95,310.75c1.84-11.22,9.04-20.85,19.28-25.78,89.18-42.91,232.81-64.22,245.95-66.11l10.34-78.54c-4.82.64-20.07,2.71-42.16,6L335.55,4.71l-127.73,49h0c14.21,0,25.21,12.44,23.48,26.55l-10.05,81.66c-22.14,3.9-45.53,8.25-69.06,12.98L175.91,0,22.57,59.16h0c18.15,0,32.15,15.97,29.78,33.96L0,491.15l119.87-77.84,17.19-126.78c-19.33,7.27-37.48,15.34-53.11,24.22h0Z"/>
+    </g>
+  </g>
+</svg>

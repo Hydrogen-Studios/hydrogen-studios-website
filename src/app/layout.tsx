@@ -5,39 +5,39 @@ import "./globals.css";
 const bigShoulders = localFont({
   src: [
     {
-      path: "../fonts/BigShouldersDisplay-Bold.ttf",
+      path: "../fonts/Anton-Regular.ttf",
       weight: "700",
       style: "normal",
     },
     {
-      path: "../fonts/BigShouldersDisplay-Light.ttf",
+      path: "../fonts/Anton-Regular.ttf",
       weight: "300",
       style: "normal",
     },
   ],
-  variable: "--font-big-shoulders",
+  variable: "--font-header",
   display: "swap",
 });
 
-const baiJamjuree = localFont({
+const madeOuterSans = localFont({
   src: [
     {
-      path: "../fonts/BaiJamjuree-Bold.ttf",
+      path: "../fonts/MADE Outer Sans Bold PERSONAL USE.otf",
       weight: "700",
       style: "normal",
     },
     {
-      path: "../fonts/BaiJamjuree-Regular.ttf",
-      weight: "400",
+      path: "../fonts/MADE Outer Sans Thin PERSONAL USE.otf",
+      weight: "300",
       style: "normal",
     },
     {
-      path: "../fonts/BaiJamjuree-Italic.ttf",
-      weight: "400",
-      style: "italic",
+      path: "../fonts/MADE Outer Sans Thin PERSONAL USE.otf",
+      weight: "100",
+      style: "normal",
     },
   ],
-  variable: "--font-bai-jamjuree",
+  variable: "--font-made-outer-sans",
   display: "swap",
 });
 
@@ -47,12 +47,6 @@ const darkDimension = localFont({
   variable: "--font-accent",
 });
 
-const tjfHardhatt = localFont({
-  preload: false,
-  src: "../fonts/TjfHardhattXtraBold-q2nK6.otf",
-  variable: "--font-accent-secondary",
-});
-
 export const metadata: Metadata = {
   title: "Hydrogen Studios",
   description: "Meet Hydrogen Studios, the game studio developing Speedbreak and camera and vehicle physics tools for Unreal Engine.",
@@ -60,6 +54,7 @@ export const metadata: Metadata = {
 
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import ScrollReveal from "@/components/motion/ScrollReveal";
 
 export default function RootLayout({
   children,
@@ -69,13 +64,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bigShoulders.variable} ${baiJamjuree.variable} ${darkDimension.variable} ${tjfHardhatt.variable} h-full antialiased`}
+      className={`${bigShoulders.variable} ${madeOuterSans.variable} ${darkDimension.variable} h-full antialiased`}
     >
       <body id="top" className="min-h-full flex flex-col">
         <a className="fixed top-3 left-5 z-100 -translate-y-[180%] bg-white px-5 py-3 text-[#0a1120] focus:translate-y-0" href="#main-content">Skip to content</a>
         <Header />
         <main id="main-content" className="flex-1" tabIndex={-1}>{children}</main>
-        <Footer />
+        <ScrollReveal><Footer /></ScrollReveal>
       </body>
     </html>
   );

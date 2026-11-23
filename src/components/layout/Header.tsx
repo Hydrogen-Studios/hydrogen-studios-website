@@ -2,16 +2,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site-config";
 import HeaderVisibility from "./HeaderVisibility";
+import HeaderGlass from "./HeaderGlass";
 import PrimaryNavigation from "./PrimaryNavigation";
 import styles from "./Header.module.css";
 
 export default function Header() {
   return (
-    <HeaderVisibility>
-      <Link href={site.routes.home} className={styles.logo} aria-label="Hydrogen Studios — Home">
-        <Image src="/logos/logo_color.svg" alt="" width={1077} height={491} sizes="(min-width: 1100px) 88px, 84px" className="block h-auto w-full" />
-      </Link>
-      <PrimaryNavigation />
-    </HeaderVisibility>
+    <>
+      {/* Keep filter definitions outside the header's visibility/opacity boundary. */}
+      <HeaderGlass />
+      <HeaderVisibility>
+        <Link href={site.routes.home} className={styles.logo} aria-label="Hydrogen Studios — Home">
+          <Image src="/logos/logoxsmall_white.svg" alt="" width={431} height={491} sizes="39px" className="block h-9 w-auto max-w-none" />
+        </Link>
+        <PrimaryNavigation />
+      </HeaderVisibility>
+    </>
   );
 }

@@ -16,8 +16,11 @@
     - Interactive states (hover/active) based on Handel Blue.
 
 ## 3. Typography
-- **Headlines:** `Big Shoulders Display` (Bold weight) - Oversized and prominent.
-- **Body/Navigation/Details:** `Bai Jamjuree` - Clear, modern, and readable.
+- **Display text:** `Anton`, with shared `--tracking-display: 0em` and `--leading-display: 1.1`. Applies to display headings, hero destination labels, and the decorative HVP label. This supersedes earlier Big Shoulders Display guidance.
+- **Body/Details:** `MADE Outer Sans Light` (300).
+- **Tracking:** MADE Outer Sans Light uses `--tracking-body` (currently `.02em`), Bold uses `--tracking-bold` (`.08em`), and Thin uses `--tracking-subheading` (currently `.24em`), including “WELCOME TO BLACKWATER”. These shared values supersede the earlier per-component tracking settings.
+- **Small subheadings/Labels:** `MADE Outer Sans Thin` (100).
+- **Buttons/Navigation:** `MADE Outer Sans Bold` (700). Only Thin, Light, and Bold are loaded for this family. This user-directed system, approved 2026-11-23, supersedes the historical Bai Jamjuree notes below; current display headings retain their existing font.
 - **Accents:** `Dark Dimension` and `TJF Hardhatt Extra Bold` - Used sparingly for visual impact.
 
 ## 4. Layout & Spacing

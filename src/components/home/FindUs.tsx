@@ -1,6 +1,7 @@
 import Container from "@/components/layout/Container";
 import ChapterLabel from "@/components/ui/ChapterLabel";
 import SocialIcon, { type SocialIconName } from "@/components/ui/SocialIcon";
+import ParallaxBackground from "@/components/media/ParallaxBackground";
 import { site } from "@/lib/site-config";
 
 type Destination = { icon: SocialIconName; label: string; description: string; href: string };
@@ -17,7 +18,8 @@ const groups: { title: string; destinations: Destination[] }[] = [
 
 export default function FindUs() {
   return (
-    <section id="find-us" className="py-section" aria-labelledby="find-us-title">
+    <section id="find-us" className="relative isolate py-section" aria-labelledby="find-us-title">
+      {/* <ParallaxBackground src="/media/wallpaper2a.png" speed={0.8} vignette vignetteSize = "60% 85%"/> */}
       <Container>
         <ChapterLabel>HYDROGEN STUDIOS</ChapterLabel>
         <div className="mt-10 grid gap-12 tablet:grid-cols-2 desktop:grid-cols-[1.05fr_1fr_1.2fr] desktop:gap-12">
@@ -28,7 +30,7 @@ export default function FindUs() {
           </div>
           {groups.map(({ title, destinations }) => (
             <nav key={title} aria-label={title} className="min-w-0">
-              <h3 className="mb-5 font-body text-label tracking-widest text-muted">{title}</h3>
+              <h3 className="mb-5 font-body text-label font-thin text-muted">{title}</h3>
               <ul>
                 {destinations.map(({ icon, label, description, href }) => (
                   <li key={icon} className="border-b border-border">

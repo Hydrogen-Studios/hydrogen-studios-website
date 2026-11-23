@@ -17,10 +17,10 @@ export default function ProductShowcase({ id, identifier, title, description, fe
   return (
     <article id={id} className={styles.showcase} data-reverse={id === "hvp"} aria-labelledby={id + "-title"}>
       <div className={styles.copy}>
-        <p className="text-label tracking-widest text-muted">{identifier}</p>
+        <p className="text-label font-thin text-muted">{identifier}</p>
         <h3 id={id + "-title"} className="mt-5 text-product">{title}</h3>
         <p className="mt-6 max-w-[500px] text-base text-muted">{description}</p>
-        <ul className="mt-7 grid gap-3 text-body-sm text-copy">
+        <ul className="mt-7 grid gap-3 text-body-sm text-copy upper">
           {features.map((feature) => <li key={feature} className="flex items-baseline gap-4"><span aria-hidden="true" className="relative -top-1 h-px w-3 shrink-0 bg-accent" /><span className="min-w-0 wrap-anywhere">{feature}</span></li>)}
         </ul>
       </div>

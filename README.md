@@ -1,6 +1,6 @@
 # Hydrogen Studios website
 
-The four-route local preview uses Next.js 16.4.6, React 19.3.0, TypeScript, Tailwind CSS 4.3.3, and React Compiler. Use the existing installed dependencies; package changes require approval.
+The four-route local preview uses Next.js 16.4.6, React 19.3.0, TypeScript, Tailwind CSS 4.3.4, and React Compiler. Use the existing installed dependencies; package changes require approval.
 
 ## Development and checks
 
@@ -13,6 +13,8 @@ npm run start
 ```
 
 The development preview defaults to http://localhost:3000. Build before starting the production preview.
+
+Tailwind CSS and `@tailwindcss/turbopack` are pinned to 4.3.4. Version 4.3.3 of the loader could serve the previous CSS edit because its compiler cache checked file timestamps without comparing the source content. The [upstream fix](https://github.com/tailwindlabs/tailwindcss/pull/20582) is included in 4.3.4. After changing installed packages, restart the development server. Font-family edits in CSS should then appear on each save without a browser reload.
 
 ## Styling
 

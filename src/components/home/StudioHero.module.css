@@ -4,6 +4,7 @@
   display: grid;
   align-items: center;
   min-height: 100svh;
+  padding-top: var(--scroll-offset);
   background: var(--color-surface-hero);
 }
 .hero::before {
@@ -17,7 +18,10 @@
 .destination {
   display: block;
   font-family: var(--font-display);
+  text-transform: uppercase;
   font-size: clamp(2.25rem, 4.2vw, 3.75rem);
   font-weight: 700;
-  line-height: 1.04;
+  --font-tracking: var(--tracking-display);
+  letter-spacing: var(--font-tracking);
+  line-height: var(--leading-display);
 }

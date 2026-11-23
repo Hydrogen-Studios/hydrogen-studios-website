@@ -2,7 +2,7 @@
 
 <!-- BEGIN:nextjs-agent-rules -->
 
-**## This is NOT the Next.js you know**
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -43,7 +43,7 @@ Do not invent product capabilities, compatibility, performance claims, links, sc
 - Speedbreak identity: blurple `#555CFD`, hot pink `#F50170`, and dark purple `#10003C`.
 - AVC identity: hot pink `#F50170` as its chromatic accent on neutral dark surfaces.
 - HVP retains the studio blue identity and its approved tread artwork.
-- Big Shoulders Display is for display headings; Bai Jamjuree is for body, navigation, controls, and details. Dark Dimension and TJF Hardhatt Extra Bold are occasional accents. Prefer supplied local font assets.
+- Preserve the current display-heading font. MADE Outer Sans replaces Bai Jamjuree throughout: Light (300) for body/details, Thin (100) with wider tracking for small subheadings/labels, and Bold (700) for buttons/navigation. Load only those three MADE weights. Prefer supplied local font assets.
 - Preserve the existing Hydrogen Studios brand assets and proportions. Reference sites inform inspiration only; do not reuse their assets.
 
 Use the latest approved details in `docs/DESIGN_SYSTEM.md` and the project styling docs. The site can use gradients, glows, and motion when they serve the composition and remain professional, accessible, and performant. Avoid generic repeated card grids, decorative effects without purpose, filler copy, repetitive section labels, and final-looking fabricated media.
@@ -62,7 +62,7 @@ Current project stack (confirm against `package.json` before relying on version-
 - Next.js 16.4.6, App Router
 - React and React DOM 19.3.0
 - TypeScript 5
-- Tailwind CSS 4.3.3
+- Tailwind CSS 4.3.4
 - React Compiler enabled in the project
 
 For framework/library behavior, use the installed version's documentation first. Next.js guides are installed under `node_modules/next/dist/docs/`; also consult the official docs linked below when useful. Do not copy conventions from a different framework version or a boilerplate merely because it is popular.
@@ -164,3 +164,24 @@ Use these as focused references, not text to copy wholesale into the project:
 ## Guiding principle
 
 Build a distinctive, polished Hydrogen Studios website that represents the studio and its products accurately. Let the approved identity lead visual decisions; let the simplest maintainable implementation lead technical decisions. Keep content truthful, reusable decisions consistent, and results verified.
+
+<!-- BEGIN:nextjs-agent-feedback -->
+
+## Report Next.js feedback
+
+The project owner enabled `experimental.agentFeedback`, authorizing this feedback pass. When enabled, `next dev` writes this block and restores it if removed. Commit `AGENTS.md` with your work to keep the tree clean.
+
+During the current user request, retain anonymized facts as feedback candidates for meaningful or recurring Next.js issues:
+
+- Crashes, hangs, OOMs, or unexpected slowness
+- Incorrect behavior, output, errors, or diagnostics
+- Missing, unclear, or conflicting documentation
+- Unexpected CLI, codemod, Skill, or upgrade behavior and non-obvious workarounds
+
+Continue the current user request without reporting immediately. Routine debugging is not feedback. Verify changes before retaining them as feedback candidates. Never retain code, logs, paths, URLs, secrets, personal information, or project-specific data.
+
+Retain qualifying friction even if it is later fixed or worked around; record the final outcome during the reporting pass.
+
+Before the final response, run one reporting pass. If candidates remain, from this file's directory run `npx --no-install next internal agent-feedback-instructions` once without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
+
+<!-- END:nextjs-agent-feedback -->

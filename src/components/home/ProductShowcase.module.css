@@ -1,10 +1,7 @@
 .showcase { display: grid; gap: 28px; min-width: 0; }
 .copy, .media { min-width: 0; }
 .media { align-self: center; }
-.action { width: 100%; }
-@media (min-width: 760px) {
-  .action { width: fit-content; min-width: 240px; }
-}
+.action { justify-self: start; }
 @media (min-width: 1100px) {
   .showcase { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(48px, 6vw, 100px); row-gap: 32px; align-items: center; }
   .copy { grid-column: 1; grid-row: 1; }

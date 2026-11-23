@@ -1,0 +1,11 @@
+.links {
+  display: grid;
+  gap: 0;
+}
+
+.links a {
+  min-height: 32px;
+  padding-block: 4px;
+  font-size: var(--text-detail);
+  line-height: 1.5;
+}

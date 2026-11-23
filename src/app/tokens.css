@@ -1,7 +1,7 @@
 /* Existing palette and dimensions, named by role rather than by page. */
 @theme {
   --container-page: 1440px;
-  --radius-button: .375rem;
+  --radius-button: .75rem;
   --color-background: #090c12;
   --color-foreground: #f1f4f9;
   --color-breaker-blue: #2a67fe;
@@ -20,6 +20,11 @@
   --color-hot-pink: #f50170;
   --color-speedbreak-background: #10003c;
   --color-display-accent: #6998ff;
+  --tracking-body: .02em;
+  --tracking-bold: .08em;
+  --tracking-subheading: .24em;
+  --tracking-display: 0em;
+  --leading-display: 0.97;
   --text-xs--line-height: inherit;
   --text-sm--line-height: inherit;
   --text-base--line-height: inherit;
@@ -30,9 +35,9 @@
   --text-label: .8125rem;
   --text-label--line-height: 1.5;
   --text-section: clamp(3.5rem, 6.2vw, 6.25rem);
-  --text-section--line-height: 1.05;
+  --text-section--line-height: var(--leading-display);
   --text-product: clamp(2.75rem, 4.4vw, 4.5rem);
-  --text-product--line-height: 1.06;
+  --text-product--line-height: var(--leading-display);
   --spacing-section: clamp(4.5rem, 8vw, 8rem);
   --default-transition-timing-function: ease;
   --breakpoint-compact: 375px;
@@ -42,9 +47,9 @@
 }
 
 @theme inline {
-  --font-heading: var(--font-big-shoulders), sans-serif;
-  --font-body: var(--font-bai-jamjuree), sans-serif;
-  --font-sans: var(--font-bai-jamjuree), sans-serif;
+  --font-heading: var(--font-header), sans-serif;
+  --font-body: var(--font-made-outer-sans), sans-serif;
+  --font-sans: var(--font-made-outer-sans), sans-serif;
   --color-project-accent: var(--project-accent);
   --color-project-text: var(--project-text);
   --color-project-soft: var(--project-soft);
@@ -55,15 +60,15 @@
 :root {
   --page-gutter: 40px;
   --scroll-offset: 106px;
-  --font-display: var(--font-big-shoulders), sans-serif;
+  --font-display: var(--font-header), sans-serif;
   --motion-fast: 200ms;
-  --glass-background: #0c1422f5;
-  --glass-tint: #101925a8;
-  --glass-blur: 16px;
-  --glass-edge-light: #edf6ff80;
-  --glass-edge-soft: #c4ddff24;
-  --glass-border: #dcecff14;
-  --glass-shadow: 0 12px 40px #0004, 0 2px 8px #0002;
+  --glass-background: rgba(19, 19, 19, 0.4);
+  /* Fine rim, upper-left key light, then a softer cool lower-right reflection. */
+  --glass-inset-shadow:
+    inset 0 0 2px 1px rgba(255, 255, 255, 0.15),
+    inset 1px 1.5px 2px -.5px rgb(255 255 255 / .6),
+    inset -1px -2px 8px -3px rgb(167 203 255 / .1);
+  --glass-shadow: 0 8px 32px rgb(0 0 0 / .2), 0 5px 50px 5px rgb(0 0 0 / .2);
   --radius-header: 20px;
   --project-accent: #6395ff;
   --project-secondary: var(--color-breaker-blue);

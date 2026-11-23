@@ -6,7 +6,7 @@ type HomeAnchor = `/#${"studio" | "speedbreak" | "assets" | "find-us" | "avc" | 
 export const site = {
   name: "Hydrogen Studios",
   legalName: "Hydrogen Studios, LLC",
-  tagline: "A game studio with cars on the brain.",
+  tagline: "From vehicle physics to virtual worlds.",
   routes: { home: "/", speedbreak: "/speedbreak", avc: "/avc", hvp: "/hvp" } satisfies Record<string, SitePath>,
   anchors: { studio: "/#studio", speedbreak: "/#speedbreak", tools: "/#assets", contact: "/#find-us", avc: "/#avc", hvp: "/#hvp" } satisfies Record<string, HomeAnchor>,
   products: { avc: "Advanced Vehicle Camera", hvp: "Hydrogen Vehicle Physics" },
