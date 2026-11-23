@@ -8,7 +8,7 @@ import ParallaxBackground from "@/components/media/ParallaxBackground";
 export default function SpeedbreakPreview() {
   return (
     <section id="speedbreak" className={styles.section} aria-labelledby="speedbreak-title">
-      {/* <ParallaxBackground src="/media/wallpaper2.png" speed={0.9} /> */}
+      <ParallaxBackground src="/media/wallpaper2.png" speed={0.9} />
       <Container className="relative z-1">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
           <ChapterLabel>HYDROGEN STUDIOS PRESENTS</ChapterLabel>
