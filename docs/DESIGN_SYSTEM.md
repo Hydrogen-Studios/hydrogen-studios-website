@@ -6,6 +6,7 @@
 - **Tone:** Professional and capable, but with a "cool," immersive edge.
 
 ## 2. Color System
+- **Page-neutral colors (2026-11-23):** Shared foreground, copy, muted, caption, focus, border, and surface tokens use unsaturated white with role-specific alpha. Text opacity is 94% / 76% / 68% / 64% for foreground / copy / muted / caption; borders use 16%, surfaces 5% or 2%, and focus 85%. Shared glass reflections are neutral white. Project borders/surfaces inherit these shared values. Product accents, colored titles/links, and intentional background identities remain chromatic.
 - **Confirmed Colors:**
     - **Breaker Blue:** `#2a67fe` (Primary accent)
     - **Dark Blue:** `#023455` (Secondary/Deep blue)

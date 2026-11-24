@@ -1,5 +1,14 @@
 # Content Status
 
+## Plugin technical brief update — 2026-11-23
+
+- Both plugin routes use the shared technical brief layout: Developer Tools chapter label, equally spaced title, description, inline book/cart resource controls, demo/content column, and Technical specifications sidebar.
+- The sidebar shares `GlassPanel` with the homepage plugin previews, preserving their radius, translucent surface, blur, and shadows. Existing shared typography, container, project colors, and link styles are reused.
+- The user confirmed Unreal Engine **5.8+** for both plugins, superseding older compatibility-pending notes below.
+- The user supplied AVC's direct Fab URL: https://www.fab.com/listings/9429a46e-b835-432e-8dbd-6eff1d705032. AVC documentation and demo are preserved; its documentation query string was corrected to use a literal `&` in the JSX value.
+- HVP has no listing yet. Per user direction its tentative Fab button is disabled and labeled “Coming soon.” HVP documentation, demonstration media, detailed features, and product support destinations remain pending; no capabilities or URLs were inferred.
+- Verification: production build (including TypeScript), focused ESLint, and diff whitespace checks passed. Browser checks covered both routes at desktop and narrow widths without horizontal overflow, equal title margins (40px desktop / 32px narrow), panel radius (20px) and blur (12px), resource destinations, visible keyboard focus, and AVC click-to-play playback. Changes remain local.
+
 | Page | Content Element | Source / Status | Placeholder Status |
 |---|---|---|---|
 | **Homepage** | Studio Intro | New approved manifesto and exact supporting copy from `../homepagespec-clean.md` implemented; cinematic automotive artwork pending | [ ] |

@@ -32,7 +32,7 @@ export function ProjectOverview({ title, children }: { title: string; children: 
   return (
     <div className="mb-[35px] grid grid-cols-1 gap-[25px] border-t border-project-border pt-[25px] tablet:mb-[50px] tablet:grid-cols-[1fr_1.3fr] tablet:gap-20 tablet:pt-[35px]">
       <h2 className="max-w-[500px] text-[clamp(2.25rem,3.7vw,3.8rem)]">{title}</h2>
-      <div className="[&>p]:max-w-[650px] [&>p]:text-[#b9c9df] [&>p+p]:mt-[22px]">{children}</div>
+      <div className="[&>p]:max-w-[650px] [&>p]:text-copy [&>p+p]:mt-[22px]">{children}</div>
     </div>
   );
 }

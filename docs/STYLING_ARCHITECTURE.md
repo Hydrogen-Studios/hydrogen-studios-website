@@ -1,5 +1,21 @@
 # Styling architecture and migration verification
 
+## Consistent Fab controls — 2026-11-23
+
+Both plugin Fab controls now reuse the secondary action treatment exported by `ActionLink`: neutral translucent fill, subtle border, rounded corners, cart icon, and matching compact padding/type. AVC remains an active link to its confirmed listing; HVP remains a disabled “Coming soon” button. Documentation retains its text-link treatment. Production build passed; browser inspection confirmed matching radius, surface, border, and height, plus the correct AVC destination and disabled HVP state.
+
+## Page-neutral color tokens — 2026-11-23
+
+Replaced blue-tinted shared text, border, surface, and focus colors with white alpha values in `tokens.css`. The lower glass reflection is now neutral white. Project border/surface variables reference the shared tokens, with the AVC and Speedbreak structural color overrides removed. The older project overview's hardcoded blue body text now consumes `text-copy`. Product accents and page backgrounds retain their identity. Production build passed; browser inspection on AVC confirmed neutral computed RGBA text and borders, and visual review showed no blue cast in those elements.
+
+## Shared plugin technical brief — 2026-11-23
+
+Follow-up spacing refinement: plugin titles now scale to 128px (previously 100px), with equal 24px desktop / 16px mobile vertical margins (previously 40px / 32px). Resource links sit 24px below the description (previously 8px). Production build passed; browser checks confirmed the desktop values and no horizontal overflow at desktop or narrow widths.
+
+`components/projects/PluginPage.tsx` now owns the shared AVC/HVP layout, with source-grounded content and external destinations in `lib/plugin-content.ts`. It uses the existing container, chapter label, text links, media player, typography, and product theme tokens. `ProjectPage` continues to serve Speedbreak unchanged. Layout and responsive rules remain Tailwind utilities; no page styling was added to globals.
+
+`components/ui/GlassPanel.tsx` centralizes the unchanged homepage preview panel treatment and is used by both homepage plugin previews and the new specification panels. It reuses the existing global radius and glass shadow tokens plus the original translucent black surface and 12px backdrop blur. Padding remains the responsibility of each consumer.
+
 ## Parallax image quality — 2026-11-23
 
 Parallax images default to `quality={90}`; Next's image quality allowlist is `[75, 90]` so other images retain their existing default. The component measures the cover-rendered image width using aspect ratio, section height, and parallax margin, then supplies that width through `sizes` for browser DPR/srcset selection. Explicit `sizes` still overrides automatic sizing; `quality` can be 75 or 90. Measurements update on image load, section resize, viewport resize, or motion-preference changes, not scrolling. The current user-selected source remains `/media/wallpaper2.png` (4403×2458), with speed and vignette settings preserved. Mobile verification requested `w=1080&q=90` with a 1027px cover width inside a 375px box. Build and focused lint passed.

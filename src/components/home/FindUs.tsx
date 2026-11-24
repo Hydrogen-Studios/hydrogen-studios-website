@@ -37,7 +37,7 @@ export default function FindUs() {
                     <a href={href} className="group grid min-h-[112px] grid-cols-[24px_minmax(0,1fr)_16px] items-center gap-4 py-6 transition-colors hover:text-focus focus-visible:text-focus active:text-muted">
                       <SocialIcon name={icon} />
                       <span className="min-w-0">
-                        <span className="block text-lg font-bold">{label}</span>
+                        <span className="block text-lg uppercase font-bold">{label}</span>
                         <span className="mt-1 block wrap-anywhere text-sm text-muted">{description}</span>
                       </span>
                       <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-visible:translate-x-0.5">↗</span>

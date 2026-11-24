@@ -1,21 +1,21 @@
-/* Existing palette and dimensions, named by role rather than by page. */
+/* Brand colors stay chromatic; shared neutrals composite over each page's background. */
 @theme {
   --container-page: 1440px;
   --radius-button: .75rem;
   --color-background: #090c12;
-  --color-foreground: #f1f4f9;
+  --color-foreground: rgb(255 255 255 / .94);
   --color-breaker-blue: #2a67fe;
   --color-accent: var(--color-breaker-blue);
   --color-accent-hover: #1956df;
   --color-footer: #070b12;
   --color-dark-blue: #023455;
-  --color-muted: #a6b3c8;
-  --color-border: #2b3445;
-  --color-surface: #0f1725;
-  --color-surface-hero: #090e17;
-  --color-copy: #b9c6da;
-  --color-caption: #9eafc9;
-  --color-focus: #a7cbff;
+  --color-muted: rgb(255 255 255 / .68);
+  --color-border: rgb(255 255 255 / .16);
+  --color-surface: rgb(255 255 255 / .05);
+  --color-surface-hero: rgb(255 255 255 / .02);
+  --color-copy: rgb(255 255 255 / .76);
+  --color-caption: rgb(255 255 255 / .64);
+  --color-focus: rgb(255 255 255 / .85);
   --color-speedbreak-blurple: #555cfd;
   --color-hot-pink: #f50170;
   --color-speedbreak-background: #10003c;
@@ -63,19 +63,19 @@
   --font-display: var(--font-header), sans-serif;
   --motion-fast: 200ms;
   --glass-background: rgba(19, 19, 19, 0.4);
-  /* Fine rim, upper-left key light, then a softer cool lower-right reflection. */
+  /* Neutral reflections inherit the color of the background through transparency. */
   --glass-inset-shadow:
     inset 0 0 2px 1px rgba(255, 255, 255, 0.15),
     inset 1px 1.5px 2px -.5px rgb(255 255 255 / .6),
-    inset -1px -2px 8px -3px rgb(167 203 255 / .1);
+    inset -1px -2px 8px -3px rgb(255 255 255 / .1);
   --glass-shadow: 0 8px 32px rgb(0 0 0 / .2), 0 5px 50px 5px rgb(0 0 0 / .2);
   --radius-header: 20px;
   --project-accent: #6395ff;
   --project-secondary: var(--color-breaker-blue);
   --project-text: #c1d8ff;
   --project-soft: #b4ceff;
-  --project-border: #344861;
-  --project-surface: #101c30;
+  --project-border: var(--color-border);
+  --project-surface: var(--color-surface);
   --project-background: var(--color-background);
   --project-action: var(--color-breaker-blue);
   --project-action-hover: #1956df;

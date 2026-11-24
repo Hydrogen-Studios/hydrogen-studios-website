@@ -1,5 +1,6 @@
 import Container from "@/components/layout/Container";
 import ChapterLabel from "@/components/ui/ChapterLabel";
+import GlassPanel from "@/components/ui/GlassPanel";
 import AvcPreview from "./AvcPreview";
 import HvpPreview from "./HvpPreview";
 import ParallaxBackground from "@/components/media/ParallaxBackground";
@@ -17,12 +18,12 @@ export default function DeveloperTools() {
         <p className="mt-6 max-w-[560px] text-base text-muted">[VERIFY PRODUCT RELATIONSHIP]</p>
         <p className="mt-2 text-label text-muted">Development preview · Internal project use awaiting confirmation.</p>
         <div className="mt-16 grid gap-12 tablet:mt-20 desktop:mt-28">
-          <div className="w-full rounded-[var(--radius-header)] bg-black/50 p-6 shadow-[var(--glass-shadow),var(--glass-inset-shadow)] backdrop-blur-md tablet:p-10 desktop:p-12">
+          <GlassPanel className="w-full p-6 tablet:p-10 desktop:p-12">
             <AvcPreview />
-          </div>
-          <div className="w-full rounded-[var(--radius-header)] bg-black/50 p-6 shadow-[var(--glass-shadow),var(--glass-inset-shadow)] backdrop-blur-md tablet:p-10 desktop:p-12">
+          </GlassPanel>
+          <GlassPanel className="w-full p-6 tablet:p-10 desktop:p-12">
             <HvpPreview />
-          </div>
+          </GlassPanel>
         </div>
       </Container>
     </section>
