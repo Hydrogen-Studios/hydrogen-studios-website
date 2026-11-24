@@ -103,8 +103,9 @@
   .nav > :nth-child(2)::before, .nav > :nth-child(3)::before { content: ""; position: absolute; left: -22px; top: 50%; height: 20px; transform: translateY(-50%); pointer-events: none; }
   .navLink { justify-content: end; min-height: 44px; border-bottom: 0; font-size: 1.1rem; }
   .plugins { position: relative; }
-  .drawer { display: block; transition: none; }
-  .drawerContent { overflow: visible; }
-  .panel { position: absolute; isolation: isolate; top: calc(100% + 30px); left: -80px; width: 450px; padding: 10px 30px; border-radius: var(--radius-header); background: transparent; box-shadow: var(--glass-shadow); }
+  /* Reveal through a growing viewport; the margin leaves room for the glass shadow. */
+  .drawer { position: absolute; top: calc(100% - 34px); left: -144px; width: 578px; pointer-events: none; }
+  .panel { position: relative; isolation: isolate; width: 450px; margin: 64px; padding: 10px 30px; border-radius: var(--radius-header); background: transparent; box-shadow: var(--glass-shadow); transform: translateY(-6px); transition: transform 280ms ease; }
+  .drawer[data-open="true"] .panel { transform: translateY(0); pointer-events: auto; }
   .panel::before, .panel::after { display: block; }
 }
