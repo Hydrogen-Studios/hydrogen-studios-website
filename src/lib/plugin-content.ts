@@ -2,6 +2,8 @@ export type PluginContent = {
   id: "avc" | "hvp";
   title: readonly [string, string];
   summary: string;
+  price?: string;
+  professionalPrice?: string;
   documentation?: string;
   fab?: string;
   specifications: readonly (readonly [string, string])[];
@@ -13,6 +15,8 @@ export const plugins: Record<PluginContent["id"], PluginContent> = {
     id: "avc",
     title: ["Advanced", "Vehicle Camera"],
     summary: "A customizable, modular camera system for vehicle and non-vehicle pawns.",
+    price: "24.99",
+    professionalPrice: "44.99",
     documentation: "https://hydrogenstudios.notion.site/571ddd591baa4eb0b1b6c01ba2f8e1d5?v=5ee276a6c52143d381bce73a6ce6c979&pvs=4",
     fab: "https://www.fab.com/listings/9429a46e-b835-432e-8dbd-6eff1d705032",
     specifications: [

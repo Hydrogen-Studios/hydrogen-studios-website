@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 import styles from "./ScrollReveal.module.css";
 
 // Reveal content blocks together; nested text, icons, and list items follow their block.
-const blocks = "h1, h2, h3, p, ul, ol, dl, figure, a, [data-reveal]";
+const blocks = "h1, h2, h3, p, ul, ol, dl, figure, a, button, [data-reveal]";
 
 export default function ScrollReveal({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);

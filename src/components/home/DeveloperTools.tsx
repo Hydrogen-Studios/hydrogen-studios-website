@@ -10,13 +10,9 @@ export default function DeveloperTools() {
     <section id="assets" className="relative isolate border-y border-border bg-surface-hero py-section" aria-labelledby="assets-title">
       <ParallaxBackground src="/media/wallpaper4a.png" speed={0.75} />
       <Container>
-        <div className="flex flex-wrap justify-between gap-5">
-          <ChapterLabel>DEVELOPER TOOLS</ChapterLabel>
-          <p className="text-label font-thin text-muted">UNREAL ENGINE ASSETS</p>
-        </div>
+        <ChapterLabel>DEVELOPER TOOLS</ChapterLabel>
         <h2 id="assets-title" className="uppercase mt-10 max-w-[850px] text-section">From our studio to yours.</h2>
-        <p className="mt-6 max-w-[560px] text-base text-muted">[VERIFY PRODUCT RELATIONSHIP]</p>
-        <p className="mt-2 text-label text-muted">Development preview · Internal project use awaiting confirmation.</p>
+        <p className="mt-6 max-w-[560px] text-base text-muted">Explore our Unreal Engine camera and vehicle systems.</p>
         <div className="mt-16 grid gap-12 tablet:mt-20 desktop:mt-28">
           <GlassPanel className="w-full p-6 tablet:p-10 desktop:p-12">
             <AvcPreview />

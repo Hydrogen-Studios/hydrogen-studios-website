@@ -6,7 +6,7 @@ export default function HvpPreview() {
   return (
     <ProductShowcase id="hvp" identifier="02 / VEHICLE PHYSICS" title={site.products.hvp.toUpperCase()}
       description="A simcade modular async vehicle physics system for Unreal Engine 5."
-      features={["[VERIFY HVP FEATURE 1]", "[VERIFY HVP FEATURE 2]", "[VERIFY HVP FEATURE 3]"]}
+      features={["Simcade vehicle physics", "Modular architecture", "Asynchronous physics"]}
       href={site.routes.hvp} cta="EXPLORE HVP">
       <figure>
         <div className={`${styles.composition} relative grid aspect-video place-items-center overflow-hidden`} aria-hidden="true">

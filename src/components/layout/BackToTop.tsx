@@ -12,6 +12,7 @@ export default function BackToTop() {
       onClick={(event) => {
         event.preventDefault();
         window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+        document.getElementById("main-content")?.focus({ preventScroll: true });
       }}
     >
       BACK TO TOP <span aria-hidden="true">↑</span>

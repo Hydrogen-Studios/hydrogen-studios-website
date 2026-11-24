@@ -25,10 +25,10 @@ export default function StudioHero() {
             {heroNavigation.map(({ number, label, subtitle, href }) => (
               <li data-intro-support key={number} className="border-b border-border">
                 <SectionLink href={href} className="group grid grid-cols-[24px_minmax(0,1fr)] items-start gap-4 py-5 transition-colors hover:text-focus focus-visible:text-focus active:text-muted desktop:gap-5 desktop:py-6">
-                  <span className="pt-1 text-label text-muted">{number}</span>
+                  <span className={`${styles.destinationNumber} mt-1 text-label text-muted`}>{number}</span>
                   <span>
                     <span className={styles.destination}>{label}</span>
-                    <span className="mt-2 block text-sm text-muted">{subtitle}</span>
+                    <span className={`${styles.destinationSubtitle} mt-4 block text-sm text-muted`}>{subtitle}</span>
                   </span>
                 </SectionLink>
               </li>
@@ -36,7 +36,7 @@ export default function StudioHero() {
           </ol>
         </nav>
       </Container>
-      <p data-intro-support className="absolute inset-x-5 bottom-18 text-center text-xs text-muted desktop:inset-x-48 desktop:bottom-5">Cinematic automotive artwork pending · Development preview</p>
+      <p data-intro-support className="absolute inset-x-5 bottom-18 text-center text-xs text-muted desktop:inset-x-48 desktop:bottom-5">Studio artwork · Development preview</p>
     </HeroIntro>
   );
 }

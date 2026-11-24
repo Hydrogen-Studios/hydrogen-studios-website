@@ -1,5 +1,50 @@
 # Styling architecture and migration verification
 
+## Final license label treatment — 2026-11-24
+
+At the user's request the PERSONAL/PROFESSIONAL label again uses the MENU/CLOSE-style 280ms eased crossfade with a 4px slide. The numeric amount retains the separate single-value fade-out/swap/fade-in implementation. Current local styling sets the Overview heading to 40px and keeps the latest user-edited neutral opacity and homepage copy-spacing values. Final full-site lint and production build (including TypeScript) passed before committing.
+
+## Single-value pricing animation correction — 2026-11-24
+
+Replaced the two stacked CSS price/label layers with one displayed value driven by explicit idle/out/in phases. The selected request is stored separately from the displayed license: fade out for 100ms, update text on the price opacity transition-end, then fade in for 140ms. Repeated clicks update the latest request rather than queueing delayed layers. Only an invisible label-width reservation remains; there is exactly one rendered amount. Switching reduced-motion on settles directly to the latest requested license, and reduced-motion activation skips animation. Existing icon rotation and pointer stacking remain intact. Build, TypeScript, focused lint, and whitespace checks passed. Browser checks covered AVC forward/reverse pointer and keyboard activation, rapid double-click recovery to idle, a single amount at opacity 1 after settling, and HVP keyboard switching/settling with placeholders. This supersedes the earlier stacked sequential-opacity implementation.
+
+## Price readability and Overview heading — 2026-11-24
+
+Replaced the simultaneous label/amount crossfade and 4px slide with two sequential opacity fades: 140ms out, then 140ms in, ease-out, with no text transform. Outgoing/incoming values no longer overlap visually; existing fixed grid sizing, click targets, live announcements, and reduced-motion handling remain. Browser sampling confirmed the outgoing amount was fully transparent before the new amount appeared, with transform:none on both.
+
+The user selected “Overview” to replace “Technical specifications” and requested approximately double the heading size. Both plugin panels use 56px headings, reduced to 48px below 375px. Browser checks confirmed the heading fits its desktop panel and even the checked 288px narrow viewport without horizontal overflow. Production build passed for the transition/rename; focused lint and TypeScript passed after the heading-size adjustment.
+
+## Hero navigation text alignment — 2026-11-24
+
+Removed the numbers' extra 4px top padding. Hero link numbers, titles, and subtitles now use scoped text-box trimming to capital tops and alphabetic baselines, so differing font leading no longer makes equal row padding look unequal. Existing row padding remains 20px on mobile/tablet and 24px on desktop, with the existing title/subtitle gap, link targets, and typography preserved. Browser measurements at 390, 767, and 1440 CSS pixels confirmed all four number/title tops match, top/bottom spacing matches at 20/20 or 24/24px, and no horizontal overflow. Browsers without text-box trimming retain the normal line-box fallback. Focused lint passed.
+
+## License/price switching motion — 2026-11-24
+
+`LicensePrice.module.css` layers both license labels and price amounts in shared grid cells, crossfading and sliding them by 4px together without resizing the button or price slot. CSS transitions reverse naturally on repeated activation; there are no timers or remounts. Both the license and MENU/CLOSE animations consume shared 280ms/ease switch tokens in `tokens.css`. USD remains stationary. Visual layers are hidden from assistive technology, with a single selected license/price announced through the existing live region; reduced-motion inherits global transition suppression. Build and focused lint passed. Browser checks verified synchronized intermediate opacity values for label/price, matching duration/easing, stable button width, AVC pointer switching between $24.99 and $44.99, and HVP keyboard switching with placeholder prices.
+
+## Responsive audit and fixes — 2026-11-24
+
+The user expanded a read-only site audit to authorize fixes. Focus was the homepage, shared navigation, and plugin routes, with a light Speedbreak check. Browser checks sampled actual CSS viewport widths 320, 390, 767 (tablet), 1024, 1100, and 1440; these are sampled page/width combinations, not an exhaustive matrix or a cross-browser claim.
+
+- Plugin resource controls keep label/status phrases intact when wrapping, with left-aligned text rather than centered orphan words. Disabled status sizing, light font weight, and no-underline treatment remain.
+- At the 1100px desktop transition the plugin title's font size previously used the whole viewport despite losing space to the pricing column, causing an unnecessary third line. The title now consumes a container-relative desktop size (13.5cqw capped at 128px), preserving the larger approved mobile size and wide title scale.
+- Homepage section links now transfer focus to the target heading after scrolling. Back to Top transfers focus to main content. Previously keyboard navigation remained at the original control, allowing the next Tab to jump back to the wrong section.
+- Replaced raw homepage product-relationship review notes with neutral factual introductory copy; HVP's three feature verification tokens are now the supplied description's confirmed descriptors. The hero's outdated artwork-pending caption now identifies the already-displayed studio artwork. Missing product details, build downloads, media, prices, and destinations remain pending.
+
+Browser checks verified mobile/tablet menus, nested plugin links, desktop plugin dropdown, both license selectors by text/icon, footer-to-product navigation, homepage section focus, Back to Top focus, AVC player activation, correct disabled resource semantics, and intact internal anchor targets. No horizontal overflow was found in the checked combinations; no overflowing controls remained at 320px on HVP. Speedbreak passed a narrow-width overflow/readability spot check. External destination URLs were reviewed in source; external services were not exhaustively retested. Build (including TypeScript), full-site lint, and diff whitespace checks passed. No new dependencies or deployment.
+
+## Mobile menu alignment and reveal — 2026-11-24
+
+Synchronization follow-up: MENU/CLOSE crossfade/slide, plus/minus stroke rotation/fade, mobile drawer reveal, and panel slide all consume the header-scoped `--menu-motion-duration: 280ms` and `--menu-motion-easing: ease`. They share the same menuOpen state, start with zero animation delay, and reverse together. Closing visibility changes only after the shared duration so the exit stays visible. Desktop plugin dropdowns use the same tokens. Production build passed.
+
+The mobile MENU/CLOSE control now uses a fixed 18px SVG plus/minus, a 10px label gap (previously 20px), unit line height, and a 1px optical label adjustment. The mobile navigation now reveals through a grid viewport with the same 280ms ease timing and -6px-to-zero slide as the desktop plugin dropdown, with shadow clearance around the glass panel. It remains mounted for closing motion; closed mobile content is inert. A breakpoint subscription releases inert on desktop, where the wrappers use display:contents and the existing dropdown remains unchanged. Existing reduced-motion rules suppress the transitions.
+
+Build and focused lint passed. Browser verification covered narrow-layout visual alignment, opening/closing the main menu and nested plugin links, Escape closing the nested menu then main menu with focus restoration, closed menu content disappearing from the accessibility tree, desktop plugin expansion after resizing, and no horizontal overflow at the checked mobile/desktop widths.
+
+## Button reveal parity — 2026-11-23
+
+Added `button` to the shared ScrollReveal block selector. Previously standalone buttons were excluded while anchor links participated, making disabled demo/Fab controls appear immediately. Nested controls still follow an already-selected parent block, and reduced-motion/focus behavior is unchanged. Build and focused lint passed. Browser checks on AVC and HVP confirmed disabled controls begin at opacity 0 with a -12px vertical offset and finish at opacity 1 with no offset, retaining their disabled state.
+
 ## Consistent Fab controls — 2026-11-23
 
 Both plugin Fab controls now reuse the secondary action treatment exported by `ActionLink`: neutral translucent fill, subtle border, rounded corners, cart icon, and matching compact padding/type. AVC remains an active link to its confirmed listing; HVP remains a disabled “Coming soon” button. Documentation retains its text-link treatment. Production build passed; browser inspection confirmed matching radius, surface, border, and height, plus the correct AVC destination and disabled HVP state.

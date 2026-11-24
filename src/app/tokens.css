@@ -9,13 +9,13 @@
   --color-accent-hover: #1956df;
   --color-footer: #070b12;
   --color-dark-blue: #023455;
-  --color-muted: rgb(255 255 255 / .68);
+  --color-muted: rgb(255 255 255 / .4);
   --color-border: rgb(255 255 255 / .16);
   --color-surface: rgb(255 255 255 / .05);
   --color-surface-hero: rgb(255 255 255 / .02);
-  --color-copy: rgb(255 255 255 / .76);
-  --color-caption: rgb(255 255 255 / .64);
-  --color-focus: rgb(255 255 255 / .85);
+  --color-copy: rgb(255 255 255 / .6);
+  --color-caption: rgb(255 255 255 / .4);
+  --color-focus: var(--color-breaker-blue); /*rgb(255 255 255 / .2); */
   --color-speedbreak-blurple: #555cfd;
   --color-hot-pink: #f50170;
   --color-speedbreak-background: #10003c;
@@ -62,6 +62,8 @@
   --scroll-offset: 106px;
   --font-display: var(--font-header), sans-serif;
   --motion-fast: 200ms;
+  --motion-switch-duration: 280ms;
+  --motion-switch-easing: ease;
   --glass-background: rgba(19, 19, 19, 0.4);
   /* Neutral reflections inherit the color of the background through transparency. */
   --glass-inset-shadow:

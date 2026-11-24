@@ -1,7 +1,6 @@
 import Container from "@/components/layout/Container";
 import ChapterLabel from "@/components/ui/ChapterLabel";
 import SocialIcon, { type SocialIconName } from "@/components/ui/SocialIcon";
-import ParallaxBackground from "@/components/media/ParallaxBackground";
 import { site } from "@/lib/site-config";
 
 type Destination = { icon: SocialIconName; label: string; description: string; href: string };

@@ -1,0 +1,11 @@
+.swap { display: grid; text-align: right; }
+.value, .licenseLabel {
+  grid-area: 1 / 1;
+  pointer-events: none;
+}
+.licenseLabel { transition: opacity var(--motion-switch-duration) var(--motion-switch-easing), transform var(--motion-switch-duration) var(--motion-switch-easing); }
+.professionalLabel { opacity: 0; transform: translateY(4px); }
+.root[data-requested-license="professional"] .personalLabel { opacity: 0; transform: translateY(-4px); }
+.root[data-requested-license="professional"] .professionalLabel { opacity: 1; transform: translateY(0); }
+.value { opacity: 1; transition: opacity 140ms ease-out; }
+.root[data-phase="out"] .value { opacity: 0; transition-duration: 100ms; }

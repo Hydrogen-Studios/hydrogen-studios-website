@@ -1,5 +1,25 @@
 # Content Status
 
+## Responsive audit content cleanup — 2026-11-24
+
+With user authorization to fix audit findings, raw `[VERIFY PRODUCT RELATIONSHIP]` and `[VERIFY HVP FEATURE ...]` strings were removed from the visible homepage. The introduction now says “Explore our Unreal Engine camera and vehicle systems.” HVP highlights restate only its directly supplied simcade, modular, async description. The displayed hero wallpaper is labeled “Studio artwork · Development preview” rather than claiming its artwork is missing. This supersedes the older visible-placeholder descriptions below; it does not confirm internal project use or add HVP product capabilities. Detailed HVP features/media/destinations, download builds for both products, and HVP prices remain outstanding.
+
+## License pricing toggle — 2026-11-23
+
+Pointer follow-up: the large price text intercepted hits over the license control. A positioned stacking layer now keeps the toggle above that text. Browser pointer clicks on the label and SVG were verified independently on AVC and HVP; AVC changed to $44.99 and back to $24.99, while HVP changed licenses with placeholder prices. This resolves the earlier pointer-test limitation. The cycle icon rotates -90deg on hover/focus with the shared 200ms ease timing, returning on exit; reduced-motion suppresses rotation. Computed hover rotation, timing, and hit target were checked in-browser.
+
+Both plugin pages now default to a right-aligned PERSONAL license toggle above the price. It switches to PROFESSIONAL and back, with a two-arrow cycle icon. AVC Personal is user-confirmed at $24.99 USD; Professional is user-confirmed at $44.99 USD. Both HVP prices remain placeholders. The toggle matches the USD text's 14px size and neutral muted color, brightens to white on hover/focus, and uses the header's 200ms ease color transition. Its top aligns with the title on desktop. The small client component keeps the rest of each page server-rendered, announces the selected license/price, and groups with the existing reveal animation. Build and focused lint passed. Browser checks confirmed both AVC prices with Enter/Space, HVP placeholder switching, computed type/color/transition values, and desktop top alignment without overflow. Pointer automation did not reliably activate the control in the current browser surface; keyboard interaction was verified.
+
+## Demo download controls — 2026-11-23
+
+Added a native disabled “DOWNLOAD DEMO · COMING SOON” button next to Documentation on both plugin pages, with an arrow-into-tray icon. Shared text-control classes match documentation typography, height, spacing, and icon size; disabled demo controls use neutral muted text. Controls wrap on narrow screens. Neither asset has a downloadable build, and no download destinations were invented. Production build and focused lint passed; HTTP checks confirmed disabled demo controls render on both routes.
+
+## Asset price layout — 2026-11-23
+
+Follow-up: user confirmed AVC at **$24.99 USD**. HVP remains `$XX USD`. Both prices now render at 88px rather than 64px, and the visible Price placeholder labels were removed. Title-to-description margins were halved to 8px mobile / 12px tablet and desktop. Production build passed.
+
+Both plugin pages now display an unboxed, right-aligned price group at the top of the title's desktop grid row. Each shows `$XX USD` and “Price placeholder” until prices are supplied. The existing Fab control moved into this group: AVC retains its confirmed destination, HVP retains its disabled Coming soon state. Documentation remains beneath the description; Technical specifications keeps its glass panel. On narrow layouts pricing stacks below the introduction. Build passed; browser checks confirmed matching desktop title/price top positions on both routes and no horizontal overflow on desktop or the checked narrow HVP viewport. No actual prices or license terms have been inferred.
+
 ## Plugin technical brief update — 2026-11-23
 
 - Both plugin routes use the shared technical brief layout: Developer Tools chapter label, equally spaced title, description, inline book/cart resource controls, demo/content column, and Technical specifications sidebar.

@@ -25,3 +25,9 @@
   letter-spacing: var(--font-tracking);
   line-height: var(--leading-display);
 }
+
+/* Align actual capital tops and space rows from the text rather than font leading. */
+.destinationNumber, .destination, .destinationSubtitle {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}

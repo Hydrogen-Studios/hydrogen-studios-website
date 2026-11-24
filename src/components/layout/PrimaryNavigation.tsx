@@ -2,15 +2,25 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { site } from "@/lib/site-config";
 import HeaderSocialLinks from "./HeaderSocialLinks";
 import styles from "./Header.module.css";
+
+const desktopQuery = "(min-width: 1100px)";
+function subscribeDesktop(onChange: () => void) {
+  const query = window.matchMedia(desktopQuery);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+const getDesktop = () => window.matchMedia(desktopQuery).matches;
+const getServerDesktop = () => false;
 
 export default function PrimaryNavigation() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [pluginsOpen, setPluginsOpen] = useState(false);
+  const desktopLayout = useSyncExternalStore(subscribeDesktop, getDesktop, getServerDesktop);
   const navRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
   const pluginsRef = useRef<HTMLButtonElement>(null);
@@ -51,9 +61,11 @@ export default function PrimaryNavigation() {
     <div className={styles.navigation} ref={navRef} onBlur={(event) => {
       if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
     }}>
-      <button ref={menuRef} type="button" className={styles.menuToggle} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => {
+      <button ref={menuRef} type="button" className={styles.menuToggle} aria-label={menuOpen ? "CLOSE" : "MENU"} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => {
         setMenuOpen(!menuOpen); setPluginsOpen(false);
-      }}>{menuOpen ? "CLOSE" : "MENU"}<span aria-hidden="true">{menuOpen ? "−" : "+"}</span></button>
+      }}><span className={styles.menuLabel} aria-hidden="true"><span className={styles.menuLabelOpen}>MENU</span><span className={styles.menuLabelClose}>CLOSE</span></span><svg className={styles.menuSymbol} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="square" aria-hidden="true"><path d="M5 12h14" /><path className={styles.menuSymbolVertical} d="M12 5v14" /></svg></button>
+      <div className={styles.mobileDrawer} data-open={menuOpen} inert={!desktopLayout && !menuOpen}>
+      <div className={styles.mobileDrawerContent}>
       <nav id="primary-navigation" className={styles.nav} data-header-glass="menu" data-open={menuOpen} aria-label="Primary navigation">
         <a className={styles.navLink} href={site.routes.home} aria-current={pathname === site.routes.home ? "page" : undefined} onClick={close}>HOME</a>
         <Link className={styles.navLink} href={site.routes.speedbreak} aria-current={pathname === site.routes.speedbreak ? "page" : undefined} onClick={close}>SPEEDBREAK</Link>
@@ -78,6 +90,8 @@ export default function PrimaryNavigation() {
         </div>
         <HeaderSocialLinks className={styles.mobileSocials} />
       </nav>
+      </div>
+      </div>
       <HeaderSocialLinks className={styles.desktopSocials} />
     </div>
   );

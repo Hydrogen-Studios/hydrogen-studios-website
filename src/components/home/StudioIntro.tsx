@@ -14,7 +14,7 @@ export default function StudioIntro() {
             <span className="block">INSPIRED BY ART.</span>
             <span className="block text-accent">BUILT FOR GAMES.</span>
           </h2>
-          <p className="max-w-[440px] text-base text-muted before:mb-6 before:block before:h-0.5 before:w-12 before:bg-accent before:content-[''] desktop:col-start-2 desktop:ml-auto wide:max-w-[420px]">
+          <p className="max-w-[440px] text-base text-copy before:mb-6 before:block before:h-0.5 before:w-12 before:bg-accent before:content-[''] desktop:col-start-2 desktop:ml-auto wide:max-w-[420px]">
             We&apos;re an independent studio bringing together our love for cars, art, and games to create experiences worth remembering.
           </p>
         </div>

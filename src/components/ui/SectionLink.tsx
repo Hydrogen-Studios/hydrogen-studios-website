@@ -19,6 +19,10 @@ export default function SectionLink({ href, ...props }: Props) {
           block: "start",
           behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
         });
+        // Move keyboard navigation to the destination instead of leaving it in the hero.
+        const heading = section.querySelector<HTMLElement>("h1, h2, h3") ?? section;
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
       }}
     />
   );
