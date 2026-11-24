@@ -63,13 +63,17 @@ export default function PrimaryNavigation() {
           <button ref={pluginsRef} type="button" className={styles.navLink} data-active={productPage || pluginsOpen} aria-expanded={pluginsOpen} aria-controls="plugins-directory" onClick={() => setPluginsOpen(!pluginsOpen)}>
             PLUGINS <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="m2 4 4 4 4-4" /></svg>
           </button>
-          <div id="plugins-directory" hidden={!pluginsOpen} className={styles.panel} data-header-glass="plugins">
-            {(["avc", "hvp"] as const).map((product, index) => (
-              <Link key={product} href={site.routes[product]} className={styles.productLink} aria-current={pathname === site.routes[product] ? "page" : undefined} onClick={close}>
-                <span className={styles.productNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                <span>{site.products[product].toUpperCase()}</span><span aria-hidden="true">↗</span>
-              </Link>
-            ))}
+          <div id="plugins-directory" className={styles.drawer} data-open={pluginsOpen} aria-hidden={!pluginsOpen} inert={!pluginsOpen}>
+            <div className={styles.drawerContent}>
+              <div className={styles.panel} data-header-glass="plugins">
+                {(["avc", "hvp"] as const).map((product, index) => (
+                  <Link key={product} href={site.routes[product]} className={styles.productLink} aria-current={pathname === site.routes[product] ? "page" : undefined} onClick={close}>
+                    <span className={styles.productNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                    <span>{site.products[product].toUpperCase()}</span><span aria-hidden="true">↗</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
         <HeaderSocialLinks className={styles.mobileSocials} />

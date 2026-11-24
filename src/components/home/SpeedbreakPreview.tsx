@@ -25,9 +25,9 @@ export default function SpeedbreakPreview() {
         <div className={styles.artwork} data-reveal>
           <p className="text-label text-muted">Artwork placeholder · Not a game screenshot</p>
         </div>
-        <dl className="mt-12 flex flex-col gap-5 border-t border-border pt-6 text-label tablet:flex-row tablet:gap-10 desktop:mt-20">
-          <div><dt className="mb-1 font-thin text-sm text-muted">CURRENT VERSION</dt><dd className="wrap-anywhere text-copy">[CONFIRM CURRENT VERSION]</dd></div>
-          <div className="tablet:border-l tablet:border-border tablet:pl-10"><dt className="mb-1 font-thin text-muted">UP NEXT</dt><dd>ALPHA COMING SOON</dd></div>
+        <dl className="mt-12 flex flex-col gap-5 border-t border-border pt-6 text-label text-lg tablet:flex-row tablet:gap-10 desktop:mt-20">
+          <div><dt className="mb-1 text-xs font-thin text-muted">CURRENT VERSION</dt><dd className="wrap-anywhere">0.5.0</dd></div>
+          <div className="tablet:border-l tablet:border-border tablet:pl-10"><dt className="mb-1 text-xs font-thin text-muted">UP NEXT</dt><dd className="wrap-anywhere">ALPHA COMING SOON</dd></div>
         </dl>
       </Container>
     </section>
