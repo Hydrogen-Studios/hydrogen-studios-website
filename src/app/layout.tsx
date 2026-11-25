@@ -53,6 +53,7 @@ export const metadata: Metadata = {
 };
 
 import Header from "@/components/layout/Header";
+import StudioHeaderBoundary from "@/components/layout/StudioHeaderBoundary";
 import Footer from "@/components/layout/Footer";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 
@@ -68,7 +69,7 @@ export default function RootLayout({
     >
       <body id="top" className="min-h-full flex flex-col">
         <a className="fixed top-3 left-5 z-100 -translate-y-[180%] bg-white px-5 py-3 text-[#0a1120] focus:translate-y-0" href="#main-content">Skip to content</a>
-        <Header />
+        <StudioHeaderBoundary><Header /></StudioHeaderBoundary>
         <main id="main-content" className="flex-1" tabIndex={-1}>{children}</main>
         <ScrollReveal><Footer /></ScrollReveal>
       </body>

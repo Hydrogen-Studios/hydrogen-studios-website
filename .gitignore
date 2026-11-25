@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local-only Speedbreak explorations and generated review artifacts.
+/public/speedbreak-concepts/
+/docs/previews/speedbreak-concepts/
+/docs/previews/speedbreak-six-concepts.zip
+/docs/previews/speedbreak-landing/*
+!/docs/previews/speedbreak-landing/final.jpg
