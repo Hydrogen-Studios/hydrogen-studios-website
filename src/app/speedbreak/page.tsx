@@ -27,8 +27,8 @@ export default function SpeedbreakPage() {
         <PrismCards />
         <div className={`${styles.socials} ${styles.heroSocials}`}>
           <a className={styles.social} href={studioLinks.discord} target="_blank" rel="noopener noreferrer"><span><SocialIcon name="discord" />Discord</span><p>Join the community.</p></a>
-          <div className={`${styles.social} ${styles.unavailable}`} role="link" aria-disabled="true"><span><SupportIcon name="steam" />Wishlist on Steam</span><p>Coming soon.</p></div>
-          <div className={`${styles.social} ${styles.unavailable}`} role="link" aria-disabled="true"><span><SupportIcon name="patreon" />Support on Patreon</span><p>Coming soon.</p></div>
+          <div className={`${styles.social} ${styles.unavailable}`} role="link" aria-disabled="true" data-reveal><span><SupportIcon name="steam" />Wishlist on Steam</span><p>Coming soon.</p></div>
+          <div className={`${styles.social} ${styles.unavailable}`} role="link" aria-disabled="true" data-reveal><span><SupportIcon name="patreon" />Support on Patreon</span><p>Coming soon.</p></div>
         </div>
       </>
     }>
@@ -45,7 +45,7 @@ export default function SpeedbreakPage() {
         <div>
           <p className={styles.worldIntro}>Finding your place is only the beginning.</p>
           <p className={styles.copy}>Car culture runs deep in Blackwater. Build a ride that’s yours, find your way into the underground, and dig into a gritty crime story. There’s more to this city than what you see from behind the wheel.</p>
-          <div className={styles.worldQuote}>Build your ride.<br />Earn your place.<br />Uncover what lies beneath.</div>
+          <div className={styles.worldQuote} data-reveal>Build your ride.<br />Earn your place.<br />Uncover what lies beneath.</div>
           <dl className={styles.facts}>
             {[["Setting", "Blackwater"], ["Genre", "Street-racing RPG"], ["Studio", "Hydrogen Studios"]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl>

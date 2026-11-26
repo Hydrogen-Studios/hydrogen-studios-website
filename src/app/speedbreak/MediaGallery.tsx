@@ -45,7 +45,7 @@ export default function MediaGallery() {
   }, [running]);
 
   return (
-    <div ref={gallery} className={styles.gallery} role="region" aria-roledescription="carousel" aria-label="Studio artwork gallery" onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => {
+    <div ref={gallery} className={styles.gallery} role="region" aria-roledescription="carousel" aria-label="Studio artwork gallery" data-reveal onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => {
       if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
     }} onKeyDown={(event) => {
       if (event.altKey || event.metaKey || event.ctrlKey) return;

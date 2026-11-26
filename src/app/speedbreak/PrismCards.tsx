@@ -10,7 +10,7 @@ export default function PrismCards() {
   const variantClasses = { cars: "", story: styles.foldStory, world: styles.foldWorld };
   const layout = { "--sb-fold-columns": active.columns, "--sb-fold-rows": active.rows } as CSSProperties;
   return (
-    <div className={styles.foldGroup} aria-label="Explore the game pillars">
+    <div className={styles.foldGroup} aria-label="Explore the game pillars" data-reveal>
       <div className={styles.foldLabel}><span className={styles.kicker}>Your way into Blackwater</span><span>Choose a chapter</span></div>
       <div className={styles.foldDeck} style={layout}>
         {pillars.map((pillar) => (

@@ -15,10 +15,10 @@ export default function LandingFrame({ hero, children }: { hero: ReactNode; chil
   const reducedMotion = useReducedMotion();
   const playing = effectsEnabled && !reducedMotion;
   return (
-    <div className={`${styles.page} ${playing ? styles.playing : ""}`} data-reveal-skip>
+    <div className={`${styles.page} ${playing ? styles.playing : ""}`}>
       <div className={styles.opening}>
         <header className={styles.nav} aria-label="Speedbreak header">
-          <div className={styles.brand}>
+          <div className={styles.brand} data-reveal>
             <SectionLink href="#speedbreak-intro" aria-label="Speedbreak introduction">
               <Image className={styles.logo} src="/logos/speedbreak.svg" alt="Speedbreak" width={1028} height={274} sizes="(max-width: 600px) 120px, 148px" preload />
             </SectionLink>
@@ -26,7 +26,7 @@ export default function LandingFrame({ hero, children }: { hero: ReactNode; chil
           </div>
           <div className={styles.navGroup}>
             <nav className={styles.navLinks} aria-label="Speedbreak navigation">
-              {[["The game", "#the-game"], ["Blackwater", "#blackwater"], ["Media", "#speedbreak-media"], ["Progress", "#development"]].map(([label, href]) => <SectionLink key={href} href={href}>{label}</SectionLink>)}
+              {[["Overview", "#the-game"], ["World", "#blackwater"], ["Gallery", "#speedbreak-media"], ["Progress", "#development"], ["FAQ", "#speedbreak-faq"]].map(([label, href]) => <SectionLink key={href} href={href}>{label}</SectionLink>)}
             </nav>
             <div className={styles.headerSocials} role="group" aria-label="Studio social accounts">
               {(["discord", "youtube", "instagram"] as const).map((name) => (
