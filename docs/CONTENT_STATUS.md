@@ -1,5 +1,9 @@
 # Content Status
 
+## Speedbreak timing adjustment — 2026-11-25
+
+User-directed follow-up: card selection, title rotation, and label fades now share a 400ms transition. Hover brightening takes 350ms. This supersedes the timings below; carousel behavior is unchanged. The user authorized committing and pushing this adjustment.
+
 ## Speedbreak motion timing and default autoplay — 2026-11-25
 
 Card selection, title rotation, and label fades now take 480ms instead of 800ms; hover brightening takes 270ms instead of 450ms. Both are 60% of the previous durations. The carousel remains enabled by default and now continues while the pointer is over the images. Explicit pause/play, keyboard-focus pausing, manual selection, offscreen/background-tab pausing, and reduced-motion preferences remain supported. This supersedes the hover-pausing behavior described below. The user authorized committing and pushing this update.
