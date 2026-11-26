@@ -1,5 +1,9 @@
 # Content Status
 
+## Speedbreak motion timing and default autoplay — 2026-11-25
+
+Card selection, title rotation, and label fades now take 480ms instead of 800ms; hover brightening takes 270ms instead of 450ms. Both are 60% of the previous durations. The carousel remains enabled by default and now continues while the pointer is over the images. Explicit pause/play, keyboard-focus pausing, manual selection, offscreen/background-tab pausing, and reduced-motion preferences remain supported. This supersedes the hover-pausing behavior described below. The user authorized committing and pushing this update.
+
 ## Speedbreak landing refinements — 2026-11-25
 
 The user approved these refinements and authorized a full diff review, commit, and push. Review also restricted carousel hover pausing to mouse pointers so touch taps do not trigger simulated hover pauses. Local design studies and raw preview captures remain excluded from version control.

@@ -14,13 +14,12 @@ function Chevron({ previous = false }: { previous?: boolean }) {
 export default function MediaGallery() {
   const [selected, setSelected] = useState(0);
   const [autoplay, setAutoplay] = useState(true);
-  const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(false);
   const [tabVisible, setTabVisible] = useState(true);
   const gallery = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
-  const running = autoplay && !reducedMotion && !hovered && !focused && visible && tabVisible;
+  const running = autoplay && !reducedMotion && !focused && visible && tabVisible;
   const current = galleryImages[selected];
   const select = (index: number) => {
     setAutoplay(false);
@@ -46,11 +45,7 @@ export default function MediaGallery() {
   }, [running]);
 
   return (
-    <div ref={gallery} className={styles.gallery} role="region" aria-roledescription="carousel" aria-label="Studio artwork gallery" onPointerEnter={(event) => {
-      if (event.pointerType === "mouse") setHovered(true);
-    }} onPointerLeave={(event) => {
-      if (event.pointerType === "mouse") setHovered(false);
-    }} onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => {
+    <div ref={gallery} className={styles.gallery} role="region" aria-roledescription="carousel" aria-label="Studio artwork gallery" onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => {
       if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
     }} onKeyDown={(event) => {
       if (event.altKey || event.metaKey || event.ctrlKey) return;
