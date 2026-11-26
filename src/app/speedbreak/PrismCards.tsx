@@ -5,9 +5,9 @@ import { pillars } from "./content";
 import styles from "./Speedbreak.module.css";
 
 export default function PrismCards() {
-  const [selected, setSelected] = useState<(typeof pillars)[number]["id"]>("drive");
+  const [selected, setSelected] = useState<(typeof pillars)[number]["id"]>("cars");
   const active = pillars.find((pillar) => pillar.id === selected) ?? pillars[0];
-  const variantClasses = { drive: "", build: styles.foldBuild, world: styles.foldWorld };
+  const variantClasses = { cars: "", story: styles.foldStory, world: styles.foldWorld };
   const layout = { "--sb-fold-columns": active.columns, "--sb-fold-rows": active.rows } as CSSProperties;
   return (
     <div className={styles.foldGroup} aria-label="Explore the game pillars">
@@ -19,7 +19,7 @@ export default function PrismCards() {
           </button>
         ))}
       </div>
-      <div className={styles.foldDetail} id="speedbreak-pillar-description" aria-live="polite" aria-atomic="true"><h2>{active.title}</h2><p>{active.description}</p><p className={styles.direction}>{active.status}</p></div>
+      <div className={styles.foldDetail} id="speedbreak-pillar-description" aria-live="polite" aria-atomic="true"><h2>{active.title}</h2><p>{active.description}</p></div>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 export const pillars = [
-  { id: "drive", label: "The drive", name: "Drive.", tail: "Find your line", title: "Accessible, with depth.", description: "An approachable driving experience with simulation-inspired depth.", status: "Development direction · Alpha scope unannounced", columns: "2.5fr 1fr 1fr", rows: "2.7fr 1fr 1fr" },
-  { id: "build", label: "The garage", name: "Build.", tail: "Make it yours", title: "Your ride, your expression.", description: "Performance tuning and visual customization are part of the design direction.", status: "Development direction · Cars & parts unannounced", columns: "1fr 2.5fr 1fr", rows: "1fr 2.7fr 1fr" },
-  { id: "world", label: "The world", name: "Uncover.", tail: "Beneath the streets", title: "Corruption beneath the streets.", description: "Earn your place in Blackwater’s underground. Uncover what lies beneath.", status: "The public premise", columns: "1fr 1fr 2.5fr", rows: "1fr 1fr 2.7fr" },
+  { id: "cars", label: "The cars", name: "Cars.", tail: "Make it yours", title: "Your ride. Your signature.", description: "Tune the performance. Change the look. Build a car that feels like you.", columns: "2.5fr 1fr 1fr", rows: "2.7fr 1fr 1fr" },
+  { id: "story", label: "The story", name: "Story.", tail: "Beneath the surface", title: "Every street has a story.", description: "Earn your place in Blackwater’s underground and uncover the corruption beneath its streets.", columns: "1fr 2.5fr 1fr", rows: "1fr 2.7fr 1fr" },
+  { id: "world", label: "The world", name: "World.", tail: "This is Blackwater", title: "A place worth getting lost in.", description: "Step into Blackwater, an open world where car culture meets a gritty crime story.", columns: "1fr 1fr 2.5fr", rows: "1fr 1fr 2.7fr" },
 ] as const;
 
 export const galleryImages = [
@@ -11,20 +11,20 @@ export const galleryImages = [
 ] as const;
 
 export const gameSystems = [
-  { label: "Behind the wheel", title: "Find your line.", description: "The driving direction is accessible, with simulation-inspired depth. An approachable experience with room to develop your feel for the car." },
-  { label: "In the garage", title: "Make it yours.", description: "Performance tuning and visual customization are part of the design direction. Build a ride that expresses your place in car culture." },
-  { label: "In the underground", title: "Earn your place.", description: "Races and missions are intended to earn rewards and unlock opportunities, bringing the driving and progression together." },
+  { label: "Behind the wheel", title: "Find your line.", description: "Easy to get into, with room to master. Accessible driving meets simulation-inspired depth, rewarding you as you get a feel for your car." },
+  { label: "In the garage", title: "Make it yours.", description: "A car is more than a way to get around. Bring your own style to Blackwater with performance tuning and visual customization." },
+  { label: "In the underground", title: "Earn your place.", description: "Take on races and missions, earn rewards, and open up new opportunities in Blackwater’s underground." },
 ] as const;
 
 export const developmentSteps = [
-  { label: "Now", title: "Making Speedbreak.", description: "The game is in development at Hydrogen Studios." },
-  { label: "Next", title: "Alpha demo.", description: "Coming soon. A public download, date, and confirmed alpha feature list have not been announced." },
-  { label: "Beyond", title: "The road ahead.", description: "Further milestones, platforms, and release timing will be shared when confirmed." },
+  { label: "Now", title: "Building Blackwater.", description: "We’re bringing the cars, the world, and the story together at Hydrogen Studios." },
+  { label: "Next", title: "Your first drive.", description: "An alpha demo is on the way. Watch the studio channels for news as we get it ready." },
+  { label: "Beyond", title: "More from the underground.", description: "Follow along for a closer look at Speedbreak as development continues." },
 ] as const;
 
 export const gameQuestions = [
-  { question: "Can I play Speedbreak yet?", answer: "Not yet. An alpha demo is coming soon. A public download, release date, and confirmed alpha content list have not been announced." },
-  { question: "Which platforms will it support?", answer: "Platforms and system requirements are unannounced. Confirmed platform and release information will be added here when available." },
-  { question: "What cars and customization are confirmed?", answer: "The public pitch includes building and tuning your ride. The design direction includes performance tuning and visual customization, but specific cars, licensing, parts, and alpha options have not been announced." },
-  { question: "What about accessibility and driving controls?", answer: "A game accessibility feature list, input device support, and specific driving assists have not been confirmed. Concrete options will be shared when verified." },
+  { question: "Can I play Speedbreak yet?", answer: "Not just yet. We’re working toward an alpha demo. Come back here for the download when it’s ready, and follow the studio channels for updates." },
+  { question: "Which platforms will it support?", answer: "We haven’t announced platforms or system requirements yet. We’ll share those details here when we’re ready." },
+  { question: "What can I do with my car?", answer: "Building and tuning your ride is at the heart of Speedbreak. We’re designing for performance tuning and visual customization. We’ll have more to show of the cars and parts as development moves forward." },
+  { question: "What about accessibility and driving controls?", answer: "We’re aiming for driving that’s approachable and has depth. Details on accessibility options, driving assists, and supported controllers are still to come." },
 ] as const;

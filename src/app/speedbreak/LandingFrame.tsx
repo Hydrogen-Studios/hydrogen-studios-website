@@ -2,22 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import SectionLink from "@/components/ui/SectionLink";
+import SocialIcon from "@/components/ui/SocialIcon";
+import { studioLinks } from "@/lib/studio-links";
+import PlaybackIcon from "./PlaybackIcon";
+import useReducedMotion from "./useReducedMotion";
 import styles from "./Speedbreak.module.css";
 
-const motionQuery = "(prefers-reduced-motion: reduce)";
-function subscribeMotion(onChange: () => void) {
-  const query = window.matchMedia(motionQuery);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-const getReducedMotion = () => window.matchMedia(motionQuery).matches;
-const getServerReducedMotion = () => false;
-
-export default function LandingFrame({ children }: { children: ReactNode }) {
-  const [effectsEnabled, setEffectsEnabled] = useState(false);
-  const reducedMotion = useSyncExternalStore(subscribeMotion, getReducedMotion, getServerReducedMotion);
+export default function LandingFrame({ hero, children }: { hero: ReactNode; children: ReactNode }) {
+  const [effectsEnabled, setEffectsEnabled] = useState(true);
+  const reducedMotion = useReducedMotion();
   const playing = effectsEnabled && !reducedMotion;
   return (
     <div className={`${styles.page} ${playing ? styles.playing : ""}`} data-reveal-skip>
@@ -25,19 +20,29 @@ export default function LandingFrame({ children }: { children: ReactNode }) {
         <header className={styles.nav} aria-label="Speedbreak header">
           <div className={styles.brand}>
             <SectionLink href="#speedbreak-intro" aria-label="Speedbreak introduction">
-              <Image className={styles.logo} src="/logos/speedbreak.svg" alt="Speedbreak" width={1028} height={274} sizes="(max-width: 600px) 145px, 174px" preload />
+              <Image className={styles.logo} src="/logos/speedbreak.svg" alt="Speedbreak" width={1028} height={274} sizes="(max-width: 600px) 120px, 148px" preload />
             </SectionLink>
-            <Link href="/" className={styles.attribution}><span>An original game by </span><strong>Hydrogen Studios</strong></Link>
+            <Link href="/" className={styles.attribution}>An original game by<br />Hydrogen Studios</Link>
           </div>
           <div className={styles.navGroup}>
             <nav className={styles.navLinks} aria-label="Speedbreak navigation">
               {[["The game", "#the-game"], ["Blackwater", "#blackwater"], ["Media", "#speedbreak-media"], ["Progress", "#development"]].map(([label, href]) => <SectionLink key={href} href={href}>{label}</SectionLink>)}
             </nav>
-            <button type="button" className={styles.motion} aria-pressed={playing} aria-label={reducedMotion ? "Effects disabled by your reduced motion preference" : undefined} disabled={reducedMotion} onClick={() => setEffectsEnabled(!effectsEnabled)}>
-              <i aria-hidden="true" /><span>{reducedMotion ? "Motion off" : playing ? "Pause effects" : "Play effects"}</span>
-            </button>
+            <div className={styles.headerSocials} role="group" aria-label="Studio social accounts">
+              {(["discord", "youtube", "instagram"] as const).map((name) => (
+                <a key={name} href={studioLinks[name]} target="_blank" rel="noopener noreferrer" aria-label={`Hydrogen Studios on ${name === "youtube" ? "YouTube" : name === "discord" ? "Discord" : "Instagram"}`}>
+                  <SocialIcon name={name} />
+                </a>
+              ))}
+            </div>
           </div>
         </header>
+        <section className={`${styles.hero} ${styles.wrap}`} id="speedbreak-intro" aria-label="Speedbreak introduction">
+          {hero}
+          <button type="button" className={styles.motion} aria-pressed={playing} aria-label={reducedMotion ? "Effects disabled by your reduced motion preference" : playing ? "Pause effects" : "Play effects"} disabled={reducedMotion} onClick={() => setEffectsEnabled(!effectsEnabled)}>
+            <PlaybackIcon playing={playing} /><span>{reducedMotion ? "Motion off" : playing ? "Pause effects" : "Play effects"}</span>
+          </button>
+        </section>
       </div>
       {children}
     </div>

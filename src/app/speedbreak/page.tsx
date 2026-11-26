@@ -5,6 +5,8 @@ import SocialIcon from "@/components/ui/SocialIcon";
 import LandingFrame from "./LandingFrame";
 import PrismCards from "./PrismCards";
 import MediaGallery from "./MediaGallery";
+import FaqAccordion from "./FaqAccordion";
+import SupportIcon from "./SupportIcon";
 import { developmentSteps, gameQuestions, gameSystems } from "./content";
 import styles from "./Speedbreak.module.css";
 
@@ -15,25 +17,25 @@ export const metadata: Metadata = {
 
 export default function SpeedbreakPage() {
   return (
-    <LandingFrame>
-      <div className={styles.opening}>
-        <section className={`${styles.hero} ${styles.wrap}`} id="speedbreak-intro" aria-label="Speedbreak introduction">
-          <div className={styles.heroCopy}>
-            <p className={styles.kicker}>Open-world street-racing RPG</p>
-            <h1 className={styles.display}>Find your<br /><span className={styles.gradientText}>place.</span></h1>
-            <p className={styles.copy}>Build your ride. Earn your place in Blackwater’s underground.</p>
-            <div className={styles.heroActions}>
-              <a className={styles.pill} href={studioLinks.discord} target="_blank" rel="noopener noreferrer">Join studio Discord</a>
-              <span className={styles.status}><strong>Alpha demo coming soon.</strong><br />Release date unannounced.</span>
-            </div>
-          </div>
-          <PrismCards />
-        </section>
-      </div>
+    <LandingFrame hero={
+      <>
+        <div className={styles.heroCopy}>
+          <p className={styles.kicker}>Open-world street-racing RPG</p>
+          <h1 className={styles.display}>Reimagining<br />the racing<br /><span className={styles.gradientText}>genre.</span></h1>
+          <p className={styles.copy}>Build your ride. Earn your place in Blackwater’s underground.</p>
+        </div>
+        <PrismCards />
+        <div className={`${styles.socials} ${styles.heroSocials}`}>
+          <a className={styles.social} href={studioLinks.discord} target="_blank" rel="noopener noreferrer"><span><SocialIcon name="discord" />Discord</span><p>Join the community.</p></a>
+          <div className={`${styles.social} ${styles.unavailable}`} role="link" aria-disabled="true"><span><SupportIcon name="steam" />Wishlist on Steam</span><p>Coming soon.</p></div>
+          <div className={`${styles.social} ${styles.unavailable}`} role="link" aria-disabled="true"><span><SupportIcon name="patreon" />Support on Patreon</span><p>Coming soon.</p></div>
+        </div>
+      </>
+    }>
 
       <section className={styles.ledge} id="the-game">
         <div className={`${styles.wrap} ${styles.ledgeContent}`}>
-          <div><p className={styles.kicker}>Welcome to Blackwater</p><h2>Car culture meets<br />a gritty crime story.</h2></div>
+          <div className={styles.ledgeIntro}><p className={styles.kicker}>Welcome to Blackwater</p><h2>Car culture meets<br />a gritty crime story.</h2></div>
           <p className={styles.copy}>{speedbreakPitch}</p>
         </div>
       </section>
@@ -42,7 +44,7 @@ export default function SpeedbreakPage() {
         <div><p className={styles.kicker}>The world &amp; the story</p><h2 className={styles.display}>Beneath<br />the streets.</h2></div>
         <div>
           <p className={styles.worldIntro}>Finding your place is only the beginning.</p>
-          <p className={styles.copy}>Blackwater is the setting for a story where car culture and crime meet. The ride you build and the place you earn in its underground sit alongside the corruption waiting beneath its streets.</p>
+          <p className={styles.copy}>Car culture runs deep in Blackwater. Build a ride that’s yours, find your way into the underground, and dig into a gritty crime story. There’s more to this city than what you see from behind the wheel.</p>
           <div className={styles.worldQuote}>Build your ride.<br />Earn your place.<br />Uncover what lies beneath.</div>
           <dl className={styles.facts}>
             {[["Setting", "Blackwater"], ["Genre", "Street-racing RPG"], ["Studio", "Hydrogen Studios"]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
@@ -51,23 +53,22 @@ export default function SpeedbreakPage() {
       </section>
 
       <section className={`${styles.section} ${styles.wrap} ${styles.systems}`} id="driving">
-        <header className={styles.sectionHead}><div><p className={styles.kicker}>The game in development</p><h2 className={styles.display}>Built around<br />the drive.</h2></div><p>Driving, customization, and a crime story. Three parts of Speedbreak’s development direction.</p></header>
+        <header className={styles.sectionHead}><div><p className={styles.kicker}>Made for the drive</p><h2 className={styles.display}>Built around<br />the drive.</h2></div><p>The feel of the car. The freedom to make it yours. A reason to keep driving.</p></header>
         <div className={styles.systemList}>
           {gameSystems.map((system) => <article className={styles.system} key={system.title}><p className={styles.kicker}>{system.label}</p><h3>{system.title}</h3><p>{system.description}</p></article>)}
         </div>
-        <p className={styles.systemsNote}>Development direction, not a confirmed alpha feature list. Specific cars, parts, and handling systems are unannounced.</p>
       </section>
 
       <section className={`${styles.media} ${styles.section}`} id="speedbreak-media">
         <div className={styles.wrap}>
           <header className={styles.sectionHead}><div><p className={styles.kicker}>The visual side</p><h2 className={styles.display}>A closer look.</h2></div><p>Car culture, down to the details.</p></header>
           <MediaGallery />
-          <div className={styles.mediaFoot}><div><h3>More from Hydrogen Studios</h3><p>Speedbreak trailer pending. Explore more from the studio in the meantime.</p></div><a className={styles.link} href={studioLinks.youtube} target="_blank" rel="noopener noreferrer"><SocialIcon name="youtube" />Studio YouTube</a></div>
+          <div className={styles.mediaFoot}><div><h3>See what we’re working on.</h3><p>Find videos and updates on the studio’s YouTube channel.</p></div><a className={styles.link} href={studioLinks.youtube} target="_blank" rel="noopener noreferrer"><SocialIcon name="youtube" />Studio YouTube</a></div>
         </div>
       </section>
 
       <section className={`${styles.section} ${styles.wrap} ${styles.development}`} id="development">
-        <div><p className={styles.kicker}>In development</p><h2 className={styles.display}>Next stop:<br /><span className={styles.gradientText}>the alpha.</span></h2><p className={styles.copy}>The alpha demo is coming soon. Follow the project as more of Speedbreak is ready to share.</p><a className={`${styles.pill} ${styles.dark}`} href={studioLinks.discord} target="_blank" rel="noopener noreferrer">Follow on studio Discord</a></div>
+        <div><p className={styles.kicker}>In development</p><h2 className={styles.display}>Next stop:<br /><span className={styles.gradientText}>the alpha.</span></h2><p className={styles.copy}>Your first drive through Blackwater is on the way. We’re working toward an alpha demo. When it’s ready, you’ll find your way in right here.</p><button className={`${styles.pill} ${styles.dark}`} type="button" disabled>Coming soon</button></div>
         <ol className={styles.roadmap} aria-label="Current development status">
           {developmentSteps.map((step) => <li key={step.label}><span className={styles.kicker}>{step.label}</span><div><h3>{step.title}</h3><p>{step.description}</p></div></li>)}
         </ol>
@@ -89,11 +90,11 @@ export default function SpeedbreakPage() {
 
       <section className={`${styles.faq} ${styles.section} ${styles.wrap}`} id="speedbreak-faq">
         <div className={styles.faqIntro}><p className={styles.kicker}>A few essentials</p><h2 className={styles.display}>Before<br />you go.</h2><p className={styles.copy}>More to ask?<br /><a className={styles.link} href={studioLinks.email}>Contact the studio</a></p></div>
-        <div>
-          {gameQuestions.map((item) => <details key={item.question} name="speedbreak-faq"><summary>{item.question}</summary><p>{item.answer}</p></details>)}
-          <details name="speedbreak-faq"><summary>Where can I wishlist or support the game?</summary><p>The Steam page and Patreon destination are pending. Until those links are available, you can follow development through the studio’s <a href={studioLinks.discord} target="_blank" rel="noopener noreferrer">Discord</a>, <a href={studioLinks.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>, and <a href={studioLinks.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>.</p></details>
-          <details name="speedbreak-faq"><summary>Is there a press kit?</summary><p>Press materials are not yet available to download here. For press enquiries, contact <a href={studioLinks.email}>contact@hydrogenstudios.us</a>.</p></details>
-        </div>
+        <FaqAccordion items={[
+          ...gameQuestions.map((item) => ({ question: item.question, answer: <p>{item.answer}</p> })),
+          { question: "Where can I wishlist or support the game?", answer: <p>Steam and Patreon links are coming soon. For now, join us on <a href={studioLinks.discord} target="_blank" rel="noopener noreferrer">Discord</a>, watch the studio’s <a href={studioLinks.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>, or follow along on <a href={studioLinks.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>.</p> },
+          { question: "Is there a press kit?", answer: <p>For press enquiries and materials, get in touch at <a href={studioLinks.email}>contact@hydrogenstudios.us</a>.</p> },
+        ]} />
       </section>
     </LandingFrame>
   );
