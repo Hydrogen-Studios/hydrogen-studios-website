@@ -26,7 +26,7 @@ export default function SpeedbreakPage() {
         </div>
         <PrismCards />
         <div className={`${styles.socials} ${styles.heroSocials}`}>
-          <a className={styles.social} href={studioLinks.discord} target="_blank" rel="noopener noreferrer"><span><SocialIcon name="discord" />Discord</span><p>Join the community.</p></a>
+          <a className={styles.social} href={studioLinks.discordSpeedbreak} target="_blank" rel="noopener noreferrer"><span><SocialIcon name="discord" />Discord</span><p>Join the community.</p></a>
           <div className={`${styles.social} ${styles.unavailable}`} role="link" aria-disabled="true" data-reveal><span><SupportIcon name="steam" />Wishlist on Steam</span><p>Coming soon.</p></div>
           <div className={`${styles.social} ${styles.unavailable}`} role="link" aria-disabled="true" data-reveal><span><SupportIcon name="patreon" />Support on Patreon</span><p>Coming soon.</p></div>
         </div>
@@ -79,7 +79,7 @@ export default function SpeedbreakPage() {
           <header className={styles.sectionHead}><div><p className={styles.kicker}>Stay close to the project</p><h2 className={styles.display}>The next chapter.<br /><span className={styles.gradientText}>Be there.</span></h2></div><p>Follow the studio, join the conversation, and stay connected as Speedbreak takes shape.</p></header>
           <div className={styles.socials}>
             {[
-              { label: "Discord", icon: "discord" as const, href: studioLinks.discord, copy: "Join the Hydrogen Studios community." },
+              { label: "Discord", icon: "discord" as const, href: studioLinks.discordSpeedbreak, copy: "Join the Hydrogen Studios community." },
               { label: "YouTube", icon: "youtube" as const, href: studioLinks.youtube, copy: "Explore videos from the studio." },
               { label: "Instagram", icon: "instagram" as const, href: studioLinks.instagram, copy: "Follow Hydrogen Studios on Instagram." },
             ].map((social) => <a className={styles.social} key={social.label} href={social.href} target="_blank" rel="noopener noreferrer"><span><SocialIcon name={social.icon} />{social.label}</span><p>{social.copy}</p></a>)}
@@ -92,7 +92,7 @@ export default function SpeedbreakPage() {
         <div className={styles.faqIntro}><p className={styles.kicker}>A few essentials</p><h2 className={styles.display}>Before<br />you go.</h2><p className={styles.copy}>More to ask?<br /><a className={styles.link} href={studioLinks.email}>Contact the studio</a></p></div>
         <FaqAccordion items={[
           ...gameQuestions.map((item) => ({ question: item.question, answer: <p>{item.answer}</p> })),
-          { question: "Where can I wishlist or support the game?", answer: <p>Steam and Patreon links are coming soon. For now, join us on <a href={studioLinks.discord} target="_blank" rel="noopener noreferrer">Discord</a>, watch the studio’s <a href={studioLinks.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>, or follow along on <a href={studioLinks.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>.</p> },
+          { question: "Where can I wishlist or support the game?", answer: <p>Steam and Patreon links are coming soon. For now, join us on <a href={studioLinks.discordSpeedbreak} target="_blank" rel="noopener noreferrer">Discord</a>, watch the studio’s <a href={studioLinks.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>, or follow along on <a href={studioLinks.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>.</p> },
           { question: "Is there a press kit?", answer: <p>For press enquiries and materials, get in touch at <a href={studioLinks.email}>contact@hydrogenstudios.us</a>.</p> },
         ]} />
       </section>
