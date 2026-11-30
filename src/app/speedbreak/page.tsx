@@ -63,7 +63,7 @@ export default function SpeedbreakPage() {
         <div className={styles.wrap}>
           <header className={styles.sectionHead}><div><p className={styles.kicker}>The visual side</p><h2 className={styles.display}>A closer look.</h2></div><p>Car culture, down to the details.</p></header>
           <MediaGallery />
-          <div className={styles.mediaFoot}><div><h3>See what we’re working on.</h3><p>Find videos and updates on the studio’s YouTube channel.</p></div><a className={styles.link} href={studioLinks.youtube} target="_blank" rel="noopener noreferrer"><SocialIcon name="youtube" />Studio YouTube</a></div>
+          <div className={styles.mediaFoot}><div><h3>See what we’re working on.</h3><p>Find videos and updates on the studio’s YouTube channel.</p></div><a className={styles.link} href={studioLinks.youtubeSpeedbreak} target="_blank" rel="noopener noreferrer"><SocialIcon name="youtube" />Studio YouTube</a></div>
         </div>
       </section>
 
@@ -79,9 +79,9 @@ export default function SpeedbreakPage() {
           <header className={styles.sectionHead}><div><p className={styles.kicker}>Stay close to the project</p><h2 className={styles.display}>The next chapter.<br /><span className={styles.gradientText}>Be there.</span></h2></div><p>Follow the studio, join the conversation, and stay connected as Speedbreak takes shape.</p></header>
           <div className={styles.socials}>
             {[
-              { label: "Discord", icon: "discord" as const, href: studioLinks.discordSpeedbreak, copy: "Join the Hydrogen Studios community." },
-              { label: "YouTube", icon: "youtube" as const, href: studioLinks.youtube, copy: "Explore videos from the studio." },
-              { label: "Instagram", icon: "instagram" as const, href: studioLinks.instagram, copy: "Follow Hydrogen Studios on Instagram." },
+              { label: "Discord", icon: "discord" as const, href: studioLinks.discordSpeedbreak, copy: "Keep up with Speedbreak development." },
+              { label: "YouTube", icon: "youtube" as const, href: studioLinks.youtubeSpeedbreak, copy: "Explore videos from the studio." },
+              { label: "Instagram", icon: "instagram" as const, href: studioLinks.instagramSpeedbreak, copy: "Follow Speedbreak on Instagram." },
             ].map((social) => <a className={styles.social} key={social.label} href={social.href} target="_blank" rel="noopener noreferrer"><span><SocialIcon name={social.icon} />{social.label}</span><p>{social.copy}</p></a>)}
           </div>
           <div className={styles.pendingLinks}><div>Steam wishlist<span>Store page pending</span></div><div>Support on Patreon<span>Destination pending</span></div></div>
@@ -92,7 +92,7 @@ export default function SpeedbreakPage() {
         <div className={styles.faqIntro}><p className={styles.kicker}>A few essentials</p><h2 className={styles.display}>Before<br />you go.</h2><p className={styles.copy}>More to ask?<br /><a className={styles.link} href={studioLinks.email}>Contact the studio</a></p></div>
         <FaqAccordion items={[
           ...gameQuestions.map((item) => ({ question: item.question, answer: <p>{item.answer}</p> })),
-          { question: "Where can I wishlist or support the game?", answer: <p>Steam and Patreon links are coming soon. For now, join us on <a href={studioLinks.discordSpeedbreak} target="_blank" rel="noopener noreferrer">Discord</a>, watch the studio’s <a href={studioLinks.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>, or follow along on <a href={studioLinks.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>.</p> },
+          { question: "Where can I wishlist or support the game?", answer: <p>Steam and Patreon links are coming soon. For now, join us on <a href={studioLinks.discordSpeedbreak} target="_blank" rel="noopener noreferrer">Discord</a>, watch the studio’s <a href={studioLinks.youtubeSpeedbreak} target="_blank" rel="noopener noreferrer">YouTube</a>, or follow along on <a href={studioLinks.instagramSpeedbreak} target="_blank" rel="noopener noreferrer">Instagram</a>.</p> },
           { question: "Is there a press kit?", answer: <p>For press enquiries and materials, get in touch at <a href={studioLinks.email}>contact@hydrogenstudios.us</a>.</p> },
         ]} />
       </section>

@@ -1,3 +1,12 @@
 .overlay { background: linear-gradient(0deg, color-mix(in srgb, var(--project-background) 93%, transparent) 0, transparent 55%); }
-.play { background: color-mix(in srgb, var(--project-action) 78%, #080b12); box-shadow: 0 0 40px color-mix(in srgb, var(--project-accent) 25%, transparent); }
-.launch:hover .play { background: var(--project-action); box-shadow: 0 0 52px color-mix(in srgb, var(--project-accent) 40%, transparent); }
+.play {
+  color: var(--action-foreground, white);
+  background-color: var(--project-action);
+  background-image: linear-gradient(110deg, color-mix(in srgb, var(--project-action) 50%, black) 0%, var(--project-action) 50%, color-mix(in srgb, var(--project-action) 50%, black) 100%);
+  background-size: 200% 100%;
+  background-position: 100% 50%;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--project-accent) 25%, transparent);
+  transition: background-position 650ms cubic-bezier(.22, 1, .36, 1), box-shadow 650ms cubic-bezier(.22, 1, .36, 1), transform 600ms ease;
+}
+.launch:hover .play, .launch:focus-visible .play { background-position: 0% 50%; box-shadow: 0 0 52px color-mix(in srgb, var(--project-accent) 40%, transparent); transform: scale(1.15); }
+.launch:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -4px; }

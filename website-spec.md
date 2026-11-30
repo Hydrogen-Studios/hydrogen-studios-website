@@ -6,7 +6,7 @@
 ## Purpose and audience
 - **Chosen:** Website for Hydrogen Studios, LLC, a game design/development studio owned by the user.
 - **Chosen:** A “cool landing page” with two main destinations: Speedbreak and Fab assets.
-- **Chosen:** The Fab assets are Advanced Vehicle Camera and Hydrogen Vehicle Physics.
+- **Chosen:** The Fab assets are DynaCam and OCTANE Vehicle Physics.
 - **Chosen:** Equal emphasis on Speedbreak and Fab assets, with two clear paths under the Hydrogen Studios brand.
 - **Recommended audience:** Players interested in Speedbreak and developers evaluating the studio’s assets.
 - **Chosen actions:** Discover Speedbreak, join its Discord, support it on Patreon; evaluate assets and visit their Fab listings.
@@ -18,11 +18,11 @@
 |---|---|---|---|---|
 | Studio landing page | Discover Hydrogen Studios and its work | Studio introduction and two clear paths | Explore Speedbreak or Fab assets | Chosen |
 | Speedbreak | Discover the game and get involved | Gameplay, screenshots, alpha demo coming soon, Discord and Patreon links | Join Discord; support development on Patreon | Dedicated page chosen; concise homepage preview |
-| Fab assets | Discover the studio’s development assets | Advanced Vehicle Camera and Hydrogen Vehicle Physics | To establish | Destination chosen; page scope open |
-| Advanced Vehicle Camera | Evaluate the asset before visiting Fab | Detailed features, videos, documentation or support links | View on Fab | Dedicated page chosen |
-| Hydrogen Vehicle Physics | Evaluate the asset before visiting Fab | Detailed features, videos, documentation or support links | View on Fab | Dedicated page chosen |
+| Fab assets | Discover the studio’s development assets | DynaCam and OCTANE Vehicle Physics | To establish | Destination chosen; page scope open |
+| DynaCam | Evaluate the asset before visiting Fab | Detailed features, videos, documentation or support links | View on Fab | Dedicated page chosen |
+| OCTANE Vehicle Physics | Evaluate the asset before visiting Fab | Detailed features, videos, documentation or support links | View on Fab | Dedicated page chosen |
 
-- **Chosen launch scope:** Four pages: homepage, Speedbreak, Advanced Vehicle Camera, and Hydrogen Vehicle Physics. Put a short studio introduction, contact information, and both asset previews on the homepage.
+- **Chosen launch scope:** Four pages: homepage, Speedbreak, DynaCam, and OCTANE Vehicle Physics. Put a short studio introduction, contact information, and both asset previews on the homepage.
 - **Out of scope for launch:** Separate About, Contact, and shared Assets overview pages.
 
 - **Chosen:** Each Fab asset gets a dedicated website page with detailed features, videos, and documentation or support links before linking to Fab.
@@ -34,15 +34,15 @@
 - **Open:** Speedbreak Discord invite and Patreon URL; game media. The supplied asset-support Discord is recorded below; its use for Speedbreak has not been confirmed.
 
 ### Asset content supplied during discovery
-- **User-confirmed update, 2026-11-23:** Both plugin pages use the approved Technical brief layout, “Developer Tools” chapter label, equal title spacing above/below, inline Documentation/book and View on Fab/cart controls below the description, and a “Technical specifications” panel sharing the homepage plugin preview glass styling. Both list Unreal Engine 5.8+. AVC Fab listing: https://www.fab.com/listings/9429a46e-b835-432e-8dbd-6eff1d705032. HVP has no listing yet and uses a tentative disabled Fab button. These decisions supersede conflicting pending compatibility/listing notes below.
+- **User-confirmed update, 2026-11-23:** Both plugin pages use the approved Technical brief layout, “Developer Tools” chapter label, equal title spacing above/below, inline Documentation/book and View on Fab/cart controls below the description, and a “Technical specifications” panel sharing the homepage plugin preview glass styling. Both list Unreal Engine 5.8+. DynaCam Fab listing: https://www.fab.com/listings/9429a46e-b835-432e-8dbd-6eff1d705032. OCTANE has no listing yet and uses a tentative disabled Fab button. These decisions supersede conflicting pending compatibility/listing notes below.
 - **Chosen:** Defer detailed asset copy and continue website planning. Retain the supplied material for later drafting.
-- **User-supplied AVC description:** Advanced Vehicle Camera is a customizable, modular camera system for pawns, with drag-and-drop integration, a commented node/function library, detailed documentation and guides, and an example pawn. Camera Profile Data Assets store behaviors; profiles can be cycled and tuned in real time. Custom game logic can drive the camera, and camera variables can drive local post-process or camera-shake effects.
-- **User-supplied AVC FAQ:** Supports non-vehicle pawns as well as vehicles; includes racing-game-inspired presets and supports custom presets; C++/Blueprint-accessible functions can alter camera properties during construction and at runtime.
-- **Supplied AVC documentation:** https://hydrogenstudios.notion.site/571ddd591baa4eb0b1b6c01ba2f8e1d5?v=5ee276a6c52143d381bce73a6ce6c979&pvs=4
-- **Supplied AVC demo:** https://youtu.be/PBEExWfyjtg
-- **Supplied AVC support:** Discord https://discord.gg/szfndVXYFn and email contact@hydrogenstudios.us for questions or bug reports. User describes support as best effort depending on the project; no response-time commitment supplied.
-- **User-supplied HVP description:** “a simcade modular async vehicle physics system for UE5.”
-- **Open:** HVP feature details, demos, documentation and support destination; both Fab URLs; engine/version compatibility and current availability. Do not infer these from product names or the AVC description.
+- **User-supplied DynaCam description:** DynaCam is a customizable, modular camera system for pawns, with drag-and-drop integration, a commented node/function library, detailed documentation and guides, and an example pawn. Camera Profile Data Assets store behaviors; profiles can be cycled and tuned in real time. Custom game logic can drive the camera, and camera variables can drive local post-process or camera-shake effects.
+- **User-supplied DynaCam FAQ:** Supports non-vehicle pawns as well as vehicles; includes racing-game-inspired presets and supports custom presets; C++/Blueprint-accessible functions can alter camera properties during construction and at runtime.
+- **Supplied DynaCam documentation:** https://hydrogenstudios.notion.site/571ddd591baa4eb0b1b6c01ba2f8e1d5?v=5ee276a6c52143d381bce73a6ce6c979&pvs=4
+- **Supplied DynaCam demo:** https://youtu.be/PBEExWfyjtg
+- **Supplied DynaCam support:** Discord https://discord.gg/szfndVXYFn and email contact@hydrogenstudios.us for questions or bug reports. User describes support as best effort depending on the project; no response-time commitment supplied.
+- **User-supplied OCTANE description:** “a simcade modular async vehicle physics system for UE5.”
+- **Open:** OCTANE feature details, demos, documentation and support destination; both Fab URLs; engine/version compatibility and current availability. Do not infer these from product names or the DynaCam description.
 - **Source status:** Descriptions supplied directly by the user. Linked documentation and demo contents have not yet been reviewed; opening them is deferred with detailed product-copy work.
 
 ## Brand and experience
@@ -77,11 +77,11 @@
 - **Chosen:** Provide Speedbreak Discord and Patreon links. Their relative prominence remains open.
 - **Chosen:** Asset pages link to their Fab listings and provide videos plus documentation or support paths.
 - **Chosen:** Demo videos play on the asset page when clicked. Documentation, Discord/email support, and Fab use external links.
-- **Supplied:** AVC documentation uses the supplied Notion link; AVC support uses the supplied Discord invite and email. **Open:** HVP documentation/support URLs and demo media.
+- **Supplied:** DynaCam documentation uses the supplied Notion link; DynaCam support uses the supplied Discord invite and email. **Open:** OCTANE documentation/support URLs and demo media.
 - **Out of scope for launch:** Locally hosted asset documentation and on-site checkout.
 - **Recommended:** Responsive layout, keyboard access, readable contrast, and reduced-motion support.
 - **Chosen:** Homepage contact uses direct email and Discord links; no contact form or message storage.
-- **Open:** Confirm whether the supplied AVC support email and Discord invite should also serve as general studio and Speedbreak destinations.
+- **Open:** Confirm whether the supplied DynaCam support email and Discord invite should also serve as general studio and Speedbreak destinations.
 - **Recommended:** No visitor accounts, newsletter collection, or analytics service for the initial preview; no such features have been requested. Any later data collection requires a separate decision.
 - **Recommended:** English launch content; descriptive page titles and search summaries; text alternatives for meaningful images; keyboard-visible focus; responsive layouts; readable contrast; reduced-motion alternatives; optimized media and click-loaded demo players.
 - **Recommended:** Performance acceptance should include a usable first screen before large media loads, no autoplay audio, and no loss of essential content when animation is reduced.
@@ -123,10 +123,10 @@
 - **Chosen:** Studio identity, named products, and the landing page’s two main destinations.
 - **Chosen:** Give Speedbreak and Fab assets equal prominence.
 - **Chosen:** Speedbreak discovery, Discord participation, and Patreon support; alpha demo coming soon with no current store page or demo.
-- **Chosen:** Dedicated pages for Advanced Vehicle Camera and Hydrogen Vehicle Physics, with detailed features, videos, documentation or support links, and Fab links.
+- **Chosen:** Dedicated pages for DynaCam and OCTANE Vehicle Physics, with detailed features, videos, documentation or support links, and Fab links.
 - **Chosen:** Initial brand direction combines precision engineering and high-energy arcade.
 - **Chosen:** Dedicated Speedbreak page and a concise homepage preview.
-- **Chosen:** Detailed asset copy is deferred; retain supplied AVC materials and HVP summary for later drafting.
+- **Chosen:** Detailed asset copy is deferred; retain supplied DynaCam materials and OCTANE summary for later drafting.
 - **Chosen:** Four launch pages; studio introduction, contact information, and asset previews on the homepage.
 - **Chosen:** Click-to-play demo videos on asset pages, with external documentation, Discord/email support, and Fab links.
 - **Chosen:** Content updates through Codex or project files; no separate editing service.
@@ -135,7 +135,7 @@
 - **Chosen:** Mobile usability, accessibility, performance, and search basics described above are accepted implementation requirements.
 - **Chosen:** The specification is ready to guide implementation with the listed missing content and hosting details intentionally open.
 - **Recommended:** No extra visitor-data features for the initial preview; none have been requested.
-- **Open, may remain deferred for implementation:** Final media and links, detailed asset copy/HVP details, general studio/Speedbreak contact destinations, exact domain, hosting provider, rights/source confirmations, and long-term maintenance ownership.
+- **Open, may remain deferred for implementation:** Final media and links, detailed asset copy/OCTANE details, general studio/Speedbreak contact destinations, exact domain, hosting provider, rights/source confirmations, and long-term maintenance ownership.
 - **Reversible assumption:** Use the source-grounded genre for drafting; platforms and alpha feature scope remain unconfirmed.
 
 ## History
@@ -156,7 +156,7 @@
 - 2026-11-14: User chose a dedicated Speedbreak page with gameplay, screenshots, the upcoming alpha, Discord, and Patreon, plus a concise homepage preview.
 - 2026-11-14: User supplied the GDD, current narrative bible, and comprehensive project summary in response to the game-pitch question. Reviewed the GDD, narrative overview/canon boundaries, and extracted summary text; recorded a proposed public pitch, source discrepancies, and unconfirmed alpha scope.
 - 2026-11-14: User approved the public Speedbreak pitch and equal balance of driving, customization, and the crime-story premise.
-- 2026-11-14: User supplied AVC description/FAQ, Notion documentation, demo video, support Discord and email, plus a short HVP description; chose to defer detailed product copy and continue planning. Core discovery draft is ready for review with open items explicitly retained.
+- 2026-11-14: User supplied DynaCam description/FAQ, Notion documentation, demo video, support Discord and email, plus a short OCTANE description; chose to defer detailed product copy and continue planning. Core discovery draft is ready for review with open items explicitly retained.
 - 2026-11-14: User chose four launch pages, placing the short studio introduction, contact information, and both asset previews on the homepage; no separate About, Contact, or Assets overview page.
 - 2026-11-14: User chose click-to-play demo videos on asset pages and external links for documentation, Discord/email support, and Fab.
 - 2026-11-14: User chose content updates through Codex or the project files without a separate editing service.

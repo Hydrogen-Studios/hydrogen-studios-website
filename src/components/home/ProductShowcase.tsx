@@ -1,21 +1,22 @@
 import type { ReactNode } from "react";
 import ActionLink from "@/components/ui/ActionLink";
 import styles from "./ProductShowcase.module.css";
+import themes from "@/components/projects/ProductTheme.module.css";
 
 type ProductShowcaseProps = {
-  id: "avc" | "hvp";
+  id: "dynacam" | "octane";
   identifier: string;
   title: string;
   description: string;
   features: readonly [string, string, string];
-  href: "/avc" | "/hvp";
+  href: "/dynacam" | "/octane";
   cta: string;
   children: ReactNode;
 };
 
 export default function ProductShowcase({ id, identifier, title, description, features, href, cta, children }: ProductShowcaseProps) {
   return (
-    <article id={id} className={styles.showcase} data-reverse={id === "hvp"} aria-labelledby={id + "-title"}>
+    <article id={id} className={`${styles.showcase} ${id === "octane" ? themes.octane : themes.dynacam}`} data-reverse={id === "octane"} aria-labelledby={id + "-title"}>
       <div className={styles.copy}>
         <p className="text-label font-thin text-muted">{identifier}</p>
         <h3 id={id + "-title"} className="mt-5 text-product">{title}</h3>
@@ -25,7 +26,7 @@ export default function ProductShowcase({ id, identifier, title, description, fe
         </ul>
       </div>
       <div className={styles.media}>{children}</div>
-      <ActionLink href={href} tone="studio" className={styles.action}>{cta}</ActionLink>
+      <ActionLink href={href} className={styles.action}>{cta}</ActionLink>
     </article>
   );
 }

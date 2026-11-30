@@ -1,3 +1,0 @@
-.composition { background: radial-gradient(ellipse at 25% 60%,#1d5a8b30,transparent 70%),#0a1522; }
-.tread { position: absolute; width: 92px; height: 500px; transform: rotate(28deg); background: repeating-linear-gradient(155deg,#315a83 0,#467cb3 8px,#0c2034 9px,#0c2034 21px); border-inline: 1px solid #5489bd; box-shadow: 12px 0 30px #020b16; mask-image: linear-gradient(transparent,black 20%,black 75%,transparent); }
-.label { text-shadow: 0 0 36px #0b55b2; }

@@ -26,11 +26,11 @@ export default function LandingFrame({ hero, children }: { hero: ReactNode; chil
           </div>
           <div className={styles.navGroup}>
             <nav className={styles.navLinks} aria-label="Speedbreak navigation">
-              {[["Overview", "#the-game"], ["World", "#blackwater"], ["Gallery", "#speedbreak-media"], ["Progress", "#development"], ["FAQ", "#speedbreak-faq"]].map(([label, href]) => <SectionLink key={href} href={href}>{label}</SectionLink>)}
+              {[["Overview", "#the-game"], ["World", "#blackwater"], ["Media", "#speedbreak-media"], ["Progress", "#development"], ["FAQ", "#speedbreak-faq"]].map(([label, href]) => <SectionLink key={href} href={href}>{label}</SectionLink>)}
             </nav>
             <div className={styles.headerSocials} role="group" aria-label="Studio social accounts">
               {(["discord", "youtube", "instagram"] as const).map((name) => (
-                <a key={name} href={studioLinks[name]} target="_blank" rel="noopener noreferrer" aria-label={`Hydrogen Studios on ${name === "youtube" ? "YouTube" : name === "discord" ? "Discord" : "Instagram"}`}>
+                <a key={name} href={studioLinks[`${name}Speedbreak`]} target="_blank" rel="noopener noreferrer" aria-label={`Hydrogen Studios on ${name === "youtube" ? "YouTube" : name === "discord" ? "Discord" : "Instagram"}`}>
                   <SocialIcon name={name} />
                 </a>
               ))}

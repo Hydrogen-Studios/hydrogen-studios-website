@@ -4,7 +4,7 @@ import Container from "@/components/layout/Container";
 import ChapterLabel from "@/components/ui/ChapterLabel";
 import themes from "./ProductTheme.module.css";
 
-const projectThemes = { studio: "", speedbreak: themes.speedbreak, avc: themes.avc };
+const projectThemes = { studio: "", speedbreak: themes.speedbreak, dynacam: themes.dynacam };
 
 type ProjectPageProps = {
   backHref: string;
@@ -21,7 +21,7 @@ export default function ProjectPage({ backHref, backLabel, category, title, them
       <Container className="pt-32 pb-16 tablet:pt-40 tablet:pb-[100px]">
         <Link href={backHref} className="mb-[30px] inline-flex min-h-11 items-center text-sm text-project-text underline underline-offset-[6px] hover:decoration-2">{backLabel}</Link>
         <ChapterLabel className={theme === "speedbreak" ? "border-l-[3px] border-hot-pink pl-4" : ""}>{category}</ChapterLabel>
-        <h1 id="project-title" className={`mt-[26px] mb-[30px] text-[clamp(3.5rem,12vw,5.8rem)] tablet:mb-[45px] tablet:text-[clamp(3.7rem,8.7vw,8.5rem)] ${theme === "speedbreak" ? "text-project-soft uppercase" : theme === "avc" ? "text-project-soft" : ""}`}>{title}</h1>
+        <h1 id="project-title" className={`mt-[26px] mb-[30px] text-[clamp(3.5rem,12vw,5.8rem)] tablet:mb-[45px] tablet:text-[clamp(3.7rem,8.7vw,8.5rem)] ${theme === "speedbreak" ? "text-project-soft uppercase" : theme === "dynacam" ? "text-project-soft" : ""}`}>{title}</h1>
         {children}
       </Container>
     </section>

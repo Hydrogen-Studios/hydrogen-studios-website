@@ -15,9 +15,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 This repository is the official website for **Hydrogen Studios, LLC**, an indie game development studio creating original games and Unreal Engine development assets. The current site presents:
 
 - **Speedbreak**, an open-world street-racing RPG in development.
-- **Advanced Vehicle Camera (AVC)** and **Hydrogen Vehicle Physics (HVP)**, Unreal Engine products.
+- **DynaCam** and **OCTANE Vehicle Physics**, Unreal Engine products.
 
-The current site has four primary routes: the studio homepage, Speedbreak, AVC, and HVP. Keep work within the requested scope. Do not add pages, services, or visitor-data features without authorization.
+The current site has four primary routes: the studio homepage, Speedbreak, DynaCam, and OCTANE. Keep work within the requested scope. Do not add pages, services, or visitor-data features without authorization.
 
 The implementation agent owns architecture, code, styling, accessibility, performance, and verification for its assigned task. The design agent owns visual direction and critique when that role is assigned. These are task responsibilities, not model identities. Older instructions that name particular models or prescribe a model-specific handoff are historical; do not require them.
 
@@ -41,8 +41,8 @@ Do not invent product capabilities, compatibility, performance claims, links, sc
 - Creative identity: precision engineering with high-energy arcade character; polished, immersive, technically clear, and distinctive.
 - Studio colors: Breaker Blue `#2a67fe` and Dark Blue `#023455`.
 - Speedbreak identity: blurple `#555CFD`, hot pink `#F50170`, and dark purple `#10003C`.
-- AVC identity: hot pink `#F50170` as its chromatic accent on neutral dark surfaces.
-- HVP retains the studio blue identity and its approved tread artwork.
+- DynaCam identity: Hot Salmon `#F35D6D` accents and Neutral Charcoal `#151515` backgrounds; preserve supplied SVG artwork, shared white text hierarchy and the overview glass panel styling.
+- OCTANE uses Neon Citrus `#CFFF2E` accents, Deep Graphite `#12151B` surfaces, Pure White `#FFFFFF` text, and the supplied primary SVG logo. No steel grey or off-white.
 - Preserve the current display-heading font. MADE Outer Sans replaces Bai Jamjuree throughout: Light (300) for body/details, Thin (100) with wider tracking for small subheadings/labels, and Bold (700) for buttons/navigation. Load only those three MADE weights. Prefer supplied local font assets.
 - Preserve the existing Hydrogen Studios brand assets and proportions. Reference sites inform inspiration only; do not reuse their assets.
 
@@ -52,7 +52,7 @@ Use the latest approved details in `docs/DESIGN_SYSTEM.md` and the project styli
 
 - Preserve the approved Speedbreak public pitch: “Speedbreak is an open-world street-racing RPG where car culture meets a gritty crime story. Build and tune your ride, earn your place in Blackwater’s underground, and uncover the corruption beneath its streets.” The game is in development and an alpha demo is coming soon. No public demo, store page, release date, or confirmed alpha feature list exists unless a newer user-approved source says otherwise.
 - Do not expose unreleased story spoilers or internal development details.
-- AVC/HVP claims must come from supplied product materials or approved project documentation. Do not infer features from product names.
+- DynaCam/OCTANE claims must come from supplied product materials or approved project documentation. Do not infer features from product names.
 - Prefer intentional omission over a fabricated URL or functional-looking purchase/download action. Mark preview placeholders clearly.
 
 ## 3. Technology and documentation

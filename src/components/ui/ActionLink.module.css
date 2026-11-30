@@ -3,10 +3,11 @@
 .primary {
   --action-color: var(--project-action);
   background-color: var(--action-color);
+  color: var(--action-foreground, white);
   background-image: linear-gradient(110deg,
-    color-mix(in srgb, var(--action-color) 50%, black) 0%,
+    var(--action-edge, color-mix(in srgb, var(--action-color) 50%, black)) 0%,
     var(--action-color) 50%,
-    color-mix(in srgb, var(--action-color) 50%, black) 100%);
+    var(--action-edge, color-mix(in srgb, var(--action-color) 50%, black)) 100%);
   background-size: 200% 100%;
   background-position: 100% 50%;
   transition: background-position 650ms cubic-bezier(.22, 1, .36, 1);

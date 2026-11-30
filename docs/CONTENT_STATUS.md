@@ -1,3 +1,55 @@
+# DynaCam rebrand — 2026-11-30
+
+DynaCam supersedes Advanced Vehicle Camera in active site branding. Route `/dynacam`, homepage anchor `/#dynacam`; no legacy redirects. Hot Salmon #F35D6D accents and Neutral Charcoal #151515 backgrounds are scoped to DynaCam. The shared white text opacity hierarchy and glass overview panel background, radius, blur and shadows are preserved; overview dividers use salmon. OCTANE, Speedbreak and studio branding retain their current identities.
+
+Both supplied SVGs are copied byte-for-byte: secondary horizontal logo on the product page; the homepage preview uses the shared display heading. Source SVG artwork includes #F35D6D and #F15C6C tones; these are preserved rather than recolored. The website accents use #F35D6D. Existing product content/prices, Fab, Notion, support and both YouTube destinations are retained. The thumbnail is renamed to `dynacam-demo.jpg` without altering the image. Download demo remains disabled because no build was supplied. Earlier dated branding notes below are historical.
+
+## DynaCam changed files and verification
+
+Added `src/app/dynacam/page.tsx`, `src/components/home/DynaCamPreview.tsx`, `src/components/projects/DynaCamLogo.tsx`, and both `public/logos/dynacam-logo-*.svg` assets. Renamed the unchanged video thumbnail to `public/media/dynacam-demo.jpg`; removed the old AVC route and preview file. Updated `src/lib/site-config.ts`, `src/lib/plugin-content.ts`, `src/lib/studio-links.ts`, `src/app/tokens.css`, `src/components/home/DeveloperTools.tsx`, `src/components/home/ProductShowcase.tsx`, `src/components/layout/PrimaryNavigation.tsx`, `src/components/layout/Footer.tsx`, `src/components/projects/PluginPage.tsx`, `src/components/projects/ProjectPage.tsx`, `src/components/projects/ProductTheme.module.css`, `src/components/media/DemoPlayer.tsx`, `src/components/media/DemoPlayer.module.css`, and `src/components/ui/ActionLink.module.css`. Updated current identity guidance in `AGENTS.md`, `.github/instructions/implementation.instructions.md`, `website-spec.md`, `docs/DESIGN_SYSTEM.md`, `docs/STYLING_ARCHITECTURE.md` and this file.
+
+Production build including TypeScript passed after the corrected #F35D6D color. Full lint passed with zero errors and the existing unused-variable warning in `public/speedbreak-concepts/prototype.js`. HTTP checks returned 200 for homepage, DynaCam, OCTANE and Speedbreak; old `/avc` returns 404 with no redirect. Active source has no AVC name/path references. Source/copy SHA-256 hashes match for both logos. Browser checks at desktop 1280px and mobile 390px confirmed loaded logos, no horizontal overflow, muted white body/eyebrow values (60%/40%), #F35D6D accents, preserved overview glass background and shadows, homepage product navigation, keyboard license switching, and video iframe activation retaining the original YouTube ID. No browser console errors were observed. External video playback was not verified beyond iframe activation; links and embed destinations remain unchanged. Download build remains pending. No dependencies added or deployment performed; unrelated work preserved.
+
+# OCTANE rebrand — 2026-11-30
+
+OCTANE Vehicle Physics uses `/octane` and `/#octane` throughout active source, navigation and footer. The old route is removed without a redirect per user direction. `public/logos/octane-logo-primary.svg` is a byte-identical copy of the supplied attachment (SHA-256 E3F4F971CCCA26237BD025DE7AEE727E73772D3C19D545CEC2E5D4C117AAF373), used on the homepage preview and product heading. Its artwork is preserved. Scoped palette: Neon Citrus #CFFF2E accents, Deep Graphite #12151B surfaces, Pure White #FFFFFF text. The old tread artwork is removed. The existing page-background radial gradient is retained using citrus over graphite; Explore OCTANE retains the shared animated button gradient with citrus and graphite text. Studio, AVC and Speedbreak retain their identities.
+
+Pricing, detailed features, demo footage/build, Fab listing, documentation and product support destinations remain pending; existing disabled controls and honest media placeholders remain. Earlier dated entries below describe historical implementations and are superseded for product branding, routes and artwork by this entry.
+
+## Rebrand verification and changed files
+
+Production build and TypeScript passed. ESLint completed with zero errors and one existing unused-variable warning in `public/speedbreak-concepts/prototype.js`. Whitespace checks passed. Browser checks covered homepage and OCTANE at 390px and desktop widths (1280/1440px), no horizontal overflow, native SVG proportions/loading, exact white text and graphite surfaces, citrus action colors, keyboard license switching, mobile nested navigation and menu closing, and the homepage Explore OCTANE destination. Restored radial page background and citrus button gradients were verified in the browser after rebuilding. No browser console errors were observed. HTTP checks: `/`, `/octane`, `/avc`, `/speedbreak` return 200; `/hvp` returns 404 with no redirect. No dependencies added or deployment performed. Existing unrelated working changes are preserved.
+
+Added:
+- `src/app/octane/page.tsx`
+- `src/components/home/OctanePreview.tsx`
+- `src/components/projects/OctaneLogo.tsx`
+- `public/logos/octane-logo-primary.svg`
+
+Updated:
+- `src/app/tokens.css`
+- `src/components/home/DeveloperTools.tsx`
+- `src/components/home/ProductShowcase.tsx`
+- `src/components/layout/Footer.tsx`
+- `src/components/layout/PrimaryNavigation.tsx`
+- `src/components/projects/PluginPage.tsx`
+- `src/components/projects/ProductTheme.module.css`
+- `src/components/ui/ActionLink.module.css`
+- `src/components/ui/GlassPanel.tsx`
+- `src/lib/plugin-content.ts`
+- `src/lib/site-config.ts`
+- `AGENTS.md`
+- `.github/instructions/implementation.instructions.md`
+- `website-spec.md`
+- `docs/DESIGN_SYSTEM.md`
+- `docs/STYLING_ARCHITECTURE.md`
+- `docs/CONTENT_STATUS.md`
+
+Removed:
+- `src/app/hvp/page.tsx`
+- `src/components/home/HvpPreview.tsx`
+- `src/components/home/HvpArt.module.css`
+
 # Content Status
 
 ## Speedbreak timing adjustment — 2026-11-25

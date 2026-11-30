@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { TransitionEvent } from "react";
+import type { CSSProperties, TransitionEvent } from "react";
 import styles from "./LicensePrice.module.css";
 
 export default function LicensePrice({ personalPrice, professionalPrice }: { personalPrice?: string; professionalPrice?: string }) {
   const [selection, setSelection] = useState<{ requested: boolean; displayed: boolean; phase: "idle" | "out" | "in" }>({ requested: false, displayed: false, phase: "idle" });
+  const [icon, setIcon] = useState({ rotation: 0, clicked: false });
   const professional = selection.displayed;
   const license = professional ? "Professional" : "Personal";
   const nextLicense = professional ? "Personal" : "Professional";
@@ -21,6 +22,7 @@ export default function LicensePrice({ personalPrice, professionalPrice }: { per
   }, []);
 
   function toggle() {
+    setIcon(current => ({ ...current, rotation: current.rotation - 180, clicked: true }));
     const immediate = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setSelection(current => {
       const requested = !current.requested;
@@ -38,12 +40,12 @@ export default function LicensePrice({ personalPrice, professionalPrice }: { per
   return (
     <div data-reveal data-license={professional ? "professional" : "personal"} data-requested-license={selection.requested ? "professional" : "personal"} data-phase={selection.phase} className={`${styles.root} flex flex-col items-end`}>
       {/* Keep the control above the large price text's overlapping hit area. */}
-      <button type="button" onClick={toggle} aria-label={`${license} license. Switch to ${nextLicense} license.`} className="group relative z-10 inline-flex min-h-6 items-center gap-2 border-0 bg-transparent p-0 font-body text-sm font-light uppercase! [--font-tracking:var(--tracking-bold)]! leading-none! text-muted transition-colors duration-[var(--motion-fast)] ease-[ease] hover:text-white focus-visible:text-white pointer-coarse:min-h-11">
+      <button type="button" onClick={toggle} onPointerLeave={() => setIcon(current => ({ ...current, clicked: false }))} onBlur={() => setIcon(current => ({ ...current, clicked: false }))} data-icon-clicked={icon.clicked} aria-label={`${license} license. Switch to ${nextLicense} license.`} className="group relative z-10 inline-flex min-h-6 items-center gap-2 border-0 bg-transparent p-0 font-body text-sm font-light uppercase! [--font-tracking:var(--tracking-bold)]! leading-none! text-muted transition-colors duration-[var(--motion-fast)] ease-[ease] hover:text-white focus-visible:text-white pointer-coarse:min-h-11">
         <span className={styles.swap} aria-hidden="true">
           <span className={`${styles.licenseLabel} ${styles.personalLabel}`}>Personal</span>
           <span className={`${styles.licenseLabel} ${styles.professionalLabel}`}>Professional</span>
         </span>
-        <svg className="size-[1em] shrink-0 transition-transform duration-[var(--motion-fast)] ease-[ease] group-hover:-rotate-90 group-focus-visible:-rotate-90 motion-reduce:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg style={{ "--icon-rotation": `${icon.rotation}deg` } as CSSProperties} className={`${styles.icon} size-[1em] shrink-0`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M20 7a8 8 0 0 0-14-1L3 9m0-6v6h6M4 17a8 8 0 0 0 14 1l3-3m0 6v-6h-6" />
         </svg>
       </button>

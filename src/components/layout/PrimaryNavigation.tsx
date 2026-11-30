@@ -24,7 +24,7 @@ export default function PrimaryNavigation() {
   const navRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
   const pluginsRef = useRef<HTMLButtonElement>(null);
-  const productPage = pathname === site.routes.avc || pathname === site.routes.hvp;
+  const productPage = pathname === site.routes.dynacam || pathname === site.routes.octane;
 
   function close() { setMenuOpen(false); setPluginsOpen(false); }
 
@@ -78,7 +78,7 @@ export default function PrimaryNavigation() {
           <div id="plugins-directory" className={styles.drawer} data-open={pluginsOpen} aria-hidden={!pluginsOpen} inert={!pluginsOpen}>
             <div className={styles.drawerContent}>
               <div className={styles.panel} data-header-glass="plugins">
-                {(["avc", "hvp"] as const).map((product, index) => (
+                {(["dynacam", "octane"] as const).map((product, index) => (
                   <Link key={product} href={site.routes[product]} className={styles.productLink} aria-current={pathname === site.routes[product] ? "page" : undefined} onClick={close}>
                     <span className={styles.productNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                     <span>{site.products[product].toUpperCase()}</span><span aria-hidden="true">↗</span>

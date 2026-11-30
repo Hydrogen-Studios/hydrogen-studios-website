@@ -1,15 +1,15 @@
 import { studioLinks } from "./studio-links";
 
-type SitePath = "/" | "/speedbreak" | "/avc" | "/hvp";
-type HomeAnchor = `/#${"studio" | "speedbreak" | "assets" | "find-us" | "avc" | "hvp"}`;
+type SitePath = "/" | "/speedbreak" | "/dynacam" | "/octane";
+type HomeAnchor = `/#${"studio" | "speedbreak" | "assets" | "find-us" | "dynacam" | "octane"}`;
 
 export const site = {
   name: "Hydrogen Studios",
   legalName: "Hydrogen Studios, LLC",
   tagline: "From vehicle physics to virtual worlds.",
-  routes: { home: "/", speedbreak: "/speedbreak", avc: "/avc", hvp: "/hvp" } satisfies Record<string, SitePath>,
-  anchors: { studio: "/#studio", speedbreak: "/#speedbreak", tools: "/#assets", contact: "/#find-us", avc: "/#avc", hvp: "/#hvp" } satisfies Record<string, HomeAnchor>,
-  products: { avc: "Advanced Vehicle Camera", hvp: "Hydrogen Vehicle Physics" },
+  routes: { home: "/", speedbreak: "/speedbreak", dynacam: "/dynacam", octane: "/octane" } satisfies Record<string, SitePath>,
+  anchors: { studio: "/#studio", speedbreak: "/#speedbreak", tools: "/#assets", contact: "/#find-us", dynacam: "/#dynacam", octane: "/#octane" } satisfies Record<string, HomeAnchor>,
+  products: { dynacam: "DynaCam", octane: "OCTANE Vehicle Physics" },
   links: studioLinks,
   email: studioLinks.email.slice("mailto:".length),
 } as const;

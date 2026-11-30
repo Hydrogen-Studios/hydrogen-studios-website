@@ -1,4 +1,10 @@
 .swap { display: grid; text-align: right; }
+.icon { transform: rotate(var(--icon-rotation, 0deg)); transition: color var(--motion-fast) ease, transform var(--motion-fast) ease; }
+button:hover .icon, button:focus-visible .icon { color: var(--project-accent); }
+button[data-icon-clicked="false"]:is(:hover, :focus-visible) .icon { transform: rotate(calc(var(--icon-rotation, 0deg) - 90deg)); }
+@media (prefers-reduced-motion: reduce) {
+  .icon { transform: none !important; }
+}
 .value, .licenseLabel {
   grid-area: 1 / 1;
   pointer-events: none;

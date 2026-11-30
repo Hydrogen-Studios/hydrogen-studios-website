@@ -1,3 +1,13 @@
+# DynaCam rebrand — 2026-11-30
+
+DynaCam supersedes Advanced Vehicle Camera in active site branding. Route `/dynacam`, homepage anchor `/#dynacam`; no legacy redirects. Hot Salmon #F35D6D accents and Neutral Charcoal #151515 backgrounds are scoped to DynaCam. The shared white text opacity hierarchy and glass overview panel background, radius, blur and shadows are preserved; overview dividers use salmon. OCTANE, Speedbreak and studio branding retain their current identities.
+
+Both supplied SVGs are copied byte-for-byte: secondary horizontal logo on the product page; the homepage preview uses the shared display heading. Source SVG artwork includes #F35D6D and #F15C6C tones; these are preserved rather than recolored. The website accents use #F35D6D. Existing product content/prices, Fab, Notion, support and both YouTube destinations are retained. The thumbnail is renamed to `dynacam-demo.jpg` without altering the image. Download demo remains disabled because no build was supplied. Earlier dated branding notes below are historical.
+
+# OCTANE theme — 2026-11-30
+
+`tokens.css` defines the three OCTANE brand colors. `ProductTheme.module.css` scopes text, focus, border, surface, glass and action roles to the OCTANE article and product page. Shared GlassPanel and ActionLink accept inherited appearance tokens with their existing defaults for other brands. The page keeps the shared radial background gradient, and Explore OCTANE keeps the shared animated gradient in Neon Citrus with graphite text. `OctaneLogo` renders the original SVG with its native aspect ratio. `OctanePreview` replaces the old tread artwork; `/octane` uses the existing server-rendered PluginPage and license selector. Active code uses OCTANE names; no legacy route, anchor alias or redirect is retained. Historical entries below are superseded for this product identity.
+
 # Styling architecture and migration verification
 
 ## Final license label treatment — 2026-11-24

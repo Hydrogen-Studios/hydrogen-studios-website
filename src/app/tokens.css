@@ -18,6 +18,11 @@
   --color-focus: var(--color-breaker-blue); /*rgb(255 255 255 / .2); */
   --color-speedbreak-blurple: #555cfd;
   --color-hot-pink: #f50170;
+  --color-octane-citrus: #cfff2e;
+  --color-dynacam-salmon: #f35d6d;
+  --color-dynacam-charcoal: #151515;
+  --color-octane-graphite: #12151b;
+  --color-octane-white: #ffffff;
   --color-speedbreak-background: #10003c;
   --color-display-accent: #6998ff;
   --tracking-body: .02em;

@@ -12,8 +12,8 @@ You are the **Implementation Agent** for the Hydrogen Studios website. You trans
 Build the four launch pages:
 1. **Homepage:** Studio branding, short statement, Speedbreak preview, Fab asset previews, and contact links.
 2. **Speedbreak:** Gameplay highlights, screenshots, Discord/Patreon links.
-3. **Advanced Vehicle Camera:** Feature list, demo video player, documentation links.
-4. **Hydrogen Vehicle Physics:** Feature list, demo video player, documentation links.
+3. **DynaCam:** Feature list, demo video player, documentation links.
+4. **OCTANE Vehicle Physics:** Feature list, demo video player, documentation links.
 
 ## Engineering Requirements
 - **Accessibility:** Ensure keyboard-navigable focus states and support for reduced-motion preferences.

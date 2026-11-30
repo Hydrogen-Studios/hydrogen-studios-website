@@ -1,19 +1,19 @@
 export type PluginContent = {
-  id: "avc" | "hvp";
-  title: readonly [string, string];
+  id: "dynacam" | "octane";
+  title: readonly [string, ...string[]];
   summary: string;
   price?: string;
   professionalPrice?: string;
   documentation?: string;
   fab?: string;
-  specifications: readonly (readonly [string, string])[];
+  specifications: readonly (readonly [string, ...string[]])[];
   details: readonly { title: string; description: string }[];
 };
 
 export const plugins: Record<PluginContent["id"], PluginContent> = {
-  avc: {
-    id: "avc",
-    title: ["Advanced", "Vehicle Camera"],
+  dynacam: {
+    id: "dynacam",
+    title: ["DynaCam"],
     summary: "A customizable, modular camera system for vehicle and non-vehicle pawns.",
     price: "24.99",
     professionalPrice: "44.99",
@@ -31,9 +31,9 @@ export const plugins: Record<PluginContent["id"], PluginContent> = {
       { title: "Runtime control", description: "Use Blueprint and C++ accessible functions to alter camera properties during construction and at runtime. Custom game logic can drive the camera, while camera variables can drive local post-process effects or camera shake." },
     ],
   },
-  hvp: {
-    id: "hvp",
-    title: ["Hydrogen", "Vehicle Physics"],
+  octane: {
+    id: "octane",
+    title: ["OCTANE", "Vehicle Physics"],
     summary: "A simcade modular async vehicle physics system for Unreal Engine 5.",
     specifications: [
       ["Engine version", "Unreal Engine 5.8+"],
@@ -42,7 +42,7 @@ export const plugins: Record<PluginContent["id"], PluginContent> = {
       ["Architecture", "Modular · Async"],
     ],
     details: [
-      { title: "System overview", description: "Hydrogen Vehicle Physics is a simcade modular async vehicle physics system for Unreal Engine 5." },
+      { title: "System overview", description: "OCTANE Vehicle Physics is a simcade modular async vehicle physics system for Unreal Engine 5." },
       { title: "Technical details pending", description: "Detailed features, integration guidance, and tuning information will be added when they’re ready to share." },
     ],
   },

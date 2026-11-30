@@ -24,7 +24,7 @@ export default async function Footer() {
           <ul className={styles.links}>
             {[
               ["Our Story", site.anchors.studio], ["Speedbreak", site.routes.speedbreak],
-              [site.products.avc, site.routes.avc], [site.products.hvp, site.routes.hvp],
+              [site.products.dynacam, site.routes.dynacam], [site.products.octane, site.routes.octane],
             ].map(([label, href]) => <li key={href}><TextLink href={href} tone="studio">{label}</TextLink></li>)}
           </ul>
         </nav>

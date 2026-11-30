@@ -1,8 +1,8 @@
 import Container from "@/components/layout/Container";
 import ChapterLabel from "@/components/ui/ChapterLabel";
 import GlassPanel from "@/components/ui/GlassPanel";
-import AvcPreview from "./AvcPreview";
-import HvpPreview from "./HvpPreview";
+import DynaCamPreview from "./DynaCamPreview";
+import OctanePreview from "./OctanePreview";
 import ParallaxBackground from "@/components/media/ParallaxBackground";
 
 export default function DeveloperTools() {
@@ -15,10 +15,10 @@ export default function DeveloperTools() {
         <p className="mt-6 max-w-[560px] text-base text-muted">Explore our Unreal Engine camera and vehicle systems.</p>
         <div className="mt-16 grid gap-12 tablet:mt-20 desktop:mt-28">
           <GlassPanel className="w-full p-6 tablet:p-10 desktop:p-12">
-            <AvcPreview />
+            <DynaCamPreview />
           </GlassPanel>
           <GlassPanel className="w-full p-6 tablet:p-10 desktop:p-12">
-            <HvpPreview />
+            <OctanePreview />
           </GlassPanel>
         </div>
       </Container>

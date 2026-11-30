@@ -1,3 +1,9 @@
+# DynaCam rebrand — 2026-11-30
+
+DynaCam supersedes Advanced Vehicle Camera in active site branding. Route `/dynacam`, homepage anchor `/#dynacam`; no legacy redirects. Hot Salmon #F35D6D accents and Neutral Charcoal #151515 backgrounds are scoped to DynaCam. The shared white text opacity hierarchy and glass overview panel background, radius, blur and shadows are preserved; overview dividers use salmon. OCTANE, Speedbreak and studio branding retain their current identities.
+
+Both supplied SVGs are copied byte-for-byte: secondary horizontal logo on the product page; the homepage preview uses the shared display heading. Source SVG artwork includes #F35D6D and #F15C6C tones; these are preserved rather than recolored. The website accents use #F35D6D. Existing product content/prices, Fab, Notion, support and both YouTube destinations are retained. The thumbnail is renamed to `dynacam-demo.jpg` without altering the image. Download demo remains disabled because no build was supplied. Earlier dated branding notes below are historical.
+
 # Design System - Hydrogen Studios
 
 ## 1. Brand Identity
@@ -17,7 +23,7 @@
     - Interactive states (hover/active) based on Handel Blue.
 
 ## 3. Typography
-- **Display text:** `Anton`, with shared `--tracking-display: 0em` and `--leading-display: 1.1`. Applies to display headings, hero destination labels, and the decorative HVP label. This supersedes earlier Big Shoulders Display guidance.
+- **Display text:** `Anton`, with shared `--tracking-display: 0em` and `--leading-display: 1.1`. Applies to display headings, hero destination labels, while OCTANE uses its supplied logo artwork. This supersedes earlier Big Shoulders Display guidance.
 - **Body/Details:** `MADE Outer Sans Light` (300).
 - **Tracking:** MADE Outer Sans Light uses `--tracking-body` (currently `.02em`), Bold uses `--tracking-bold` (`.08em`), and Thin uses `--tracking-subheading` (currently `.24em`), including “WELCOME TO BLACKWATER”. These shared values supersede the earlier per-component tracking settings.
 - **Small subheadings/Labels:** `MADE Outer Sans Thin` (100).
@@ -78,7 +84,7 @@ The user approved distinct project identities:
 
 - **Speedbreak:** blurple `#555CFD`, hot pink `#F50170`, and dark purple background `#10003C`. The homepage chapter and dedicated route share these values, with blurple actions, pink editorial/status details, and purple artwork/surfaces.
 - **Advanced Vehicle Camera:** hot pink `#F50170` as the sole chromatic accent, with neutral dark surfaces. Its homepage article, dedicated route, resources, player controls, and navigation indicators inherit the same theme.
-- **Hydrogen Vehicle Physics:** retains the studio's existing blue palette and original tread artwork.
+- **OCTANE Vehicle Physics:** Neon Citrus `#CFFF2E` accents, Deep Graphite `#12151B` surfaces, Pure White `#FFFFFF` text, and the unchanged supplied primary SVG logo. No steel grey or off-white. Its route and homepage anchor are `/octane` and `/#octane`; no legacy route or redirect is retained.
 
 `ProductTheme.module.css` scopes inherited semantic project tokens; `tokens.css` exposes them to Tailwind utilities. The exact brand colors are used in decorative/large treatments. Lighter text tints preserve contrast, and pink action backgrounds use `#C9005B` (white contrast 5.78:1) with `#DA0064` on hover (5.04:1). Speedbreak actions use the exact blurple (4.84:1 against white). Studio blue actions retain `#2A67FE` (4.70:1 against white) and darken on hover.
 

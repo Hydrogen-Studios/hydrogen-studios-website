@@ -9,17 +9,46 @@
   --project-action-hover: #484ee0;
 }
 
-.avc {
-  --project-accent: var(--color-hot-pink);
-  --project-secondary: var(--color-hot-pink);
-  --project-text: #ffb0d3;
-  --project-soft: #ff88bd;
-  --project-background: #120a11;
-  /* White text needs a darker pink than the exact decorative brand accent. */
-  --project-action: #c9005b;
-  --project-action-hover: #da0064;
+.dynacam {
+  --project-accent: var(--color-dynacam-salmon);
+  --project-secondary: var(--color-dynacam-salmon);
+  --project-text: var(--color-dynacam-salmon);
+  --project-background: var(--color-dynacam-charcoal);
+  --project-border: var(--color-dynacam-salmon);
+  --project-action: var(--color-dynacam-salmon);
+  --project-action-hover: var(--color-dynacam-salmon);
+  --color-accent: var(--color-dynacam-salmon);
+  --color-focus: var(--color-dynacam-salmon);
+  --action-foreground: #fff;
+  --action-edge: color-mix(in srgb, var(--color-dynacam-salmon) 80%, var(--color-dynacam-charcoal));
 }
 
 .page {
   background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--project-accent) 12%, transparent), transparent 60%), var(--project-background);
+}
+
+.octane {
+  --project-accent: var(--color-octane-citrus);
+  --project-secondary: var(--color-octane-citrus);
+  --project-text: var(--color-octane-citrus);
+  --project-soft: var(--color-octane-white);
+  --project-background: var(--color-octane-graphite);
+  --project-border: var(--color-octane-citrus);
+  --project-surface: var(--color-octane-graphite);
+  --project-action: var(--color-octane-citrus);
+  --project-action-hover: var(--color-octane-citrus);
+  --color-accent: var(--color-octane-citrus);
+  --color-focus: var(--color-octane-citrus);
+  --color-border: var(--color-octane-citrus);
+  --color-surface: var(--color-octane-graphite);
+  --action-foreground: var(--color-octane-graphite);
+}
+
+.octane ::selection { background: var(--color-octane-citrus); color: var(--color-octane-graphite); }
+
+/* Match the shared secondary control's neutral disabled appearance. */
+.disabledFab {
+  --color-muted: rgb(255 255 255 / .4);
+  --color-border: rgb(255 255 255 / .16);
+  --color-surface: rgb(255 255 255 / .05);
 }
