@@ -14,7 +14,7 @@ export default function PrismCards() {
       <div className={styles.foldLabel}><span className={styles.kicker}>Your way into Blackwater</span><span>Choose a chapter</span></div>
       <div className={styles.foldDeck} style={layout}>
         {pillars.map((pillar) => (
-          <button key={pillar.id} type="button" className={`${styles.fold} ${variantClasses[pillar.id]}`} aria-pressed={selected === pillar.id} aria-controls="speedbreak-pillar-description" onClick={() => setSelected(pillar.id)}>
+          <button key={pillar.id} type="button" className={`${styles.fold} ${variantClasses[pillar.id]}`} data-pillar={pillar.id} aria-pressed={selected === pillar.id} aria-controls="speedbreak-pillar-description" onClick={() => setSelected(pillar.id)}>
             <span className={styles.kicker}>{pillar.label}</span><span className={styles.foldName}>{pillar.name}</span><span className={styles.foldTail}>{pillar.tail}</span>
           </button>
         ))}

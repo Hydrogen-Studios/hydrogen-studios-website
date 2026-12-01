@@ -17,8 +17,11 @@ export default function LandingFrame({ hero, children }: { hero: ReactNode; chil
   return (
     <div className={`${styles.page} ${playing ? styles.playing : ""}`}>
       <div className={styles.opening}>
+        {(["cars", "story", "world"] as const).map((pillar) => (
+          <div key={pillar} className={styles.openingGlow} data-pillar={pillar} aria-hidden="true" />
+        ))}
         <header className={styles.nav} aria-label="Speedbreak header">
-          <div className={styles.brand} data-reveal>
+          <div className={styles.brand} data-reveal data-reveal-delay={0}>
             <SectionLink href="#speedbreak-intro" aria-label="Speedbreak introduction">
               <Image className={styles.logo} src="/logos/speedbreak.svg" alt="Speedbreak" width={1028} height={274} sizes="(max-width: 600px) 120px, 148px" preload />
             </SectionLink>
@@ -26,9 +29,9 @@ export default function LandingFrame({ hero, children }: { hero: ReactNode; chil
           </div>
           <div className={styles.navGroup}>
             <nav className={styles.navLinks} aria-label="Speedbreak navigation">
-              {[["Overview", "#the-game"], ["World", "#blackwater"], ["Media", "#speedbreak-media"], ["Progress", "#development"], ["FAQ", "#speedbreak-faq"]].map(([label, href]) => <SectionLink key={href} href={href}>{label}</SectionLink>)}
+              {[["Overview", "#the-game"], ["World", "#blackwater"], ["Media", "#speedbreak-media"], ["Progress", "#development"], ["FAQ", "#speedbreak-faq"]].map(([label, href], index) => <SectionLink key={href} href={href} data-reveal-delay={(index + 1) * 80}>{label}</SectionLink>)}
             </nav>
-            <div className={styles.headerSocials} role="group" aria-label="Studio social accounts">
+            <div className={styles.headerSocials} role="group" aria-label="Studio social accounts" data-reveal data-reveal-delay={480}>
               {(["discord", "youtube", "instagram"] as const).map((name) => (
                 <a key={name} href={studioLinks[`${name}Speedbreak`]} target="_blank" rel="noopener noreferrer" aria-label={`Hydrogen Studios on ${name === "youtube" ? "YouTube" : name === "discord" ? "Discord" : "Instagram"}`}>
                   <SocialIcon name={name} />

@@ -42,7 +42,11 @@ export default function ScrollReveal({ children }: { children: ReactNode }) {
     const observer = new IntersectionObserver((entries) => {
       entries.filter((entry) => entry.isIntersecting)
         .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
-        .forEach((entry, index) => show(entry.target as HTMLElement, Math.min(index * 80, 320)));
+        .forEach((entry, index) => {
+          const element = entry.target as HTMLElement;
+          const explicitDelay = Number.parseFloat(element.dataset.revealDelay ?? "");
+          show(element, Number.isFinite(explicitDelay) ? Math.max(0, explicitDelay) : Math.min(index * 80, 320));
+        });
     }, { threshold: 0, rootMargin: "0px 0px -24px 0px" });
 
     const register = () => {
