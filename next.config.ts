@@ -2,6 +2,19 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  async rewrites() {
+    const artistHost = [{ type: "host" as const, value: "artist\\.hydrogenstudios\\.us" }];
+
+    return {
+      beforeFiles: [
+        { source: "/", has: artistHost, destination: "/artist/index.html" },
+        { source: "/favicon.ico", has: artistHost, destination: "/artist/favicon.ico" },
+        { source: "/artist", destination: "/artist/index.html" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   experimental: {
     agentFeedback: true,
   },

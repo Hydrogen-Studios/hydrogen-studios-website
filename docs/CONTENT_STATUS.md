@@ -1,3 +1,7 @@
+# Artist handbook — 2026-12-01
+
+Added the approved Speedbreak vehicle modeling handbook under `public/artist/`, with embedded fonts, images and interaction. `/artist` serves the handbook; host-based routing prepares `artist.hydrogenstudios.us` on the existing Vercel project. The main website retains its existing homepage. Domain activation requires attaching the subdomain to that project and completing Vercel's DNS instructions. See `docs/ARTIST_HANDBOOK.md` for maintenance and deployment setup.
+
 # DynaCam rebrand — 2026-11-30
 
 DynaCam supersedes Advanced Vehicle Camera in active site branding. Route `/dynacam`, homepage anchor `/#dynacam`; no legacy redirects. Hot Salmon #F35D6D accents and Neutral Charcoal #151515 backgrounds are scoped to DynaCam. The shared white text opacity hierarchy and glass overview panel background, radius, blur and shadows are preserved; overview dividers use salmon. OCTANE, Speedbreak and studio branding retain their current identities.
