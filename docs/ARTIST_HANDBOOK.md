@@ -22,6 +22,8 @@ The handbook's approved Bai Jamjuree Medium/Bold and Anton styling is self-conta
 
 ## Navigation and layout
 
-The landing page is named Overview. The sidebar starts with Overview immediately below the logo. The desktop contents rail is 280px wide with a divider and its own padding. Contents links scroll for 300ms using an ease-in/out curve, update deep-link history, and respect reduced-motion settings. User input cancels a running scroll.
+The landing page is named Overview. The sidebar starts with Overview immediately below the logo. The desktop contents rail is 420px wide with a divider and its own padding. Contents links scroll for 300ms using an ease-in/out curve, update deep-link history, and respect reduced-motion settings. User input cancels a running scroll.
 
 Each chapter header shows its reading time, a bullet separator and a brief description. The former Official handbook metadata label is omitted.
+
+Section 7.3 uses a responsive Blender-inspired modifier diagram with handbook colors and typography. Decimate is shown disabled during normal modeling; additional Data Transfer passes are optional. The Markdown companion uses the editable vector reference in the Guidelines folder.

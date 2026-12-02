@@ -1,3 +1,7 @@
+# Artist handbook modifier diagram — 2026-12-01
+
+Replaced the modifier-order code block in section 7.3 with a Blender-inspired diagram that follows the handbook theme. The modifier sequence remains unchanged, Decimate is shown normally off, and a further Data Transfer pass is optional. Widened the desktop contents rail from 280px to 420px at the user's request. The official Markdown uses a matching vector diagram.
+
 # Artist handbook navigation update — 2026-12-01
 
 Removed the redundant VEHICLE ART sidebar label, moved Overview up, and named the landing page Overview. Shifted the desktop contents divider left with a 280px contents rail. Added 300ms ease-in/out contents navigation with reduced-motion support. Each of the 20 chapter headers now shows reading time followed by a bullet and a concise chapter description. Main-site /artist and /artist/index.html now permanently redirect to the live artist.hydrogenstudios.us subdomain. Standalone/local-preview HTML remains usable.
