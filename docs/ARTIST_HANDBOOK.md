@@ -4,8 +4,9 @@ The vehicle modeling handbook lives in `public/artist/index.html` in this reposi
 
 ## Addresses
 
-- Intended custom address: `https://artist.hydrogenstudios.us/`
-- Main-site and local-preview path: `/artist`
+- Live address: `https://artist.hydrogenstudios.us/`
+- Main-site `/artist` and `/artist/index.html` permanently redirect to the subdomain (including the www host).
+- Local/Vercel-preview path: `/artist` remains directly available.
 
 `next.config.ts` rewrites the artist host's root to the static handbook before the studio homepage is matched. Other hosts keep their existing homepage. The artist host's favicon resolves to `public/artist/favicon.ico`.
 
@@ -18,3 +19,9 @@ Add `artist.hydrogenstudios.us` to **Settings > Domains** on the existing websit
 Replace `public/artist/index.html` with the latest approved standalone HTML from `E:/SPEEDBREAK-ASSETS/_DOCS/Guidelines/Speedbreak_Vehicle_Modeling_Handbook.html`, then commit and push through the normal website workflow. Update `public/artist/favicon.ico` if the approved icon changes. The HTML already embeds its icon and other assets; no build step or extra dependencies are required for the handbook itself.
 
 The handbook's approved Bai Jamjuree Medium/Bold and Anton styling is self-contained and intentionally independent of the main website's typography.
+
+## Navigation and layout
+
+The landing page is named Overview. The sidebar starts with Overview immediately below the logo. The desktop contents rail is 280px wide with a divider and its own padding. Contents links scroll for 300ms using an ease-in/out curve, update deep-link history, and respect reduced-motion settings. User input cancels a running scroll.
+
+Each chapter header shows its reading time, a bullet separator and a brief description. The former Official handbook metadata label is omitted.

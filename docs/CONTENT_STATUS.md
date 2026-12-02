@@ -1,3 +1,7 @@
+# Artist handbook navigation update — 2026-12-01
+
+Removed the redundant VEHICLE ART sidebar label, moved Overview up, and named the landing page Overview. Shifted the desktop contents divider left with a 280px contents rail. Added 300ms ease-in/out contents navigation with reduced-motion support. Each of the 20 chapter headers now shows reading time followed by a bullet and a concise chapter description. Main-site /artist and /artist/index.html now permanently redirect to the live artist.hydrogenstudios.us subdomain. Standalone/local-preview HTML remains usable.
+
 # Artist handbook — 2026-12-01
 
 Added the approved Speedbreak vehicle modeling handbook under `public/artist/`, with embedded fonts, images and interaction. `/artist` serves the handbook; host-based routing prepares `artist.hydrogenstudios.us` on the existing Vercel project. The main website retains its existing homepage. Domain activation requires attaching the subdomain to that project and completing Vercel's DNS instructions. See `docs/ARTIST_HANDBOOK.md` for maintenance and deployment setup.

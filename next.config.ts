@@ -2,6 +2,14 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  async redirects() {
+    return ["/artist", "/artist/index.html"].map((source) => ({
+      source,
+      has: [{ type: "host" as const, value: "(?:www\\.)?hydrogenstudios\\.us" }],
+      destination: "https://artist.hydrogenstudios.us/",
+      permanent: true,
+    }));
+  },
   async rewrites() {
     const artistHost = [{ type: "host" as const, value: "artist\\.hydrogenstudios\\.us" }];
 
