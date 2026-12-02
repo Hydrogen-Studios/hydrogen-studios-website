@@ -1,3 +1,7 @@
+# Artist handbook collection diagram — 2026-12-01
+
+Replaced the section 5.1 collection hierarchy code block with a responsive, expandable tree using the handbook theme. Preserved all 77 source entries and their relationships. Added Expand all / Collapse all controls, keyboard-accessible native disclosure, print expansion, and a fully expanded SVG companion for the official Markdown.
+
 # Artist handbook modifier diagram — 2026-12-01
 
 Replaced the modifier-order code block in section 7.3 with a Blender-inspired diagram that follows the handbook theme. The modifier sequence remains unchanged, Decimate is shown normally off, and a further Data Transfer pass is optional. Widened the desktop contents rail from 280px to 420px at the user's request. The official Markdown uses a matching vector diagram.

@@ -27,3 +27,5 @@ The landing page is named Overview. The sidebar starts with Overview immediately
 Each chapter header shows its reading time, a bullet separator and a brief description. The former Official handbook metadata label is omitted.
 
 Section 7.3 uses a responsive Blender-inspired modifier diagram with handbook colors and typography. Decimate is shown disabled during normal modeling; additional Data Transfer passes are optional. The Markdown companion uses the editable vector reference in the Guidelines folder.
+
+Section 5.1 uses a themed, expandable collection tree. All 77 original scene entries and their parent relationships are preserved; part categories expand to show variants. Native disclosure controls support keyboard use, and Expand all / Collapse all control the whole diagram. Printing expands the tree and restores its state afterward. The Markdown companion uses a fully expanded editable SVG.
