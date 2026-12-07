@@ -16,6 +16,10 @@ The development preview defaults to http://localhost:3000. Build before starting
 
 Tailwind CSS and `@tailwindcss/turbopack` are pinned to 4.3.4. Version 4.3.3 of the loader could serve the previous CSS edit because its compiler cache checked file timestamps without comparing the source content. The [upstream fix](https://github.com/tailwindlabs/tailwindcss/pull/20582) is included in 4.3.4. After changing installed packages, restart the development server. Font-family edits in CSS should then appear on each save without a browser reload.
 
+## Search indexing
+
+The main site's public pages are listed in `src/app/sitemap.xml`, and `src/app/robots.txt` advertises the sitemap to crawlers. Update the sitemap when indexable main-site routes change. After deploying, verify `https://hydrogenstudios.us/sitemap.xml` returns XML and submit that URL in Google Search Console.
+
 ## Styling
 
 - `src/app/tokens.css`: semantic palette, type roles, exact existing breakpoints, and shared page dimensions.
