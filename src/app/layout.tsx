@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { pageMetadata, siteUrl } from "@/lib/seo";
+import { site } from "@/lib/site-config";
 import "./globals.css";
 
 const bigShoulders = localFont({
@@ -48,8 +50,10 @@ const darkDimension = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Hydrogen Studios",
-  description: "Meet Hydrogen Studios, the game studio developing Speedbreak and camera and vehicle physics tools for Unreal Engine.",
+  metadataBase: new URL(siteUrl),
+  ...pageMetadata("home"),
+  applicationName: site.name,
+  robots: { index: true, follow: true },
 };
 
 import Header from "@/components/layout/Header";

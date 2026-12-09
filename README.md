@@ -18,7 +18,9 @@ Tailwind CSS and `@tailwindcss/turbopack` are pinned to 4.3.4. Version 4.3.3 of 
 
 ## Search indexing
 
-The main site's public pages are listed in `src/app/sitemap.xml`, and `src/app/robots.txt` advertises the sitemap to crawlers. Update the sitemap when indexable main-site routes change. After deploying, verify `https://hydrogenstudios.us/sitemap.xml` returns XML and submit that URL in Google Search Console.
+`src/lib/seo.ts` defines the approved metadata and canonical routes for the main site's public pages. Add new indexable main-site pages to this registry and use `pageMetadata` on their route; `src/app/sitemap.ts` generates the sitemap from the registry. `src/app/robots.txt` advertises it to crawlers. The separate artist handbook is not included in the main site's sitemap. The Speedbreak design studies are served with an `X-Robots-Tag: noindex` header.
+
+The homepage and product routes render structured data via `src/components/seo/StructuredData.tsx`. Social metadata uses supplied assets; the studio logo is a fallback until suitable product-specific sharing images are approved. After deployment, verify `https://hydrogenstudios.us/sitemap.xml` returns XML and check its status in Google Search Console.
 
 ## Styling
 

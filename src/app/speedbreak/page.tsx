@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
 import { speedbreakPitch } from "@/lib/product-content";
+import { pageMetadata } from "@/lib/seo";
 import { studioLinks } from "@/lib/studio-links";
+import StructuredData from "@/components/seo/StructuredData";
 import SocialIcon from "@/components/ui/SocialIcon";
 import LandingFrame from "./LandingFrame";
 import PrismCards from "./PrismCards";
@@ -10,10 +11,7 @@ import SupportIcon from "./SupportIcon";
 import { developmentSteps, gameQuestions, gameSystems } from "./content";
 import styles from "./Speedbreak.module.css";
 
-export const metadata: Metadata = {
-  title: "Speedbreak | An original game by Hydrogen Studios",
-  description: "An open-world street-racing RPG where car culture meets a gritty crime story. Find your place in Blackwater’s underground. In development at Hydrogen Studios.",
-};
+export const metadata = pageMetadata("speedbreak");
 
 export default function SpeedbreakPage() {
   return (
@@ -32,6 +30,7 @@ export default function SpeedbreakPage() {
         </div>
       </>
     }>
+      <StructuredData page="speedbreak" />
 
       <section className={styles.ledge} id="the-game">
         <div className={`${styles.wrap} ${styles.ledgeContent}`}>

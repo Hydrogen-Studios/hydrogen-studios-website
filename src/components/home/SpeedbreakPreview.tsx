@@ -20,7 +20,7 @@ export default function SpeedbreakPreview() {
           <h2 id="speedbreak-title" className="text-[clamp(3.8rem,13vw,10rem)]">SPEEDBREAK</h2>
           <p className="mt-5 text-body-sm font-thin text-muted tablet:text-lg">WELCOME TO BLACKWATER</p>
           <p className="mt-7 max-w-[460px] text-base text-copy">An open-world street-racing RPG where car culture meets a gritty crime story. Build your ride, earn your place in Blackwater&apos;s underground, and uncover the corruption beneath its streets.</p>
-          <ActionLink href={site.routes.speedbreak} tone="studio" className="mt-8">DISCOVER THE GAME</ActionLink>
+          <ActionLink href={site.routes.speedbreak} tone="studio" className="mt-8">DISCOVER SPEEDBREAK</ActionLink>
         </div>
         <div className={styles.artwork} data-reveal>
           <p className="text-label text-muted">Artwork placeholder · Not a game screenshot</p>

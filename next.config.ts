@@ -3,12 +3,26 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   devIndicators: false,
   async redirects() {
-    return ["/artist", "/artist/index.html"].map((source) => ({
-      source,
-      has: [{ type: "host" as const, value: "(?:www\\.)?hydrogenstudios\\.us" }],
-      destination: "https://artist.hydrogenstudios.us/",
-      permanent: true,
-    }));
+    return [
+      ...["/artist", "/artist/index.html"].map((source) => ({
+        source,
+        has: [{ type: "host" as const, value: "(?:www\\.)?hydrogenstudios\\.us" }],
+        destination: "https://artist.hydrogenstudios.us/",
+        permanent: true,
+      })),
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: "www\\.hydrogenstudios\\.us" }],
+        destination: "https://hydrogenstudios.us/:path*",
+        permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    return [{
+      source: "/speedbreak-concepts/:path*",
+      headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+    }];
   },
   async rewrites() {
     const artistHost = [{ type: "host" as const, value: "artist\\.hydrogenstudios\\.us" }];
