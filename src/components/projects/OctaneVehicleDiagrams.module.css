@@ -1,0 +1,127 @@
+.chassis {
+  margin: 0;
+  border: 1px solid var(--octane-rule);
+  border-radius: var(--radius-header);
+  background: linear-gradient(158deg, rgb(255 255 255 / .055), transparent 67%), var(--project-background);
+  overflow: clip;
+}
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem .9rem;
+  padding: .85rem var(--octane-edge);
+  border-bottom: 1px solid var(--octane-rule);
+  color: var(--octane-copy);
+  font-size: .72rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.header span:last-child { color: var(--octane-secondary); }
+.cutaway {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-image: linear-gradient(rgb(255 255 255 / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.construction { fill: none; stroke: rgb(255 255 255 / .24); stroke-dasharray: 4 5; }
+.body { fill: url("#octane-car-skin"); stroke: #b5c0cb; stroke-width: 2; }
+.bodyDetails { fill: none; stroke: #8f9ba7; stroke-opacity: .68; stroke-width: 1.5; stroke-linejoin: round; }
+.glass { fill: #111820; fill-opacity: .86; }
+.headlights, .tailLights { fill: none; stroke-linecap: round; stroke-width: 2.5; }
+.headlights { stroke: #e3f5ff; }
+.tailLights { stroke: #df857d; }
+.wheels { fill: url("#octane-car-tread"); stroke: #aab8c4; stroke-width: 1.5; }
+.assembly {
+  fill: #19252b;
+  stroke: #a2bdc8;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  transition: fill 200ms ease, stroke 200ms ease;
+}
+.assembly[data-active="true"] {
+  fill: color-mix(in srgb, var(--project-accent) 17%, #19252b);
+  stroke: var(--project-accent);
+}
+.callout path { fill: none; stroke: #91a3b5; stroke-dasharray: 3 4; }
+.callout circle { fill: var(--project-background); stroke: #91a3b5; stroke-width: 1.4; }
+.callout text { fill: #f4f8fb; font: 700 17px/1 var(--font-body); }
+.callout[data-active="true"] :is(path, circle) { stroke: var(--project-accent); stroke-width: 2; }
+.callout[data-active="true"] text { fill: var(--project-accent); }
+.flow { fill: none; stroke: var(--project-accent); stroke-linecap: round; }
+.flowRoute { stroke-opacity: .5; stroke-width: 2.5; }
+.flowPulse { stroke-width: 4; stroke-dasharray: 12 88; stroke-dashoffset: 12; animation: travel 2.35s linear infinite; }
+.axlePulse { animation-name: axleTravel; }
+@keyframes travel {
+  0% { stroke-dashoffset: 12; }
+  56%, 100% { stroke-dashoffset: -100; }
+}
+@keyframes axleTravel {
+  0%, 51% { stroke-dashoffset: 12; }
+  85%, 100% { stroke-dashoffset: -100; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flowPulse { display: none; }
+  .flowRoute { stroke-opacity: 1; }
+}
+.details { display: grid; gap: .75rem; padding: .85rem var(--octane-edge) 1rem; border-top: 1px solid var(--octane-rule); }
+.choices { display: flex; flex-wrap: wrap; gap: .4rem; }
+.choices button {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  padding: .35rem .62rem;
+  border: 1px solid var(--octane-rule);
+  border-radius: .5rem;
+  color: var(--octane-copy);
+  font-size: .76rem;
+  text-align: left;
+  cursor: pointer;
+}
+.choices button span {
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: .65rem;
+  line-height: 1;
+}
+.choices button:is(:hover, [aria-pressed="true"]) {
+  color: var(--project-accent);
+  border-color: var(--octane-signal);
+  background: color-mix(in srgb, var(--project-accent) 8%, transparent);
+}
+.readout { min-height: 3.3em; margin: 0; color: var(--octane-copy); font-size: var(--octane-body-size); }
+
+.braking { margin: 0; }
+.braking figcaption { color: var(--project-accent); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+.brakeControl { display: block; width: 100%; padding: 0 0 .5rem; background: none; cursor: pointer; text-align: left; }
+.brakeControl svg { display: block; width: 100%; max-width: 540px; margin-inline: auto; }
+.brakeHint { display: block; color: var(--octane-secondary); font-size: .75rem; }
+.brakeShell { fill: rgb(18 21 27 / .76); stroke: rgb(255 255 255 / .58); stroke-width: 1.75; }
+.brakeStructure { fill: none; stroke: rgb(255 255 255 / .48); stroke-width: 1.5; }
+.brakeTires { fill: var(--project-background); stroke: rgb(255 255 255 / .75); stroke-width: 1.6; }
+.massPoint { fill: var(--project-background); stroke: var(--project-accent); stroke-width: 1.5; }
+.brakeBody, .frontLoad, .rearLoad { transform-box: view-box; transition: transform 280ms cubic-bezier(.22,1,.36,1); }
+.brakeBody { transform-origin: 215px 111px; }
+.frontLoad, .rearLoad { fill: none; stroke: var(--project-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transform-origin: 102px 140px; }
+.rearLoad { stroke: rgb(255 255 255 / .64); transform-origin: 317px 140px; }
+.brakeControl[aria-pressed="true"] .brakeBody { transform: rotate(-5deg); }
+.brakeControl[aria-pressed="true"] .frontLoad { transform: scaleY(1.45); }
+.brakeControl[aria-pressed="true"] .rearLoad { transform: scaleY(.64); }
+@media (hover: hover) and (pointer: fine) {
+  .brakeControl:hover .brakeBody { transform: rotate(-5deg); }
+  .brakeControl:hover .frontLoad { transform: scaleY(1.45); }
+  .brakeControl:hover .rearLoad { transform: scaleY(.64); }
+}
+.loadLegend { display: flex; flex-wrap: wrap; gap: .45rem 1rem; color: var(--octane-copy); font-size: .75rem; }
+.loadLegend span { display: inline-flex; align-items: center; gap: .4rem; }
+.loadLegend i { width: .8rem; border-top: 2px solid var(--project-accent); }
+.loadLegend span + span i { border-color: rgb(255 255 255 / .64); }
+@media (max-width: 479px) {
+  .readout { min-height: 6.6em; }
+}

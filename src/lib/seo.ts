@@ -26,8 +26,8 @@ export const seoPages = {
   octane: {
     name: site.products.octane,
     path: site.routes.octane,
-    title: "OCTANE Vehicle Physics — Unreal Engine Vehicle Framework",
-    description: "An advanced vehicle physics framework designed for developers building automotive experiences in Unreal Engine.",
+    title: "OCTANE Vehicle Physics — Unreal Engine Vehicle Physics Framework",
+    description: "Explore OCTANE, a comprehensive modular vehicle physics framework for Unreal Engine, spanning chassis dynamics, suspension, tires, drivetrain and vehicle authoring.",
     image: studioLogo,
     imageAlt: "Hydrogen Studios logo",
   },

@@ -26,6 +26,14 @@ Added `src/app/dynacam/page.tsx`, `src/components/home/DynaCamPreview.tsx`, `src
 
 Production build including TypeScript passed after the corrected #F35D6D color. Full lint passed with zero errors and the existing unused-variable warning in `public/speedbreak-concepts/prototype.js`. HTTP checks returned 200 for homepage, DynaCam, OCTANE and Speedbreak; old `/avc` returns 404 with no redirect. Active source has no AVC name/path references. Source/copy SHA-256 hashes match for both logos. Browser checks at desktop 1280px and mobile 390px confirmed loaded logos, no horizontal overflow, muted white body/eyebrow values (60%/40%), #F35D6D accents, preserved overview glass background and shadows, homepage product navigation, keyboard license switching, and video iframe activation retaining the original YouTube ID. No browser console errors were observed. External video playback was not verified beyond iframe activation; links and embed destinations remain unchanged. Download build remains pending. No dependencies added or deployment performed; unrelated work preserved.
 
+# OCTANE editorial page — 2026-12-10
+
+The `/octane` route uses the same split product-header pattern as DynaCam, followed by nine editorial chapters. The intended offering follows the supplied brief and feature list. A rear-wheel-drive chassis schematic, five wheel contact diagrams grouped by model fidelity, and a braking load-transfer diagram accompany the copy.
+
+The Suspension, Tire Grip, and Powertrain chapters each include a keyboard-accessible illustration using representative geometry and example values. The Authoring chapter summarizes shared vehicle, surface, and input settings. The page describes intended features and does not show validated OCTANE simulation or performance data.
+
+OCTANE remains in development. The header displays TBD for pricing, pending documentation, and coming-soon states for the demo and Fab listing. Product support destinations also remain pending.
+
 # OCTANE rebrand — 2026-11-30
 
 OCTANE Vehicle Physics uses `/octane` and `/#octane` throughout active source, navigation and footer. The old route is removed without a redirect per user direction. `public/logos/octane-logo-primary.svg` is a byte-identical copy of the supplied attachment (SHA-256 E3F4F971CCCA26237BD025DE7AEE727E73772D3C19D545CEC2E5D4C117AAF373), used on the homepage preview and product heading. Its artwork is preserved. Scoped palette: Neon Citrus #CFFF2E accents, Deep Graphite #12151B surfaces, Pure White #FFFFFF text. The old tread artwork is removed. The existing page-background radial gradient is retained using citrus over graphite; Explore OCTANE retains the shared animated button gradient with citrus and graphite text. Studio, AVC and Speedbreak retain their identities.

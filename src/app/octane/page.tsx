@@ -1,10 +1,9 @@
-import PluginPage from "@/components/projects/PluginPage";
+import OctaneProductPage from "@/components/projects/OctanePage";
 import StructuredData from "@/components/seo/StructuredData";
-import { plugins } from "@/lib/plugin-content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata("octane");
 
 export default function OctanePage() {
-  return <><StructuredData page="octane" /><PluginPage plugin={plugins.octane} /></>;
+  return <><StructuredData page="octane" /><OctaneProductPage /></>;
 }
