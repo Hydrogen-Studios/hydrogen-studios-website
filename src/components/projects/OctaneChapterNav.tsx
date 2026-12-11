@@ -17,6 +17,7 @@ export default function OctaneChapterNav({ chapters }: { chapters: readonly (rea
   const selectedAnchor = useRef<string | null>(null);
   const selectionTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [current, setCurrent] = useState<string | null>(null);
+  const [pastChapters, setPastChapters] = useState(false);
   const [edges, setEdges] = useState({ left: false, right: false });
 
   useEffect(() => {
@@ -44,6 +45,8 @@ export default function OctaneChapterNav({ chapters }: { chapters: readonly (rea
     const update = () => {
       frame = 0;
       const threshold = (nav.current?.getBoundingClientRect().bottom ?? 0) + 24;
+      const lastSection = sections.at(-1);
+      setPastChapters(Boolean(lastSection && lastSection.getBoundingClientRect().bottom <= threshold));
       let active: string | null = null;
       for (const section of sections) {
         if (section.getBoundingClientRect().top <= threshold) active = section.id.slice("octane-".length);
@@ -89,7 +92,7 @@ export default function OctaneChapterNav({ chapters }: { chapters: readonly (rea
   }
 
   return (
-    <div className={styles.chapterNavWrap}>
+    <div className={`${styles.chapterNavWrap} ${pastChapters ? styles.chapterNavHidden : ""}`} inert={pastChapters}>
       <nav ref={nav} className={styles.chapterNav} aria-label="OCTANE chapters">
         {chapters.map(([label, anchor]) => (
           <a href={`#octane-${anchor}`} key={anchor} aria-current={current === anchor ? "location" : undefined} onClick={(event) => centerSelection(event.currentTarget, anchor)}><span className={styles.chapterLabel}>{label}</span></a>

@@ -11,26 +11,25 @@
 }
 .page a { text-decoration: none; }
 
-.hero { padding-bottom: clamp(1.5rem, 4vw, 3.5rem); }
+.hero { padding-bottom: clamp(1.25rem, 2.5vw, 2.25rem); }
 .heroGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
-  align-items: start;
-  gap: 1.25rem var(--octane-gap);
-  margin-top: 1.4rem;
+  display: flex;
+  justify-content: center;
+  text-align: center;
 }
-.logo { width: min(100%, 510px); margin: 0 0 clamp(1.1rem, 2.5vw, 1.9rem); }
-.heroResources { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.75rem; }
-.pricing { display: grid; justify-items: end; gap: .85rem; text-align: right; }
-.priceLabel { margin: 0; color: var(--octane-muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; }
-.price { margin: .25rem 0 0; font: 400 clamp(3.25rem, 7.5vw, 5.75rem)/1 var(--font-display); }
-.pricingAction { margin-top: .65rem; }
+.logo { width: min(100%, 510px); margin: 0 auto clamp(1.1rem, 2.5vw, 1.9rem); }
+.heroResources { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 1.75rem; }
+.heroResources > :is(a, button) { font-size: .75rem; gap: .5rem; }
+.heroResources svg { width: 1rem; height: 1rem; }
 
 .chapterNavWrap {
   position: sticky;
   top: calc(var(--scroll-offset) - 8px);
   z-index: 40;
+  transition: opacity 220ms ease;
 }
+.chapterNavHidden { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .chapterNavWrap { transition: none; } }
 .chapterNav {
   display: flex;
   gap: .25rem;
@@ -67,10 +66,19 @@
 .chapterNav a:hover, .chapterNav a:focus-visible { color: var(--project-accent); background: rgb(255 255 255 / .065); }
 .chapterLabel { display: block; transform: translateY(1px); }
 .chapterNav a[aria-current="location"] { color: var(--project-accent); background: color-mix(in srgb, var(--project-accent) 10%, transparent); }
-.chapter { scroll-margin-top: 40px; }
+.chapter { scroll-margin-top: 8px; }
 
 .chapter { padding-block: clamp(2rem, 4.5vw, 4.25rem); }
 .chapter + .chapter { border-top: 1px solid var(--octane-rule); }
+.licenseSection { text-align: center; }
+.licenseKicker { justify-content: center; }
+.licenseIntro { margin: 1rem auto 0; color: var(--octane-body); font-size: var(--octane-body-size); }
+.licenseCards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 760px; margin: clamp(2rem, 4vw, 3rem) auto 0; }
+.licenseAction { margin-top: 2rem; }
+.licenseCard { padding: clamp(1.5rem, 4vw, 2.75rem); border: 1px solid var(--octane-rule); border-radius: var(--radius-header); background: linear-gradient(145deg, rgb(255 255 255 / .045), transparent); }
+.licenseCard h3 { margin: 0; color: var(--project-accent); font: 400 clamp(1.4rem, 2.5vw, 2rem)/1.1 var(--font-display); text-transform: uppercase; }
+.licenseCard p { margin: 1rem 0 .5rem; color: white; font: 400 clamp(3.5rem, 7vw, 5.5rem)/1 var(--font-display); }
+.licenseCard span { color: var(--octane-secondary); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
 .reference { padding-bottom: 0; }
 .closing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .65fr); gap: var(--octane-gap); align-items: end; padding-bottom: 0; }
 .closingLink { --font-tracking: var(--tracking-bold); display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; margin-top: 1rem; color: var(--project-accent); font-size: .875rem; font-weight: 700; transition: color 180ms ease; }
@@ -94,6 +102,7 @@
   text-wrap: balance;
 }
 .display span { color: rgb(255 255 255 / .54); }
+.licenseSection .display { margin-inline: auto; }
 .lede { max-width: 58ch; margin: 1.25rem 0 0; color: var(--octane-body); font-size: clamp(.9375rem, 1.35vw, 1.125rem); }
 .sectionHeading { margin-bottom: clamp(1.6rem, 3.3vw, 2.8rem); }
 .systemTitle { max-width: 16ch; margin: 0; font-size: clamp(1.9rem, 3.65vw, 3.5rem); line-height: 1.08; text-wrap: balance; }
@@ -169,15 +178,13 @@
 }
 
 @media (max-width: 899px) {
-  .heroGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 220px); }
   .chapterNav a { flex: 0 0 auto; padding-inline: .8rem; }
 }
 @media (max-width: 759px) {
+  .licenseCards { grid-template-columns: minmax(0, 1fr); max-width: 380px; }
   .closing { grid-template-columns: minmax(0, 1fr); }
   .discoverGrid, .chassisGrid, .contactGrid, .systemGrid, .systemGrid.reverse, .controlsGrid, .integrationGrid, .authoringGrid { grid-template-columns: minmax(0,1fr); }
   .contactGrid, .systemGrid.reverse { grid-template-areas: "explanation" "visual"; }
-  .heroGrid { grid-template-columns: minmax(0,1fr); }
-  .pricing { justify-items: start; text-align: left; border-top: 1px solid var(--octane-rule); padding-top: .95rem; }
   .logo { width: min(85%, 420px); }
   .overview { max-width: 480px; }
 }

@@ -93,7 +93,7 @@ const spectrum = [
     access: "Feedback and optional aids can support a wide range of drivers.",
     tuning: "Detailed setup rewards knowledge of the specific vehicle and its operating conditions.",
     considerations: "Specialized models can require more input data and validation. Efficient implementations and careful model selection still matter.",
-    games: ["Assetto Corsa", "iRacing", "BeamNG.drive"],
+    games: ["Assetto Corsa", "iRacing", "BeamNG.drive", "rFactor"],
   },
 ] as const;
 const octaneTarget = 2;
@@ -113,7 +113,7 @@ export function RealismSpectrum() {
       <fieldset className={styles.spectrum}>
         <legend className="sr-only">Vehicle physics realism spectrum</legend>
         <div className={styles.curvePlot}>
-          <p className={styles.targetLabel}>OCTANE target</p>
+          <p className={styles.targetLabel}><span aria-hidden="true">★ </span>OCTANE target</p>
           <svg viewBox="0 0 1000 190" preserveAspectRatio="none" role="img" aria-label="Conceptual illustration of increasing physical depth, decreasing accessibility, and OCTANE’s intended balance centered on simcade. The curves are qualitative.">
             <rect x="400" y="0" width="200" height="190" rx="8" className={styles.targetBand} />
             <path d="M500 8V190" className={styles.targetGuide} style={{ transform: `translateX(${(selected - octaneTarget) * 20}%)` }} />
@@ -145,7 +145,7 @@ export function RealismSpectrum() {
       </ul>
       <div className={styles.spectrumDetail} aria-live="polite" aria-atomic="true">
         <div>
-          <h3>{position.label}</h3>
+          <h3>{position.label}{selected === octaneTarget && <><span className={styles.targetStar} aria-hidden="true">★</span><span className="sr-only">, OCTANE target</span></>}</h3>
           <p>{position.description}</p>
           <h4>Representative games</h4>
           <ul className={styles.games}>{position.games.map((game) => <li key={game}>{game}</li>)}</ul>

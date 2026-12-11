@@ -15,11 +15,14 @@ function ResourceIcon({ type }: { type: ResourceType }) {
   );
 }
 
-export default function ResourceLink({ type, href }: { type: ResourceType; href?: string }) {
+export default function ResourceLink({ type, href, textStyle = false }: { type: ResourceType; href?: string; textStyle?: boolean }) {
   if (type === "demo") {
     return <button type="button" disabled className={`${resourceTextClasses} max-w-full cursor-not-allowed bg-transparent text-[rgb(255_255_255_/_0.4)] no-underline`}><ResourceIcon type="demo" /><span className="flex flex-wrap items-baseline gap-x-2 text-left"><span className="whitespace-nowrap">Download Demo</span><span className="font-light whitespace-nowrap">· Coming soon</span></span></button>;
   }
   const label = type === "documentation" ? "Documentation" : "View on Fab";
+  if (type === "fab" && textStyle) {
+    return href ? <TextLink className={resourceTextClasses} href={href}><ResourceIcon type="fab" />{label}</TextLink> : <button type="button" disabled className={`${resourceTextClasses} max-w-full cursor-not-allowed bg-transparent text-[rgb(255_255_255_/_0.4)] no-underline`}><ResourceIcon type="fab" /><span className="flex flex-wrap items-baseline gap-x-2 text-left"><span className="whitespace-nowrap">View on Fab</span><span className="font-light whitespace-nowrap">· Coming soon</span></span></button>;
+  }
   if (type === "fab") {
     const className = `inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-button px-4 py-2.5 font-body font-bold uppercase! ${secondaryActionClasses}`;
     return href ? <Link href={href} className={className}><ResourceIcon type={type} />{label}</Link>

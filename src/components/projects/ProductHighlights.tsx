@@ -16,7 +16,7 @@ const highlights = {
 export default function ProductHighlights({ product, description }: { product: "dynacam" | "octane"; description: string }) {
   const name = product === "dynacam" ? "DynaCam" : "OCTANE Vehicle Physics";
   return (
-    <section className={styles.panel} aria-labelledby={`${product}-intro-title`}>
+    <section className={`${styles.panel} ${product === "octane" ? styles.octane : ""}`} aria-labelledby={`${product}-intro-title`}>
       <div className={styles.intro}>
         <h2 id={`${product}-intro-title`}>What is {name}?</h2>
         <p>{description}</p>

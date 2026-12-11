@@ -14,6 +14,9 @@
 
 .moving .image { will-change: transform; }
 .image img { object-fit: cover; }
+.awaitingImage { opacity: 0; }
+.revealed { animation: backgroundReveal 800ms ease-out both; }
+@keyframes backgroundReveal { from { opacity: 0; } to { opacity: 1; } }
 .overlay { position: absolute; inset: 0; }
 .vignette {
   position: absolute;
@@ -22,5 +25,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .revealed { animation: none; }
   .image { inset: 0; transform: none; will-change: auto; }
 }

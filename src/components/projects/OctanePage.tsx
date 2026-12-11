@@ -1,11 +1,9 @@
 import type { ReactNode } from "react";
 import Container from "@/components/layout/Container";
-import ChapterLabel from "@/components/ui/ChapterLabel";
 import SocialIcon from "@/components/ui/SocialIcon";
 import { studioLinks } from "@/lib/studio-links";
 import GlassPanel from "@/components/ui/GlassPanel";
 import { plugins } from "@/lib/plugin-content";
-import LicensePrice from "./LicensePrice";
 import { ContactDiagram, type ContactModel } from "./OctaneDiagrams";
 import { BrakingDiagram, ChassisDiagram } from "./OctaneVehicleDiagrams";
 import { Dyno, Grip, Suspension } from "./OctaneExhibits";
@@ -93,24 +91,15 @@ export default function OctanePage() {
     <section className={`${themes.octane} ${themes.page} ${styles.page}`} aria-labelledby="octane-title">
       <Container className="pt-32 pb-16 tablet:pt-40 tablet:pb-[100px]">
         <header className={styles.hero}>
-          <ChapterLabel>Developer Tools</ChapterLabel>
           <div className={styles.heroGrid}>
             <div className="min-w-0">
               <h1 id="octane-title" className={styles.logo}><OctaneLogo preload /></h1>
               <nav aria-label="OCTANE resources" className={styles.heroResources}>
                 <ResourceLink type="documentation" href={documentation} />
                 <ResourceLink type="demo" />
+                <ResourceLink type="fab" href={fab} textStyle />
               </nav>
             </div>
-            <aside className={styles.pricing} aria-label="OCTANE pricing" data-reveal>
-              {price && professionalPrice ? (
-                <LicensePrice personalPrice={price} professionalPrice={professionalPrice} />
-              ) : (
-                <div><p className={styles.priceLabel}>Pricing</p><p className={styles.price}>TBD</p></div>
-              )}
-              <div className={styles.pricingAction}><ResourceLink type="fab" href={fab} /></div>
-              {fab && <p className={styles.smallCopy}>Pricing and purchase handled on Fab.</p>}
-            </aside>
           </div>
           <ProductHighlights product="octane" description="A modular, asynchronous vehicle physics framework for Unreal Engine 5, built around accessible simcade handling." />
         </header>
@@ -283,6 +272,27 @@ export default function OctanePage() {
         </section>
 
         <OctaneOptimization />
+
+        <section className={`${styles.chapter} ${styles.licenseSection}`} aria-labelledby="octane-pricing-title">
+          <div data-reveal>
+            <p className={`${styles.kicker} ${styles.licenseKicker}`}>Licensing</p>
+            <h2 id="octane-pricing-title" className={styles.display}>Built for your <span>next project.</span></h2>
+            <p className={styles.licenseIntro}>Choose the license that fits your project.{!(price && professionalPrice) && " Pricing is coming soon."}</p>
+          </div>
+          <div className={styles.licenseCards} data-reveal>
+            {([{ label: "Personal", value: price }, { label: "Professional", value: professionalPrice }]).map(({ label, value }) => (
+              <article className={styles.licenseCard} key={label}>
+                <h3>{label}</h3>
+                <p>{value ? `$${value}` : "TBD"}</p>
+                <span>{value ? "USD" : "To be announced"}</span>
+              </article>
+            ))}
+          </div>
+          <div className={styles.licenseAction} data-reveal>
+            <ResourceLink type="fab" href={fab} />
+            <p className={styles.smallCopy}>Pricing and purchase handled on Fab.</p>
+          </div>
+        </section>
 
         <section className={`${styles.chapter} ${styles.closing}`} aria-labelledby="octane-closing-title" data-reveal>
           <div>

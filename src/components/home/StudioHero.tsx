@@ -10,7 +10,7 @@ import ParallaxBackground from "@/components/media/ParallaxBackground";
 export default function StudioHero() {
   return (
     <HeroIntro className={styles.hero}>
-      <ParallaxBackground src="/media/wallpaper1.png" speed={0.8} />
+      <ParallaxBackground src="/media/wallpaper1.png" speed={0.8} revealOnLoad />
       <Container className="relative z-1 grid items-center gap-12 pt-16 pb-32 mb-20 tablet:grid-cols-[1fr_1fr] tablet:gap-12 tablet:pt-20 desktop:gap-24 desktop:pb-20">
         <div className="text-center tablet:text-left">
           <h1 data-intro-logo id="hero-title" tabIndex={-1} className="mx-auto max-w-[224px] tablet:mx-0 tablet:max-w-[304px] desktop:max-w-[400px]">

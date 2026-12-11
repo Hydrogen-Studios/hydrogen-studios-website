@@ -47,6 +47,7 @@
 .curveLegend li:nth-child(2)::before { border-color: rgb(255 255 255 / .53); border-top-style: dashed; }
 .curveLegend li:nth-child(3)::before { border-color: var(--project-accent); }
 .spectrumNodes {
+  --connector-gap-half: 3px;
   position: relative;
   isolation: isolate;
   display: grid;
@@ -56,14 +57,15 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: calc(1.2rem - 1.5px) 10% auto;
-  height: 3px;
-  background-image: linear-gradient(to right, var(--octane-copy) 0, var(--octane-copy) calc(50% - 3px), transparent calc(50% - 3px), transparent calc(50% + 3px), var(--octane-copy) calc(50% + 3px), var(--octane-copy) 100%);
+  inset: calc(1.2rem - 3px) 10% auto;
+  height: 6px;
+  background-image: linear-gradient(to right, var(--octane-copy) 0, var(--octane-copy) calc(50% - var(--connector-gap-half)), transparent calc(50% - var(--connector-gap-half)), transparent calc(50% + var(--connector-gap-half)), var(--octane-copy) calc(50% + var(--connector-gap-half)), var(--octane-copy) 100%);
   background-size: 25% 100%;
   background-repeat: repeat-x;
   opacity: .7;
 }
 .spectrumNode {
+  position: relative;
   display: grid;
   min-width: 0;
   width: 100%;
@@ -80,6 +82,22 @@
   overflow-wrap: anywhere;
   cursor: pointer;
 }
+.spectrumNode::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(1.2rem - 3px);
+  left: var(--connector-gap-half);
+  right: var(--connector-gap-half);
+  height: 6px;
+  background: var(--project-accent);
+  opacity: 0;
+  transition: opacity 160ms ease;
+  pointer-events: none;
+}
+.spectrumNode:first-child::before { left: 50%; }
+.spectrumNode:last-child::before { right: 50%; }
+.spectrumNode:is(:hover, :has(input:checked))::before { opacity: .7; }
 .fullLabel, .compactLabel { align-self: start; }
 .compactLabel { display: none; }
 .node {
@@ -98,6 +116,7 @@
   width: 1.8rem;
   box-shadow: 0 0 0 .34rem rgb(255 255 255 / .08);
 }
+.spectrumNode { transition: color 160ms ease; }
 .spectrumNode:is(:hover, :has(input:checked)) { color: var(--project-accent); }
 .spectrumNode:is(:hover, :has(input:checked)) .node { border-color: var(--project-accent); }
 .spectrumNode[data-target="true"]:has(input:checked) .node { box-shadow: 0 0 0 .34rem color-mix(in srgb, var(--project-accent) 17%, transparent); }
@@ -106,26 +125,29 @@
   width: .72rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--project-accent);
+  background: white;
 }
+.spectrumNode[data-target="true"]:has(input:checked) .node::after { width: .95rem; }
 .spectrumNode:has(input:focus-visible) { outline: 2px solid var(--project-accent); border-radius: var(--radius-button); }
 
 .spectrumDetail {
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
   gap: .9rem var(--octane-gap);
-  padding-top: 1.25rem;
+  padding-block: 1.75rem 1rem;
   margin-top: 1.15rem;
   border-top: 1px solid var(--octane-rule);
 }
 .spectrumDetail h3 { margin: 0; color: var(--project-accent); font-size: clamp(1.55rem, 3vw, 2.35rem); }
+.targetStar { display: inline-block; margin-left: .3em; font-size: .4em; vertical-align: super; }
 .spectrumDetail h4, .resolver h4 { margin: 1rem 0 .45rem; color: white; font-size: .82rem; }
 .spectrumDetail p, .traits dd, .resolver p { margin: .5rem 0 0; color: var(--octane-body); font-size: var(--octane-body-size); }
+.spectrumDetail h3 + p { margin-top: .85rem; }
 .games { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: 0; list-style: none; }
 .games li { padding: .33rem .55rem; border: 1px solid var(--octane-rule); border-radius: .45rem; color: var(--octane-copy); font-size: .76rem; }
 .traits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; margin: 0; }
 .traits > div { display: flex; flex-direction: column; gap: .35rem; }
-.traits dt { color: white; font-size: .8rem; }
+.traits dt { color: var(--project-accent); font-size: .8rem; font-weight: 700; }
 .traits dd { margin: 0; }
 .note { margin: 1rem 0 0; color: var(--octane-secondary); font-size: .75rem; }
 

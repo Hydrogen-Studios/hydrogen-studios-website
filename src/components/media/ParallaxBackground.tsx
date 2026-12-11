@@ -17,6 +17,7 @@ type Props = {
   vignetteSize?: string;
   sizes?: string;
   quality?: 75 | 90;
+  revealOnLoad?: boolean;
 };
 
 /** Place inside a positioned, isolated section. This is a decorative background. */
@@ -30,11 +31,13 @@ export default function ParallaxBackground({
   vignette = true,
   vignetteStrength = 1,
   vignetteSize = "60% 85%",
+  revealOnLoad = false,
 }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const aspectRatioRef = useRef(0);
   const measureImageRef = useRef<(() => void) | null>(null);
   const [coverSizes, setCoverSizes] = useState("100vw");
+  const [loaded, setLoaded] = useState(false);
   const factor = 1 - Math.min(1, Math.max(0, Number.isFinite(speed) ? speed : 0.5));
 
   useLayoutEffect(() => {
@@ -125,8 +128,9 @@ export default function ParallaxBackground({
   return (
     <div ref={rootRef} className={styles.background} aria-hidden="true">
       <div className={styles.image}>
-        <Image src={src} alt="" fill sizes={sizes ?? coverSizes} quality={quality} onLoad={() => measureImageRef.current?.()} style={{ objectPosition: position }} />
+        <Image src={src} alt="" fill sizes={sizes ?? coverSizes} quality={quality} className={revealOnLoad ? (loaded ? styles.revealed : styles.awaitingImage) : undefined} onLoad={() => { measureImageRef.current?.(); setLoaded(true); }} onError={() => setLoaded(true)} style={{ objectPosition: position }} />
       </div>
+      {revealOnLoad && <noscript><style>{`.${styles.awaitingImage}{opacity:1!important}`}</style></noscript>}
       {overlay && <div className={styles.overlay} style={{ background: overlay }} />}
       {vignette && (
         <div className={styles.vignette} style={{
