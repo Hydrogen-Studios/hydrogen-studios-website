@@ -122,12 +122,14 @@
   .nav::before, .nav::after { display: none; }
   .nav > :nth-child(2), .nav > :nth-child(3) { position: relative; }
   .nav > :nth-child(2)::before, .nav > :nth-child(3)::before { content: ""; position: absolute; left: -22px; top: 50%; height: 20px; transform: translateY(-50%); pointer-events: none; }
-  .navLink { justify-content: end; min-height: 44px; border-bottom: 0; font-size: .88rem; }
+  .navLink { justify-content: end; min-height: 44px; border-bottom: 0; font-size: .968rem; }
   .navLink svg { width: 10px; height: 10px; }
   .plugins { position: relative; }
   /* Reveal through a growing viewport; the margin leaves room for the glass shadow. */
-  .drawer { position: absolute; top: calc(100% - 34px); left: -144px; width: 578px; pointer-events: none; }
-  .panel { position: relative; isolation: isolate; width: 450px; margin: 64px; padding: 10px 30px; border-radius: var(--radius-header); background: transparent; box-shadow: var(--glass-shadow); transform: translateY(-6px); transition: transform var(--menu-motion-duration) var(--menu-motion-easing); }
+  .drawer { position: absolute; top: calc(100% - 44px); left: -64px; width: 388px; pointer-events: none; }
+  .panel { position: relative; isolation: isolate; width: 260px; margin: 64px; padding: 9px 22px; border-radius: var(--radius-header); background: transparent; box-shadow: var(--glass-shadow); transform: translateY(-6px); transition: transform var(--menu-motion-duration) var(--menu-motion-easing); }
+  .productLink { min-height: 44px; padding-block: 12px; font-size: .968rem; letter-spacing: .03em; }
+  .productLink::after { bottom: 6px; }
   .drawer[data-open="true"] .panel { transform: translateY(0); pointer-events: auto; }
   .panel::before, .panel::after { display: block; }
 }

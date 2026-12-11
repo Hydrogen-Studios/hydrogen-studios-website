@@ -81,7 +81,7 @@ export default function PrimaryNavigation() {
                 {(["dynacam", "octane"] as const).map((product, index) => (
                   <Link key={product} href={site.routes[product]} className={styles.productLink} data-product={product} aria-current={pathname === site.routes[product] ? "page" : undefined} onClick={close}>
                     <span className={styles.productNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                    <span>{site.products[product].toUpperCase()}</span><span aria-hidden="true">↗</span>
+                    <span>{product === "octane" ? "OCTANE" : site.products[product].toUpperCase()}</span><span aria-hidden="true">↗</span>
                   </Link>
                 ))}
               </div>
