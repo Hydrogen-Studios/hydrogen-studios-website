@@ -65,7 +65,7 @@ const spectrum = [
   {
     label: "Simcade",
     compactLabel: "Simcade",
-    description: "OCTANE targets recognizable automotive dynamics, planted and predictable handling, meaningful mechanical customization and responsive controls that keep driving accessible.",
+    description: "OCTANE aims for cars that feel planted and predictable, with responsive controls and mechanical tuning that makes a difference.",
     feel: "Progressive grip loss, readable weight transfer and predictable recovery.",
     depth: "Chassis, tires, suspension and powertrain shape how each vehicle responds.",
     access: "Responsive inputs and configurable assists support different starting points.",
@@ -154,7 +154,7 @@ export function RealismSpectrum() {
           {details.map(([label, detail]) => <div key={label}><dt>{label}</dt><dd>{detail}</dd></div>)}
         </dl>
       </div>
-      <p className={styles.note}>The curves illustrate concepts rather than measured values. The spectrum describes OCTANE’s design philosophy. Developers configure models and assists independently. The games are approximate editorial references based on handling and vehicle physics, with no endorsement or claim of matching physics.</p>
+      <p className={styles.note}>The curves are illustrative. Configure models and assists independently to find the feel that suits your game. The games shown are approximate points of reference.</p>
     </div>
   );
 }
@@ -212,7 +212,7 @@ export function ModifierDiagram() {
         <span className={styles.connector} aria-hidden="true"><span /></span>
         <div className={`${styles.flowStep} ${styles.effective}`} aria-live="polite" aria-atomic="true">
           <h3>Effective vehicle</h3>
-          <p className={styles.stepNote}>Resolved for this instance</p>
+          <p className={styles.stepNote}>Your vehicle with upgrades</p>
           <dl className={styles.stats}>
             {baseVehicle.map(({ label, value, unit }, index) => (
               <div key={label}>
@@ -226,11 +226,11 @@ export function ModifierDiagram() {
         </div>
       </div>
       <div className={styles.resolver}>
-        <h4>Configuration resolver</h4>
-        <p>At initialization, OCTANE validates compatible modifiers, resolves overlapping property changes in stack order and recalculates dependent properties. The effective configuration feeds the simulation for that vehicle instance.</p>
+        <h4>Putting it together</h4>
+        <p>When the vehicle initializes, OCTANE checks the modifiers, applies them in order and updates any dependent values. The resulting setup is used for that vehicle instance.</p>
       </div>
       <div className={styles.externalFlow}>
-        <span>Garage, upgrades or saves</span><span aria-hidden="true">→</span><span>Record the base and modifiers</span><span aria-hidden="true">→</span><span>Initialize the vehicle instance</span>
+        <span>Garage, upgrades or saves</span><span aria-hidden="true">→</span><span>Record the base and modifiers</span><span aria-hidden="true">→</span><span>Initialize the vehicle</span>
       </div>
       <p className={styles.note}>Illustrative values. The shared base stays intact while each instance applies its chosen modifiers to supported properties.</p>
     </div>

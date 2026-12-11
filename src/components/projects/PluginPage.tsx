@@ -10,6 +10,7 @@ import themes from "./ProductTheme.module.css";
 import LicensePrice from "./LicensePrice";
 import OctaneLogo from "./OctaneLogo";
 import DynaCamLogo from "./DynaCamLogo";
+import ProductHighlights from "./ProductHighlights";
 
 export default function PluginPage({ plugin }: { plugin: PluginContent }) {
   return (
@@ -20,8 +21,7 @@ export default function PluginPage({ plugin }: { plugin: PluginContent }) {
           <div className="mt-4 grid min-w-0 items-start gap-8 tablet:mt-6 desktop:grid-cols-[minmax(0,1fr)_340px] desktop:gap-12">
             <div className="min-w-0 [container-type:inline-size]">
               {plugin.id === "octane" ? <h1 id="plugin-title" className="mb-6 w-[65%] tablet:mb-8"><OctaneLogo preload /></h1> : <h1 id="plugin-title" className="mb-6 w-full max-w-[672px] tablet:mb-8"><DynaCamLogo secondary preload /></h1>}
-              <p className="max-w-[850px] text-base text-copy tablet:text-lg">{plugin.summary}</p>
-              <nav aria-label={`${plugin.title.join(" ")} resources`} className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-1">
+              <nav aria-label={`${plugin.title.join(" ")} resources`} className="flex flex-wrap items-center gap-x-8 gap-y-1">
                 <ResourceLink type="documentation" href={plugin.documentation} />
                 <ResourceLink type="demo" />
               </nav>
@@ -32,6 +32,7 @@ export default function PluginPage({ plugin }: { plugin: PluginContent }) {
               <p className="mt-3 max-w-[260px] text-xs text-muted">Pricing and purchase handled on Fab.</p>
             </aside>
           </div>
+          <ProductHighlights product={plugin.id} description={plugin.summary} />
         </header>
         <div className="mt-10 grid min-w-0 items-start gap-10 desktop:grid-cols-[minmax(0,1fr)_340px] desktop:gap-12">
           <div className="min-w-0">

@@ -17,15 +17,26 @@ export default function LandingFrame({ hero, children }: { hero: ReactNode; chil
   return (
     <div className={`${styles.page} ${playing ? styles.playing : ""}`}>
       <div className={styles.opening}>
-        {(["cars", "story", "world"] as const).map((pillar) => (
-          <div key={pillar} className={styles.openingGlow} data-pillar={pillar} aria-hidden="true" />
-        ))}
+        <div className={styles.nightScene} aria-hidden="true">
+          <div className={styles.nightPlate}>
+            <div className={`${styles.lightPair} ${styles.lightPairNear}`} />
+            <div className={`${styles.lightPair} ${styles.lightPairStreet}`} />
+            <div className={`${styles.lightPair} ${styles.lightPairDistant}`} />
+          </div>
+          <div className={styles.edgeLights}>
+            <span data-edge="upper-left" />
+            <span data-edge="lower-left" />
+            <span data-edge="upper-right" />
+            <span data-edge="mid-right" />
+            <span data-edge="bottom" />
+          </div>
+        </div>
         <header className={styles.nav} aria-label="Speedbreak header">
           <div className={styles.brand} data-reveal data-reveal-delay={0}>
             <SectionLink href="#speedbreak-intro" aria-label="Speedbreak introduction">
               <Image className={styles.logo} src="/logos/speedbreak.svg" alt="Speedbreak" width={1028} height={274} sizes="(max-width: 600px) 120px, 148px" preload />
             </SectionLink>
-            <Link href="/" className={styles.attribution}>An original game by<br />Hydrogen Studios</Link>
+            <Link href="/" className={styles.attribution}>An original game by<br />Hydrogen Studios<span className={styles.attributionArrow} aria-hidden="true">↗</span></Link>
           </div>
           <div className={styles.navGroup}>
             <nav className={styles.navLinks} aria-label="Speedbreak navigation">

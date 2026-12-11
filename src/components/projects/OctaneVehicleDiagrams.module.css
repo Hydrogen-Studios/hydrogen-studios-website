@@ -95,10 +95,10 @@
   border-color: var(--octane-signal);
   background: color-mix(in srgb, var(--project-accent) 8%, transparent);
 }
-.readout { min-height: 3.3em; margin: 0; color: var(--octane-copy); font-size: var(--octane-body-size); }
+.readout { min-height: 3.3em; margin: 0; color: var(--octane-body); font-size: var(--octane-body-size); }
 
 .braking { margin: 0; }
-.braking figcaption { color: var(--project-accent); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+.braking figcaption { color: white; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
 .brakeControl { display: block; width: 100%; padding: 0 0 .5rem; background: none; cursor: pointer; text-align: left; }
 .brakeControl svg { display: block; width: 100%; max-width: 540px; margin-inline: auto; }
 .brakeHint { display: block; color: var(--octane-secondary); font-size: .75rem; }

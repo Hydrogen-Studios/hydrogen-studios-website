@@ -9,6 +9,7 @@
   --octane-edge: clamp(1rem, 2.4vw, 2rem);
   --octane-gap: clamp(1.5rem, 4vw, 4rem);
 }
+.page a { text-decoration: none; }
 
 .hero { padding-bottom: clamp(1.5rem, 4vw, 3.5rem); }
 .heroGrid {
@@ -19,16 +20,18 @@
   margin-top: 1.4rem;
 }
 .logo { width: min(100%, 510px); margin: 0 0 clamp(1.1rem, 2.5vw, 1.9rem); }
-.heroSummary { max-width: 660px; margin: 0; color: var(--octane-copy); font-size: clamp(1rem, 1.45vw, 1.1875rem); }
-.heroResources { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.75rem; margin-top: 1.1rem; }
+.heroResources { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.75rem; }
 .pricing { display: grid; justify-items: end; gap: .85rem; text-align: right; }
 .priceLabel { margin: 0; color: var(--octane-muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; }
 .price { margin: .25rem 0 0; font: 400 clamp(3.25rem, 7.5vw, 5.75rem)/1 var(--font-display); }
+.pricingAction { margin-top: .65rem; }
 
-.chapterNav {
+.chapterNavWrap {
   position: sticky;
   top: calc(var(--scroll-offset) - 8px);
   z-index: 40;
+}
+.chapterNav {
   display: flex;
   gap: .25rem;
   overflow-x: auto;
@@ -40,6 +43,11 @@
   background: rgb(18 21 27 / .96);
   backdrop-filter: blur(14px);
 }
+.navEdge { position: absolute; top: 1px; bottom: 1px; display: flex; align-items: center; width: 5rem; color: var(--project-accent); pointer-events: none; opacity: 0; transition: opacity 180ms ease; }
+.navEdgeVisible { opacity: 1; }
+.navEdge svg { display: block; width: .75rem; height: .75rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.navEdgeLeft { left: 1px; justify-content: flex-start; padding-left: .55rem; border-radius: var(--radius-button) 0 0 var(--radius-button); background: linear-gradient(to right, var(--project-background) 35%, transparent); }
+.navEdgeRight { right: 1px; justify-content: flex-end; padding-right: .55rem; border-radius: 0 var(--radius-button) var(--radius-button) 0; background: linear-gradient(to left, var(--project-background) 35%, transparent); }
 .chapterNav::-webkit-scrollbar { display: none; }
 .chapterNav a {
   display: flex;
@@ -57,12 +65,16 @@
   transition: color 180ms ease, background-color 180ms ease;
 }
 .chapterNav a:hover, .chapterNav a:focus-visible { color: var(--project-accent); background: rgb(255 255 255 / .065); }
+.chapterLabel { display: block; transform: translateY(1px); }
 .chapterNav a[aria-current="location"] { color: var(--project-accent); background: color-mix(in srgb, var(--project-accent) 10%, transparent); }
-.chapter { scroll-margin-top: 20px; }
+.chapter { scroll-margin-top: 40px; }
 
 .chapter { padding-block: clamp(2rem, 4.5vw, 4.25rem); }
 .chapter + .chapter { border-top: 1px solid var(--octane-rule); }
 .reference { padding-bottom: 0; }
+.closing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .65fr); gap: var(--octane-gap); align-items: end; padding-bottom: 0; }
+.closingLink { --font-tracking: var(--tracking-bold); display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; margin-top: 1rem; color: var(--project-accent); font-size: .875rem; font-weight: 700; transition: color 180ms ease; }
+.closingLink:hover, .closingLink:focus-visible { color: white; }
 .kicker {
   display: flex;
   align-items: center;
@@ -139,7 +151,7 @@
 .systemDetails { margin: 1rem 0 0; }
 .systemDetails > div { padding-block: .85rem; border-top: 1px solid var(--octane-rule); }
 .systemDetails > div:last-child { padding-bottom: 0; }
-.systemDetails dt { color: var(--project-accent); font-size: .8rem; font-weight: 700; }
+.systemDetails dt { --font-tracking: var(--tracking-bold); color: var(--project-accent); font-size: .8rem; font-weight: 700; }
 .systemDetails dd { margin: .2rem 0 0; color: var(--octane-body); font-size: var(--octane-body-size); }
 
 .controlsGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; margin-top: var(--octane-gap); }
@@ -161,6 +173,7 @@
   .chapterNav a { flex: 0 0 auto; padding-inline: .8rem; }
 }
 @media (max-width: 759px) {
+  .closing { grid-template-columns: minmax(0, 1fr); }
   .discoverGrid, .chassisGrid, .contactGrid, .systemGrid, .systemGrid.reverse, .controlsGrid, .integrationGrid, .authoringGrid { grid-template-columns: minmax(0,1fr); }
   .contactGrid, .systemGrid.reverse { grid-template-areas: "explanation" "visual"; }
   .heroGrid { grid-template-columns: minmax(0,1fr); }

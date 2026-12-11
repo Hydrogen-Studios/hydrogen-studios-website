@@ -14,7 +14,7 @@ export const plugins: Record<PluginContent["id"], PluginContent> = {
   dynacam: {
     id: "dynacam",
     title: ["DynaCam"],
-    summary: "A customizable, modular camera system for vehicle and non-vehicle pawns.",
+    summary: "A customizable, modular camera system for vehicle and non-vehicle pawns. Choose a camera profile and tune its behavior in real time.",
     price: "24.99",
     professionalPrice: "44.99",
     documentation: "https://hydrogenstudios.notion.site/571ddd591baa4eb0b1b6c01ba2f8e1d5?v=5ee276a6c52143d381bce73a6ce6c979&pvs=4",

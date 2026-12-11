@@ -24,22 +24,249 @@
 .page .link svg{width:20px;height:20px;flex-shrink:0}
 .gradientText{background:linear-gradient(115deg,#dedbff 0%,#bcb0ff 50%,#ff9bc7 95%);color:transparent;background-clip:text;-webkit-background-clip:text}
 
-/* A separate game identity; the shared studio footer stays outside this scope. */
-.page .opening{--sb-cars-color:#5055d5;--sb-story-color:#d60065;--sb-story-purple:#64196e;--sb-world-color:#493760;position:relative;isolation:isolate;background:#0a0914}
-/* Crossfade fixed glow layers so rapid selections always fade from the current appearance. */
-.page .openingGlow{--sb-opening-color:var(--sb-cars-color);position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 45%,color-mix(in srgb,var(--sb-opening-color) 25%,transparent),transparent 70%);opacity:0;transition:opacity 650ms ease-in-out}
-.page .openingGlow[data-pillar=story]{--sb-opening-color:color-mix(in srgb,var(--sb-story-color) 65%,var(--sb-story-purple))}
-.page .openingGlow[data-pillar=world]{--sb-opening-color:var(--sb-world-color)}
-.page .opening:has(.fold[data-pillar=cars][aria-pressed=true])>.openingGlow[data-pillar=cars],
-.page .opening:has(.fold[data-pillar=story][aria-pressed=true])>.openingGlow[data-pillar=story],
-.page .opening:has(.fold[data-pillar=world][aria-pressed=true])>.openingGlow[data-pillar=world]{opacity:1}
-.page:not(.playing) .openingGlow{transition:none}
-.page .nav{display:flex;justify-content:space-between;align-items:center;width:calc(100% - var(--sb-gutter)*2);max-width:calc(var(--sb-content-width) - var(--sb-gutter)*2);min-height:98px;gap:32px;margin-inline:auto;border-bottom:1px solid var(--sb-line)}
+.page .opening {
+  --sb-cars-color: #5055d5;
+  --sb-story-color: #d60065;
+  --sb-story-purple: #64196e;
+  --sb-world-color: #493760;
+  position: relative;
+  isolation: isolate;
+  background: #090911;
+}
+.nightScene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+.nightPlate {
+  /* Keep the reflections anchored to the same spots in the photo as it crops. */
+  position: absolute;
+  top: 50%;
+  left: 76%;
+  width: max(100cqw, 200cqh);
+  aspect-ratio: 2;
+  transform: translate(-76%, -50%);
+}
+.nightPlate::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  background: url("/media/speedbreak/hero-night-street.webp") center / cover;
+  filter: blur(4px) brightness(.84) contrast(1.16) saturate(.84);
+}
+.nightScene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 20%, rgb(0 0 0 / .50) 65%, rgb(0 0 0 / .88) 100%),
+    linear-gradient(0deg, #090911, transparent 25%, transparent 81%, #0d0a17aa),
+    linear-gradient(90deg, #07050eae, #10091c40 45%, #140a2338);
+}
+.lightPair {
+  position: absolute;
+  left: var(--light-x);
+  top: var(--light-y);
+  width: var(--light-width);
+  height: var(--light-height);
+  transform: translate(-50%, -36%);
+}
+.lightPair::before,
+.lightPair::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* A narrow glint spills into a wider reflection that fades along the road. */
+  background:
+    radial-gradient(ellipse 24% 19% at var(--beam-x) 36%, rgb(var(--beam-color) / var(--beam-halo)), transparent),
+    radial-gradient(ellipse 5.5% 30% at var(--beam-x) 70%, rgb(var(--beam-color) / calc(var(--beam-reflection) * .8)), transparent),
+    radial-gradient(ellipse 18% 52% at var(--beam-x) 73%,
+      rgb(var(--beam-color) / calc(var(--beam-reflection) * .68)),
+      rgb(var(--beam-color) / calc(var(--beam-reflection) * .33)) 38%,
+      rgb(var(--beam-color) / calc(var(--beam-reflection) * .10)) 68%,
+      transparent);
+  mask-image: linear-gradient(#000 82%, transparent);
+  opacity: .25;
+  animation: nightSweep var(--light-period) infinite;
+  animation-play-state: paused;
+}
+.lightPair::before {
+  --beam-x: 42%;
+  --beam-color: 242 48 82;
+  --beam-halo: var(--light-red);
+  --beam-reflection: var(--road-red);
+  animation-delay: var(--red-phase);
+}
+.lightPair::after {
+  --beam-x: 58%;
+  --beam-color: 69 117 255;
+  --beam-halo: var(--light-blue);
+  --beam-reflection: var(--road-blue);
+  animation-delay: var(--blue-phase);
+}
+.lightPairNear {
+  --light-x: 86%;
+  --light-y: 46%;
+  --light-width: 35%;
+  --light-height: 56%;
+  --light-red: .42;
+  --light-blue: .47;
+  --road-red: .32;
+  --road-blue: .38;
+  --light-period: 6.4s;
+  --red-phase: -1.1s;
+  --blue-phase: -4.3s;
+}
+.lightPairStreet {
+  --light-x: 73.5%;
+  --light-y: 49%;
+  --light-width: 28%;
+  --light-height: 45%;
+  --light-red: .42;
+  --light-blue: .37;
+  --road-red: .36;
+  --road-blue: .31;
+  --light-period: 3.2s;
+  --red-phase: -.5s;
+  --blue-phase: -2.1s;
+}
+.lightPairDistant {
+  --light-x: 51%;
+  --light-y: 46%;
+  --light-width: 34%;
+  --light-height: 35%;
+  --light-red: .30;
+  --light-blue: .34;
+  --road-red: .20;
+  --road-blue: .24;
+  --light-period: 1.6s;
+  --red-phase: -.15s;
+  --blue-phase: -.95s;
+}
+.playing .lightPair::before,
+.playing .lightPair::after { animation-play-state: running; }
+@keyframes nightSweep {
+  0%, 49%, 100% { opacity: .12; }
+  14% { opacity: 1; }
+  24% { opacity: .78; }
+}
+.edgeLights {
+  --edge-red: 226 42 74;
+  --edge-blue: 58 105 246;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.edgeLights > span {
+  position: absolute;
+  background: radial-gradient(ellipse var(--edge-radii) at var(--edge-origin),
+    rgb(var(--edge-color) / var(--edge-peak)),
+    rgb(var(--edge-color) / calc(var(--edge-peak) * .49)) 33%,
+    rgb(var(--edge-color) / calc(var(--edge-peak) * .12)) 61%,
+    transparent 83%);
+  opacity: .2;
+  animation: edgeLightSweep var(--edge-period) ease-in-out var(--edge-phase) infinite;
+  animation-play-state: paused;
+}
+.edgeLights > [data-edge="upper-left"] {
+  --edge-color: var(--edge-red);
+  --edge-origin: 0% 42%;
+  --edge-radii: 100% 51%;
+  --edge-peak: .43;
+  --edge-period: 5.8s;
+  --edge-phase: -1.3s;
+  top: 7%;
+  left: 0;
+  width: max(23%, 128px);
+  height: 37%;
+}
+.edgeLights > [data-edge="lower-left"] {
+  --edge-color: var(--edge-blue);
+  --edge-origin: 0% 62%;
+  --edge-radii: 100% 49%;
+  --edge-peak: .34;
+  --edge-period: 2.2s;
+  --edge-phase: -.16s;
+  bottom: 14%;
+  left: 0;
+  width: max(25%, 145px);
+  height: 37%;
+}
+.edgeLights > [data-edge="upper-right"] {
+  --edge-color: var(--edge-blue);
+  --edge-origin: 100% 28%;
+  --edge-radii: 100% 48%;
+  --edge-peak: .36;
+  --edge-period: 3.7s;
+  --edge-phase: -1.8s;
+  top: 0;
+  right: 0;
+  width: max(27%, 140px);
+  height: 40%;
+}
+.edgeLights > [data-edge="mid-right"] {
+  --edge-color: var(--edge-red);
+  --edge-origin: 100% 52%;
+  --edge-radii: 100% 50%;
+  --edge-peak: .34;
+  --edge-period: 2.8s;
+  --edge-phase: -.62s;
+  top: 36%;
+  right: 0;
+  width: max(21%, 118px);
+  height: 38%;
+}
+.edgeLights > [data-edge="bottom"] {
+  --edge-color: var(--edge-blue);
+  --edge-origin: 65% 76%;
+  --edge-radii: 56% 100%;
+  --edge-peak: .28;
+  --edge-period: 7.3s;
+  --edge-phase: -3.6s;
+  right: 10%;
+  bottom: 4%;
+  width: 43%;
+  height: 24%;
+  mask-image: linear-gradient(#000 72%, transparent);
+}
+.playing .edgeLights > span { animation-play-state: running; }
+@keyframes edgeLightSweep {
+  0%, 65%, 100% { opacity: .14; }
+  18% { opacity: 1; }
+  34% { opacity: .58; }
+}
+@media (max-width: 600px) {
+  .nightPlate {
+    top: 0;
+    left: 80%;
+    width: max(100cqw, 150cqh);
+    transform: translateX(-80%);
+    mask-image: linear-gradient(#000 75%, transparent);
+  }
+  .lightPairDistant {
+    --light-x: 71%;
+    --light-y: 43%;
+  }
+  .nightScene::after {
+    background:
+      radial-gradient(ellipse at center, transparent 20%, rgb(0 0 0 / .50) 65%, rgb(0 0 0 / .88) 100%),
+      linear-gradient(0deg, #090911, transparent 22%, transparent 75%, #0d0a17bd),
+      linear-gradient(90deg, #07050e80, #140a234d);
+  }
+}
+@media (forced-colors: active) {
+  .nightScene { display: none; }
+}
+.page .nav{display:flex;justify-content:space-between;align-items:center;width:calc(100% - var(--sb-gutter)*2);max-width:calc(var(--sb-content-width) - var(--sb-gutter)*2);min-height:98px;gap:32px;margin-inline:auto;padding-block:14px;border-bottom:1px solid var(--sb-line)}
 .page .brand{display:flex;align-items:center;gap:20px;min-width:0}
 .page .brand>a:first-child{display:flex;align-items:center;flex-shrink:0;min-height:76px}
 .page .logo{display:block;width:139px;height:auto;max-height:38px;object-fit:contain}
 .page .attribution{flex-shrink:0;border-left:1px solid #ffffff26;padding:3px 0 3px 20px;font-size:10px;line-height:1.8;letter-spacing:.16em;text-transform:uppercase;color:#a9a1ba;transition:color .3s ease}
 .page .attribution:hover{color:var(--sb-text)}
+.page .attributionArrow{display:inline-block;margin-left:.4em;letter-spacing:0}
 .page .navGroup{display:flex;align-items:center;gap:38px}
 .page .navLinks{display:flex;align-items:center;gap:26px}
 .page .navLinks a{min-height:44px;display:inline-flex;align-items:center;font-size:11px;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;color:#b2a9c2;transition:color .3s ease}
@@ -71,6 +298,9 @@
 .page .fold{--sb-fold-start:#1b1838;--sb-fold-color:var(--sb-cars-color);--sb-fold-glow:#b2a0eb;position:relative;isolation:isolate;overflow:clip;border:0;border-radius:0;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px 18px;background:#1b1530;text-align:left;transition:filter .35s ease-in-out}
 /* Ease into a color-tinted highlight while keeping its lower-right position and rich core. */
 .page .fold:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,color-mix(in srgb,var(--sb-fold-start) 60%,#000) 0%,var(--sb-fold-upper,color-mix(in srgb,var(--sb-fold-color) 40%,color-mix(in srgb,var(--sb-fold-start) 60%,#000))) 28%,var(--sb-fold-color) 55%,color-mix(in srgb,var(--sb-fold-glow) 30%,var(--sb-fold-color)) 70%,color-mix(in srgb,var(--sb-fold-glow) 70%,var(--sb-fold-color)) 83%,color-mix(in srgb,var(--sb-fold-color) 65%,var(--sb-fold-start)) 100%)}
+.page .fold:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(135deg,transparent 42%,rgb(255 255 255 / .15) 50%,transparent 58%);background-size:300% 300%;animation:foldShine 14s linear infinite;animation-play-state:paused}
+.page.playing .fold:after{animation-play-state:running}
+@keyframes foldShine{from{background-position:0% 0%}to{background-position:100% 100%}}
 .page .fold.foldStory{--sb-fold-start:#350e36;--sb-fold-upper:var(--sb-story-purple);--sb-fold-color:var(--sb-story-color);--sb-fold-glow:#ff8fc4}
 .page .fold.foldWorld{--sb-fold-start:#171221;--sb-fold-color:var(--sb-world-color);--sb-fold-glow:#a18bbd}
 .page .fold[aria-pressed=false]{filter:saturate(.85) brightness(.65)}
@@ -150,7 +380,7 @@
 
 /* Keep the approved community section and reuse its link treatment in the hero. */
 .page .community{position:relative;padding-top:48px;padding-bottom:48px;background:linear-gradient(116deg,#1a1328,#100d1a 70%);border-block:1px solid #ffffff1d}
-.page .community:before{content:'';position:absolute;left:44px;top:-1px;width:78px;height:2px;background:linear-gradient(90deg,var(--sb-blue),var(--sb-pink))}
+.page .community:before{content:'';position:absolute;left:max(var(--sb-gutter),calc((100% - var(--sb-content-width))/2 + var(--sb-gutter)));top:-1px;width:78px;height:2px;background:linear-gradient(90deg,var(--sb-blue),var(--sb-pink));box-shadow:0 0 18px #c36ffb35}
 .page .community .sectionHead{align-items:center}
 .page .socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
 .page .social{display:block;position:relative;padding:25px 0 20px;border-top:1px solid #ffffff36}
@@ -183,7 +413,7 @@
  .page .copy,.page .heroCopy>.copy,.page .ledgeContent>.copy,.page .system p,.page .development .copy,.page .roadmap p{font-size:15px}
 }
 @container(max-width:1099px){
- .page .nav{flex-wrap:wrap;padding-block:8px 10px;gap:0 20px}
+ .page .nav{flex-wrap:wrap;padding-block:12px 14px;gap:0 20px}
  .page .brand{flex:1}
  .page .navGroup{display:contents}
  .page .navLinks{order:3;width:100%;justify-content:flex-end;gap:24px}
@@ -205,7 +435,6 @@
  .page .foldLabel>.kicker{font-size:10px}
  .page .foldLabel>span:last-child{display:none}
  .page .ledgeContent{gap:30px}
- .page .community:before{left:30px}
  .page .world{gap:37px}
  .page .worldIntro{font-size:18.8px}
  .page .world h2{font-size:54.52px}
@@ -217,7 +446,7 @@
  .page .faq{gap:35px}
 }
 @container(max-width:600px){
- .page .nav{gap:4px 12px;padding-block:8px 10px}
+ .page .nav{gap:4px 12px;padding-block:12px 14px}
  .page .brand{flex-basis:100%;gap:15px}
  .page .brand>a:first-child{min-height:64px}
  .page .logo{width:120px;max-height:32px}
@@ -240,7 +469,6 @@
  .page .foldDetail p{font-size:14px}
  .page .ledge{--sb-ledge-padding:29px}
  .page .ledgeContent{grid-template-columns:1fr;gap:20px}
- .page .community:before{left:24px}
  .page .ledge h2{font-size:27.26px;line-height:1.4}
  .page .ledgeContent>.copy{font-size:16px}
  .page .section{padding-block:45px}
@@ -310,7 +538,6 @@
  .page .galleryView{font-size:17.86px;max-width:95px}
  .page .galleryButtons{gap:4px}
  .page .galleryOverlay{inset-inline:12px;gap:5px}
- .page .community:before{left:20px}
 }
 @media(prefers-reduced-motion:reduce){.page *,.page *:before,.page *:after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.gradientText{background:none;color:CanvasText}.page .fold{border:1px solid ButtonText}.page .fold[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}}

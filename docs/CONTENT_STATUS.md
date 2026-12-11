@@ -1,3 +1,13 @@
+# OCTANE specialization section — 2026-12-10
+
+Added Optimization after the original Integration chapter, using the existing chapter navigation and scroll spy. Integration retains its two-by-two grid, including multiplayer and initial scope; Optimization is the only new navigation entry. Chapter anchor offsets account for both sticky navigation layers.
+
+Authoritative content: `Docs/Product/octane_product_description.md` in Hydrogen-Studios/OCTANE-Vehicle-Physics at commit `8f04409a9794ca4391e9542e4d88f6317e0244a4`, supplied by the user and retrieved from GitHub. The default branch initially returned the earlier description; the explicit commit contains the new section.
+
+The server-rendered source diagram connects the full framework, an independently exportable Project Specialization Specification, and a separate deterministic derivative. The Brush-only example retains applicable vehicle tuning, shared dependencies and required public integrations. A separate optional AI-assisted engineering treatment uses the same specification and describes profiling and regression testing. Both workflows are explicitly in design and technical investigation; no tools, benchmarks, availability dates or measured performance gains are claimed. The general-purpose framework remains authoritative upstream. No dependencies, client JavaScript, or new animations were added.
+
+Verification: TypeScript and production build passed. Full lint passed with no errors and the existing unused-variable warning in `public/speedbreak-concepts/prototype.js`. Browser checks at 320, 390, 820, 1024 and 1440px found no horizontal page overflow or clipped new-section text. Desktop, tablet and mobile compositions were visually inspected. Optimization anchor placement and active-section highlighting worked below the sticky navigation; mobile active links remained visible in the existing scrolling nav. Keyboard Tab/Shift+Tab focus and Enter activation were verified. No browser console errors were observed. Reduced-motion behavior was checked in source: the static diagram adds no motion and its reveal enhancement inherits the existing reduced-motion rules; OS preference emulation was unavailable. Work remains local; no publication performed.
+
 # Artist handbook collection diagram — 2026-12-01
 
 Replaced the section 5.1 collection hierarchy code block with a responsive, expandable tree using the handbook theme. Preserved all 77 source entries and their relationships. Added Expand all / Collapse all controls, keyboard-accessible native disclosure, print expansion, and a fully expanded SVG companion for the official Markdown.

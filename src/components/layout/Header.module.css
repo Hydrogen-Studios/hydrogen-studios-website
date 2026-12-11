@@ -40,16 +40,17 @@
 }
 .panel::before, .panel::after { display: none; }
 .filterDefinitions { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
-.inner { display: flex; min-height: 72px; align-items: center; justify-content: space-between; padding: 12px 20px; }
+.inner { display: flex; min-height: 58px; align-items: center; justify-content: space-between; padding: 7px 16px; }
 .logo { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; justify-self: start; flex-shrink: 0; }
-.menuToggle { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: transparent; font-weight: 700; font-size: .875rem; line-height: 1; }
+.logo img { height: 29px; }
+.menuToggle { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: transparent; font-weight: 700; font-size: .7rem; line-height: 1; }
 .menuToggle, .productLink { --font-tracking: var(--tracking-bold); letter-spacing: var(--font-tracking); }
 .menuLabel { display: grid; transform: translateY(1px); }
 .menuLabelOpen, .menuLabelClose { grid-area: 1 / 1; text-align: right; transition: opacity var(--menu-motion-duration) var(--menu-motion-easing), transform var(--menu-motion-duration) var(--menu-motion-easing); }
 .menuLabelClose { opacity: 0; transform: translateY(4px); }
 .menuToggle[aria-expanded="true"] .menuLabelOpen { opacity: 0; transform: translateY(-4px); }
 .menuToggle[aria-expanded="true"] .menuLabelClose { opacity: 1; transform: translateY(0); }
-.menuSymbol { display: block; width: 18px; height: 18px; flex-shrink: 0; }
+.menuSymbol { display: block; width: 14.4px; height: 14.4px; flex-shrink: 0; }
 .menuSymbolVertical { transform-box: view-box; transform-origin: center; transition: transform var(--menu-motion-duration) var(--menu-motion-easing), opacity var(--menu-motion-duration) var(--menu-motion-easing); }
 .menuToggle[aria-expanded="true"] .menuSymbolVertical { transform: rotate(90deg); opacity: 0; }
 .socialLinks { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
@@ -62,7 +63,7 @@
 .mobileDrawerContent { min-height: 0; overflow: hidden; }
 .nav { display: block; position: relative; isolation: isolate; margin: 32px; max-height: calc(100dvh - 110px); overflow-y: auto; padding: 16px 24px; background: transparent; border-radius: var(--radius-header); transform: translateY(-6px); transition: transform var(--menu-motion-duration) var(--menu-motion-easing); }
 .mobileDrawer[data-open="true"] .nav { transform: translateY(0); }
-.navLink { position: relative; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 56px; padding-block: 12px; border: 0; border-bottom: 1px solid var(--color-border); background: transparent; font-family: var(--font-body); font-size: .9375rem; font-weight: 700; letter-spacing: 0.02em; transition: color var(--motion-fast);}
+.navLink { position: relative; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 56px; padding-block: 12px; border: 0; border-bottom: 1px solid var(--color-border); background: transparent; font-family: var(--font-body); font-size: .9375rem; font-weight: 700; letter-spacing: 0.03em; transition: color var(--motion-fast);}
 .navLink::after { content: ""; position: absolute; inset: auto 0 12px; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--motion-fast); }
 .navLink svg { flex-shrink: 0; transition: transform var(--motion-fast) ease; }
 .navLink[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -77,9 +78,11 @@
 .drawer { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--menu-motion-duration) var(--menu-motion-easing), visibility 0s var(--menu-motion-duration); }
 .drawer[data-open="true"] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
 .drawerContent { min-height: 0; overflow: hidden; }
-.productLink { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) 16px; align-items: center; gap: 16px; min-height: 20px; padding-block: 16px; border-bottom: 0px solid var(--color-border); font-weight: 700; font-size: .95rem; letter-spacing: 0.04em; line-height: 1; }
+.productLink { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) 16px; align-items: center; gap: 16px; min-height: 20px; padding-block: 16px; border-bottom: 0px solid var(--color-border); font-weight: 700; font-size: .95rem; letter-spacing: 0.05em; line-height: 1; }
 .productNumber { font-size: .6rem; font-weight: 100; font-variant-numeric: tabular-nums; }
-.productLink::after { content: ""; position: absolute; left: 36px; right: 0; bottom: 10px; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--motion-fast); }
+.productLink::after { content: ""; position: absolute; left: 36px; right: 0; bottom: 10px; height: 2px; background: var(--product-menu-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--motion-fast); }
+.productLink[data-product="dynacam"] { --product-menu-accent: var(--color-dynacam-salmon); }
+.productLink[data-product="octane"] { --product-menu-accent: var(--color-octane-citrus); }
 .productLink:hover::after, .productLink:focus-visible::after, .productLink[aria-current]::after { transform: scaleX(1); }
 .header[data-glass-lens="true"]::before,
 .nav[data-glass-lens="true"]::before,
@@ -87,7 +90,7 @@
   backdrop-filter: blur(0px) var(--glass-filter) blur(3px) saturate(1.5) brightness(1.1);
 }
 @media (max-width: 1099px) {
-  .menuToggle { font-size: 1rem; color: rgb(255 255 255 / .75); }
+  .menuToggle { font-size: .8rem; color: rgb(255 255 255 / .75); }
   .nav { max-height: calc(100dvh - 110px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
   .navLink { border: 0; border-radius: 0; font-size: 1.125rem; line-height: 1.5; letter-spacing: var(--tracking-bold); text-align: left; }
   .navLink svg { margin-left: auto; }
@@ -101,9 +104,14 @@
   .mobileSocials .socialLink:hover, .mobileSocials .socialLink:focus-visible, .mobileSocials .socialLink:active { color: white; }
   .mobileSocials { justify-content: flex-end; margin-block: 16px 0; }
 }
+@media (max-width: 375px) {
+  .nav { padding-inline: 16px; }
+  .productLink { gap: 8px; font-size: .875rem; }
+  .productLink::after { left: 28px; }
+}
 @media (min-width: 1100px) {
   .header { top: 25px; inset-inline: 28px; }
-  .inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); min-height: 88px; padding: 12px 28px; }
+  .inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); min-height: 70px; padding: 9px 22px; }
   .navigation { display: contents; }
   .mobileDrawer, .mobileDrawerContent { display: contents; visibility: visible; pointer-events: auto; }
   .desktopSocials { display: flex; grid-column: 3; justify-self: end; }
@@ -114,7 +122,8 @@
   .nav::before, .nav::after { display: none; }
   .nav > :nth-child(2), .nav > :nth-child(3) { position: relative; }
   .nav > :nth-child(2)::before, .nav > :nth-child(3)::before { content: ""; position: absolute; left: -22px; top: 50%; height: 20px; transform: translateY(-50%); pointer-events: none; }
-  .navLink { justify-content: end; min-height: 44px; border-bottom: 0; font-size: 1.1rem; }
+  .navLink { justify-content: end; min-height: 44px; border-bottom: 0; font-size: .88rem; }
+  .navLink svg { width: 10px; height: 10px; }
   .plugins { position: relative; }
   /* Reveal through a growing viewport; the margin leaves room for the glass shadow. */
   .drawer { position: absolute; top: calc(100% - 34px); left: -144px; width: 578px; pointer-events: none; }
