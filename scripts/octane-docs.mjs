@@ -164,15 +164,21 @@ export function navigation(groups, pages) {
   return { tree, ordered };
 }
 
+function navigationNode(page, current, prefix) {
+  const active = page === current;
+  const expanded = current?.ancestors.includes(page) || active;
+  const childrenId = `${prefix}-${page.id}`;
+  const toggle = page.children.length ? `<button type="button" class="doc-nav-toggle" aria-expanded="${Boolean(expanded)}" aria-controls="${childrenId}" aria-label="Toggle ${e(page.title)} topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9.5l5 5 5-5"/></svg></button>` : "";
+  const children = page.children.length ? `<div class="doc-nav-children" id="${childrenId}" data-open="${Boolean(expanded)}"><div class="nav-children">${page.children.map((child) => navigationNode(child, current, prefix)).join("")}</div></div>` : "";
+  return `<div class="doc-nav-node"><div class="doc-nav-row${toggle ? " has-children" : ""}"><a href="${urlFor(page)}" class="${active ? "active" : ""}"${active ? ' aria-current="page"' : ""}><span class="chapter-num">${page.number}</span><span>${e(page.title)}</span></a>${toggle}</div>${children}</div>`;
+}
+
 function sidebar(tree, current) {
-  function node(page) {
-    const active = page === current;
-    const expanded = current?.ancestors.includes(page) || active;
-    const toggle = page.children.length ? `<button type="button" class="doc-nav-toggle" aria-expanded="${Boolean(expanded)}" aria-controls="children-${page.id}" aria-label="Toggle ${e(page.title)} topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9.5l5 5 5-5"/></svg></button>` : "";
-    const children = page.children.length ? `<div class="doc-nav-children" id="children-${page.id}" data-open="${Boolean(expanded)}"><div class="nav-children">${page.children.map(node).join("")}</div></div>` : "";
-    return `<div class="doc-nav-node"><div class="doc-nav-row${toggle ? " has-children" : ""}"><a href="${urlFor(page)}" class="${active ? "active" : ""}"${active ? ' aria-current="page"' : ""}><span class="chapter-num">${page.number}</span><span>${e(page.title)}</span></a>${toggle}</div>${children}</div>`;
-  }
-  return tree.map((group) => `<div class="nav-group"><p class="nav-label">${e(group.title)}</p>${group.pages.map(node).join("")}</div>`).join("");
+  return tree.map((group) => `<div class="nav-group"><p class="nav-label">${e(group.title)}</p>${group.pages.map((page) => navigationNode(page, current, "children")).join("")}</div>`).join("");
+}
+
+function directory(tree) {
+  return `<div class="directory">${tree.map((group) => `<section class="directory-group"><h3>${e(group.title)}</h3>${group.pages.map((page) => navigationNode(page, null, "directory-children")).join("")}</section>`).join("")}</div>`;
 }
 
 function crumbs(page) {
@@ -214,15 +220,16 @@ function render(template, page, tree, ordered, legacy) {
   if (page) {
     html = replaceOnce(html, /<section id="overview" class="overview">[\s\S]*?<!-- GENERATED_ARTICLE -->/, article(page, ordered), "content");
   } else {
+    html = replaceOnce(html, /<!-- GENERATED_DIRECTORY -->/, directory(tree), "directory marker");
     html = replaceOnce(html, /<!-- GENERATED_ARTICLE -->/, "", "article marker");
     html = html.replace('class="overview-link"', 'class="overview-link active" aria-current="page"');
     html = html.replace(/href="#([a-z0-9-]+)"/g, (full, id) => legacy[id] ? `href="${legacy[id]}"` : full);
   }
-  const toc = page ? page.headings : [{ id: "quick-title", title: "Quick setup guides" }, { id: "library-title", title: "Explore the documentation" }];
+  const toc = page ? page.headings : [{ id: "quick-title", title: "Quick access" }, { id: "library-title", title: "Explore the documentation" }];
   const related = page ? page.related.map((id) => ordered.find((p) => p.id === id)) : [ordered[0], ordered[1]].filter(Boolean);
   html = html.replace('<nav id="page-toc" aria-label="On this page"></nav>', `<nav id="page-toc" aria-label="On this page">${toc.map((h) => `<a href="#${h.id}"${h.level === 3 ? ' class="deep"' : ""}>${e(h.title)}</a>`).join("")}</nav>`);
   html = html.replace('<nav id="related-topics" aria-label="Related topics"></nav>', `<nav id="related-topics" aria-label="Related topics">${related.map((p) => `<a href="${urlFor(p)}">${e(p.title)}</a>`).join("")}</nav>`);
-  html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, '<noscript><style>.doc-nav-children{grid-template-rows:1fr!important;visibility:visible!important}.doc-nav-toggle,.search-trigger,.menu-toggle,#theme-toggle,#print-button{display:none}@media(max-width:800px){.sidebar{position:static;transform:none;width:auto}.shell{margin:0}}</style></noscript>');
+  html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, '<noscript><style>.doc-nav-children{grid-template-rows:1fr!important;visibility:visible!important}.doc-nav-toggle,.sidebar-close,.search-trigger,.menu-toggle,#theme-toggle,#print-button{display:none}.sidebar{position:static;transform:none;visibility:visible;width:auto}.shell{margin:0}</style></noscript>');
   const data = JSON.stringify({ legacy }).replace(/</g, "\\u003c");
   return html.replace("</body>", `<script type="application/json" id="docs-data">${data}</script>\n</body>`);
 }

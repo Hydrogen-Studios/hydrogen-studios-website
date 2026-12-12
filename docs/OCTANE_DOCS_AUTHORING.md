@@ -82,7 +82,12 @@ List order determines the automatic numbering: top-level pages continue across
 groups, and children receive numbers such as `2.1` and `2.1.1`. Group labels
 are not numbered. Each page must appear exactly once in the navigation. Add a
 `{ "type": "children" }` content block to a parent page to show cards for its
-children. Breadcrumbs, previous/next links, and the sidebar use the same tree.
+children. Breadcrumbs, previous/next links, the sidebar, and the overview's
+expandable documentation directory use the same tree and numbering.
+The header navigation button opens the sidebar as an overlay; without
+JavaScript, the expanded navigation remains available above the page content.
+The header logo links to the documentation overview, and the sidebar includes
+a direct link to the OCTANE product page.
 
 The existing homepage is maintained in `content/octane-docs/template.html`.
 Links there must be updated if their target pages or anchors change. The

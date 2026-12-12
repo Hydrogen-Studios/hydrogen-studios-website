@@ -4,8 +4,10 @@
   const $$ = (selector) => [...document.querySelectorAll(selector)];
   const { legacy } = JSON.parse($("#docs-data").textContent);
   const sidebar = $("#sidebar");
+  const shell = $(".shell");
   const scrim = $(".mobile-scrim");
   const menuButton = $(".menu-toggle");
+  const closeMenuButton = $(".sidebar-close");
   const dialog = $(".search-dialog");
   const input = $("#search-input");
   const results = $("#search-results");
@@ -27,19 +29,39 @@
   }
 
   function menu(open) {
-    const focusInside = sidebar.contains(document.activeElement);
+    const wasOpen = sidebar.classList.contains("open");
     sidebar.classList.toggle("open", open);
     scrim.hidden = !open;
-    sidebar.inert = !open && innerWidth <= 800;
+    sidebar.inert = !open;
+    shell.inert = open;
+    if (open) {
+      sidebar.setAttribute("role", "dialog");
+      sidebar.setAttribute("aria-modal", "true");
+    } else {
+      sidebar.removeAttribute("role");
+      sidebar.removeAttribute("aria-modal");
+    }
     menuButton.setAttribute("aria-expanded", String(open));
     menuButton.setAttribute("aria-label", `${open ? "Close" : "Open"} documentation navigation`);
-    document.body.style.overflow = open && innerWidth <= 800 ? "hidden" : "";
-    if (sidebar.inert && focusInside) menuButton.focus({ preventScroll: true });
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open && !wasOpen) closeMenuButton.focus({ preventScroll: true });
+    else if (!open && wasOpen) menuButton.focus({ preventScroll: true });
   }
   menuButton.addEventListener("click", () => menu(!sidebar.classList.contains("open")));
+  closeMenuButton.addEventListener("click", () => menu(false));
   scrim.addEventListener("click", () => menu(false));
-  addEventListener("resize", () => {
-    if (innerWidth > 800 || !sidebar.classList.contains("open")) menu(false);
+  sidebar.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+    const focusable = [...sidebar.querySelectorAll("a[href], button:not([disabled])")].filter((element) => !element.closest("[inert]") && element.getClientRects().length);
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   });
   menu(false);
 
@@ -120,6 +142,7 @@
     input.setAttribute("aria-activedescendant", "search-option-0");
   }
   async function openSearch() {
+    if (sidebar.classList.contains("open")) menu(false);
     if (!dialog.open) dialog.showModal();
     input.focus();
     input.select();

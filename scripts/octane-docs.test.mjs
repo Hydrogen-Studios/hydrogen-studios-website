@@ -83,14 +83,52 @@ test("builds pages, metadata, search and navigation from authored files", async 
     ...example, id: "child", slug: "child", title: "Child", lastModified: null,
     readingTime: undefined, content: [{ type: "markdown-file", file: "child.md" }],
   }));
+  await writeFile(join(pages, "grandchild.json"), JSON.stringify({
+    ...example, id: "grandchild", slug: "grandchild", title: "Grandchild", lastModified: null,
+    readingTime: undefined, content: [{ type: "markdown-file", file: "grandchild.md" }],
+  }));
+  await writeFile(join(pages, "other.json"), JSON.stringify({
+    ...example, id: "other", slug: "other", title: "Other", lastModified: null,
+    readingTime: undefined, content: [{ type: "markdown-file", file: "other.md" }],
+  }));
   await writeFile(join(pages, "example.md"), "## Details {#details}\n\nSearchable content.\n\n### More detail {#more-detail}\n\nAdditional content.");
   await writeFile(join(pages, "child.md"), "");
+  await writeFile(join(pages, "grandchild.md"), "");
+  await writeFile(join(pages, "other.md"), "");
   await writeFile(join(sourceDir, "navigation.json"), JSON.stringify({
-    groups: [{ title: "Examples", pages: [{ id: "example", children: [{ id: "child" }] }] }],
+    groups: [
+      { title: "Examples", pages: [{ id: "example", children: [{ id: "child", children: [{ id: "grandchild" }] }] }] },
+      { title: "Other topics", pages: [{ id: "other" }] },
+    ],
   }));
   const options = { sourceDir, outputDir, template: resolve("content", "octane-docs", "template.html") };
   await build(options);
+  const overview = await readFile(join(outputDir, "index.html"), "utf8");
+  assert.match(overview, /<div class="hero">[\s\S]*<section class="quick-section" aria-labelledby="quick-title">[\s\S]*<h2 id="quick-title">Quick access<\/h2>/);
+  assert.match(overview, /<div class="hero">[\s\S]*<section class="library" aria-labelledby="library-title">\s*<div class="preview-notice">[\s\S]*<h2 id="library-title">Explore the documentation<\/h2>/);
+  assert.equal((overview.match(/class="preview-notice"/g) || []).length, 1);
+  assert.match(overview, /<a href="#quick-title">Quick access<\/a>/);
+  assert.equal((overview.match(/class="quick-card"/g) || []).length, 4);
+  assert.doesNotMatch(overview, /class="at-glance"/);
+  assert.match(overview, /class="icon-button menu-toggle"[^>]*aria-expanded="false" aria-controls="sidebar"/);
+  assert.match(overview, /class="icon-button sidebar-close"[^>]*aria-label="Close documentation navigation"/);
+  assert.match(overview, /class="overview-link active" aria-current="page" href="\/octane\/docs"[\s\S]*class="overview-link product-link" href="\/octane"/);
+  assert.match(overview, /class="header-brand" href="\/octane\/docs"[^>]*>[\s\S]*class="header-logo brand-logo-dark"[\s\S]*class="header-logo brand-logo-light"[\s\S]*<nav id="breadcrumb"/);
+  assert.match(overview, /<noscript><style>[\s\S]*\.sidebar\{position:static;transform:none;visibility:visible;width:auto\}/);
+  const directory = overview.slice(overview.indexOf('<div class="directory">'), overview.indexOf('<footer class="site-footer">'));
+  assert.match(directory, /<h3>Examples<\/h3>/);
+  assert.match(directory, /aria-expanded="false" aria-controls="directory-children-example"/);
+  assert.match(directory, /id="directory-children-example" data-open="false"/);
+  assert.match(directory, /aria-controls="directory-children-child"/);
+  assert.match(directory, /href="\/octane\/docs\/grandchild"[^>]*><span class="chapter-num">1\.1\.1<\/span><span>Grandchild<\/span>/);
+  assert.match(directory, /<h3>Other topics<\/h3>[\s\S]*href="\/octane\/docs\/other"[^>]*><span class="chapter-num">2<\/span>/);
+  assert.doesNotMatch(directory, /class="entry-meta"/);
+  assert.equal((overview.match(/id="directory-children-example"/g) || []).length, 1);
+  assert.match(overview, /id="children-example"/);
   const html = await readFile(join(outputDir, "example.html"), "utf8");
+  assert.doesNotMatch(html, /class="preview-notice"/);
+  assert.match(html, /class="overview-link product-link" href="\/octane"/);
+  assert.match(html, /class="header-brand" href="\/octane\/docs"/);
   const search = JSON.parse(await readFile(join(outputDir, "search.json"), "utf8"));
   const routes = JSON.parse(await readFile(join(outputDir, "routes.json"), "utf8"));
   assert.match(html, /<h2 id="details">Details<\/h2>/);
@@ -105,7 +143,7 @@ test("builds pages, metadata, search and navigation from authored files", async 
   assert.match(childHtml, /<p class="chapter-summary">An example<\/p>/);
   assert.match(html, /name="robots" content="index, follow"/);
   assert.match(html, /rel="canonical" href="https:\/\/hydrogenstudios\.us\/octane\/docs\/example"/);
-  assert.deepEqual(routes, ["/octane/docs", "/octane/docs/example", "/octane/docs/child"]);
+  assert.deepEqual(routes, ["/octane/docs", "/octane/docs/example", "/octane/docs/child", "/octane/docs/grandchild", "/octane/docs/other"]);
   assert.match(html, /<span class="chapter-num">1<\/span>/);
   assert.match(html, /aria-expanded="true" aria-controls="children-example"/);
   assert.match(html, /id="children-example" data-open="true"/);
