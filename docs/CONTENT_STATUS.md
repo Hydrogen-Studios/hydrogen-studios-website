@@ -11,6 +11,8 @@ status-based publication filtering is not implemented.
 
 The standalone HTML documentation preview is served at `/octane/docs` from `public/octane-docs/`, with a link from the OCTANE product page. Its handbook-derived styling and embedded Anton/Bai Jamjuree fonts are independent of the main site's typography. The overview, quick setup guide, nested vehicle-system categories, sample references, and related-topic links demonstrate layout and navigation only; installation instructions, settings, and technical content remain unverified and pending.
 
+The OCTANE product page and documentation share a compact Hydrogen Studios favicon: a white H and Neon Citrus 2 on a transparent background, with no studio wording. Other site routes retain their existing icons.
+
 The Wheel Alignment page demonstrates nested Markdown headings in its
 page-specific table of contents; its technical content remains unverified.
 

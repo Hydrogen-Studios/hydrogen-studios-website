@@ -448,7 +448,7 @@
   .prose > h2 { font-size: var(--docs-heading-section); }
   .chapter-heading h1 { font-size: var(--docs-heading-page); }
   .hero-copy { container-type: inline-size; }
-  .hero-copy > h1 { font-size: clamp(1.75rem, 15cqw, 3.5rem); }
+  .hero-copy > h1 { font-size: clamp(2.0125rem, 17.25cqw, 4.025rem); }
 }
 @media print {
   .page-toc { display: none; }

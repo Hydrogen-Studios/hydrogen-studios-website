@@ -104,6 +104,8 @@ test("builds pages, metadata, search and navigation from authored files", async 
   const options = { sourceDir, outputDir, template: resolve("content", "octane-docs", "template.html") };
   await build(options);
   const overview = await readFile(join(outputDir, "index.html"), "utf8");
+  assert.match(overview, /<link rel="icon" href="\/logos\/octane-favicon\.svg\?v=2" type="image\/svg\+xml" sizes="any">/);
+  assert.match(overview, /<h1>THE OCTANE<span>FIELD GUIDE\.<\/span><\/h1>/);
   assert.match(overview, /<div class="hero">[\s\S]*<section class="quick-section" aria-labelledby="quick-title">[\s\S]*<h2 id="quick-title">Quick access<\/h2>/);
   assert.match(overview, /<div class="hero">[\s\S]*<section class="library" aria-labelledby="library-title">\s*<div class="preview-notice">[\s\S]*<h2 id="library-title">Explore the documentation<\/h2>/);
   assert.equal((overview.match(/class="preview-notice"/g) || []).length, 1);
@@ -126,6 +128,7 @@ test("builds pages, metadata, search and navigation from authored files", async 
   assert.equal((overview.match(/id="directory-children-example"/g) || []).length, 1);
   assert.match(overview, /id="children-example"/);
   const html = await readFile(join(outputDir, "example.html"), "utf8");
+  assert.match(html, /<link rel="icon" href="\/logos\/octane-favicon\.svg\?v=2" type="image\/svg\+xml" sizes="any">/);
   assert.doesNotMatch(html, /class="preview-notice"/);
   assert.match(html, /class="overview-link product-link" href="\/octane"/);
   assert.match(html, /class="header-brand" href="\/octane\/docs"/);
