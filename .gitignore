@@ -49,3 +49,6 @@ next-env.d.ts
 
 # Generated OCTANE documentation pages.
 /public/octane-docs/generated/
+
+# Internal OCTANE reference material remains local-only.
+/content/octane-docs/references/
