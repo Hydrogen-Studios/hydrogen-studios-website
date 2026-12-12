@@ -1,0 +1,23 @@
+{
+  "id": "electric-motors",
+  "slug": "electric-motors",
+  "title": "Electric Motors",
+  "description": "Documentation outline for Electric Motors.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "electric-motors.md"
+    }
+  ]
+}

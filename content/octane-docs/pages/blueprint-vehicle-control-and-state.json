@@ -1,0 +1,23 @@
+{
+  "id": "blueprint-vehicle-control-and-state",
+  "slug": "blueprint-vehicle-control-and-state",
+  "title": "Blueprint Vehicle Control and State",
+  "description": "Documentation outline for Blueprint Vehicle Control and State.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "blueprint-vehicle-control-and-state.md"
+    }
+  ]
+}

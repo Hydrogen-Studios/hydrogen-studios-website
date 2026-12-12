@@ -3,7 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "docs:build": "node scripts/octane-docs.mjs",
+    "docs:test": "node --test scripts/octane-docs.test.mjs",
+    "predev": "npm run docs:build",
     "dev": "next dev",
+    "prebuild": "npm run docs:build",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -22,6 +26,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "marked": "^18.4.1",
     "tailwindcss": "4.3.4",
     "typescript": "^5"
   }

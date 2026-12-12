@@ -1,0 +1,23 @@
+{
+  "id": "specialization-validation-and-compatibility",
+  "slug": "specialization-validation-and-compatibility",
+  "title": "Specialization Validation and Compatibility",
+  "description": "Documentation outline for Specialization Validation and Compatibility.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "specialization-validation-and-compatibility.md"
+    }
+  ]
+}

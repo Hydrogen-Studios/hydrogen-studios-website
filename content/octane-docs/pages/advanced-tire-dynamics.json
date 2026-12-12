@@ -1,0 +1,23 @@
+{
+  "id": "advanced-tire-dynamics",
+  "slug": "advanced-tire-dynamics",
+  "title": "Advanced Tire Dynamics",
+  "description": "Documentation outline for Advanced Tire Dynamics.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "advanced-tire-dynamics.md"
+    }
+  ]
+}

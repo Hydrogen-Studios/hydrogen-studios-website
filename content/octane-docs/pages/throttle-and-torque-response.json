@@ -1,0 +1,23 @@
+{
+  "id": "throttle-and-torque-response",
+  "slug": "throttle-and-torque-response",
+  "title": "Throttle and Torque Response",
+  "description": "Documentation outline for Throttle and Torque Response.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "throttle-and-torque-response.md"
+    }
+  ]
+}

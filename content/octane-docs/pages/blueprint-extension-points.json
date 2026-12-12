@@ -1,0 +1,23 @@
+{
+  "id": "blueprint-extension-points",
+  "slug": "blueprint-extension-points",
+  "title": "Blueprint Extension Points",
+  "description": "Documentation outline for Blueprint Extension Points.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "blueprint-extension-points.md"
+    }
+  ]
+}

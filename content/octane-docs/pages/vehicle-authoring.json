@@ -1,0 +1,26 @@
+{
+  "id": "vehicle-authoring",
+  "slug": "vehicle-authoring",
+  "title": "Vehicle Authoring",
+  "description": "Documentation outline for Vehicle Authoring.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "vehicle-authoring.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

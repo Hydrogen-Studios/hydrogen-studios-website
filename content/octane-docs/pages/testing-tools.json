@@ -1,0 +1,26 @@
+{
+  "id": "testing-tools",
+  "slug": "testing-tools",
+  "title": "Testing Tools",
+  "description": "Documentation outline for Testing Tools.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "testing-tools.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

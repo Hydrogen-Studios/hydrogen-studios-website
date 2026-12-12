@@ -1,0 +1,23 @@
+{
+  "id": "suspension-wheel-and-tire-api",
+  "slug": "suspension-wheel-and-tire-api",
+  "title": "Suspension, Wheel and Tire API",
+  "description": "Documentation outline for Suspension, Wheel and Tire API.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "suspension-wheel-and-tire-api.md"
+    }
+  ]
+}

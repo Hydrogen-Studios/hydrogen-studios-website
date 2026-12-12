@@ -1,0 +1,23 @@
+{
+  "id": "steering-and-brake-tuning",
+  "slug": "steering-and-brake-tuning",
+  "title": "Steering and Brake Tuning",
+  "description": "Documentation outline for Steering and Brake Tuning.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "steering-and-brake-tuning.md"
+    }
+  ]
+}

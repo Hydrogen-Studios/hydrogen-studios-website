@@ -1,0 +1,23 @@
+{
+  "id": "transmission-types",
+  "slug": "transmission-types",
+  "title": "Transmission Types",
+  "description": "Documentation outline for Transmission Types.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "transmission-types.md"
+    }
+  ]
+}

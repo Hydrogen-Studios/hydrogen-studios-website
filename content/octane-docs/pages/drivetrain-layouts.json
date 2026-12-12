@@ -1,0 +1,23 @@
+{
+  "id": "drivetrain-layouts",
+  "slug": "drivetrain-layouts",
+  "title": "Drivetrain Layouts",
+  "description": "Documentation outline for Drivetrain Layouts.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "drivetrain-layouts.md"
+    }
+  ]
+}

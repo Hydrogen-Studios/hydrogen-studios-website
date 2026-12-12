@@ -1,0 +1,23 @@
+{
+  "id": "functions-delegates-and-modules",
+  "slug": "functions-delegates-and-modules",
+  "title": "Functions, Delegates and Modules",
+  "description": "Documentation outline for Functions, Delegates and Modules.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "functions-delegates-and-modules.md"
+    }
+  ]
+}

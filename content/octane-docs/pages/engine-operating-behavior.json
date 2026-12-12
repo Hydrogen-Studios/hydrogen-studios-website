@@ -1,0 +1,23 @@
+{
+  "id": "engine-operating-behavior",
+  "slug": "engine-operating-behavior",
+  "title": "Engine Operating Behavior",
+  "description": "Documentation outline for Engine Operating Behavior.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "engine-operating-behavior.md"
+    }
+  ]
+}

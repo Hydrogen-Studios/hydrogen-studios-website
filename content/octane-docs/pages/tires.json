@@ -1,0 +1,26 @@
+{
+  "id": "tires",
+  "slug": "tires",
+  "title": "Tires",
+  "description": "Documentation outline for Tires.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "tires.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "tire-friction-models",
+  "slug": "tire-friction-models",
+  "title": "Tire Friction Models",
+  "description": "Documentation outline for Tire Friction Models.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "tire-friction-models.md"
+    }
+  ]
+}

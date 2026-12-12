@@ -1,0 +1,23 @@
+{
+  "id": "springs-and-dampers",
+  "slug": "springs-and-dampers",
+  "title": "Springs and Dampers",
+  "description": "Documentation outline for Springs and Dampers.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "springs-and-dampers.md"
+    }
+  ]
+}

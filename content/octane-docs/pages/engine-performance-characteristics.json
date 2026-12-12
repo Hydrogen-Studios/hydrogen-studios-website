@@ -1,0 +1,23 @@
+{
+  "id": "engine-performance-characteristics",
+  "slug": "engine-performance-characteristics",
+  "title": "Engine Performance Characteristics",
+  "description": "Documentation outline for Engine Performance Characteristics.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "engine-performance-characteristics.md"
+    }
+  ]
+}

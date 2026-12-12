@@ -1,0 +1,23 @@
+{
+  "id": "release-notes-and-changelog",
+  "slug": "release-notes-and-changelog",
+  "title": "Release Notes and Changelog",
+  "description": "Documentation outline for Release Notes and Changelog.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "release-notes-and-changelog.md"
+    }
+  ]
+}

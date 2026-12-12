@@ -1,0 +1,23 @@
+{
+  "id": "creating-a-vehicle-selection-menu",
+  "slug": "creating-a-vehicle-selection-menu",
+  "title": "Creating a Vehicle Selection Menu",
+  "description": "Documentation outline for Creating a Vehicle Selection Menu.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "creating-a-vehicle-selection-menu.md"
+    }
+  ]
+}

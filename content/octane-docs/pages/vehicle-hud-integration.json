@@ -1,0 +1,23 @@
+{
+  "id": "vehicle-hud-integration",
+  "slug": "vehicle-hud-integration",
+  "title": "Vehicle HUD Integration",
+  "description": "Documentation outline for Vehicle HUD Integration.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "vehicle-hud-integration.md"
+    }
+  ]
+}

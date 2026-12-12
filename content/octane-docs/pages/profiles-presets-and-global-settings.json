@@ -1,0 +1,23 @@
+{
+  "id": "profiles-presets-and-global-settings",
+  "slug": "profiles-presets-and-global-settings",
+  "title": "Profiles, Presets and Global Settings",
+  "description": "Documentation outline for Profiles, Presets and Global Settings.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "profiles-presets-and-global-settings.md"
+    }
+  ]
+}

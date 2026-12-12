@@ -1,0 +1,23 @@
+{
+  "id": "c-plus-plus-setup-and-public-interfaces",
+  "slug": "c-plus-plus-setup-and-public-interfaces",
+  "title": "C++ Setup and Public Interfaces",
+  "description": "Documentation outline for C++ Setup and Public Interfaces.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "c-plus-plus-setup-and-public-interfaces.md"
+    }
+  ]
+}

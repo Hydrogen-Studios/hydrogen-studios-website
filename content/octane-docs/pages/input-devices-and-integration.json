@@ -1,0 +1,23 @@
+{
+  "id": "input-devices-and-integration",
+  "slug": "input-devices-and-integration",
+  "title": "Input Devices and Integration",
+  "description": "Documentation outline for Input Devices and Integration.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "input-devices-and-integration.md"
+    }
+  ]
+}

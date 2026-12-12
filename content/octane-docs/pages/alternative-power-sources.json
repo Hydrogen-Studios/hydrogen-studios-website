@@ -1,0 +1,26 @@
+{
+  "id": "alternative-power-sources",
+  "slug": "alternative-power-sources",
+  "title": "Alternative Power Sources",
+  "description": "Documentation outline for Alternative Power Sources.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "alternative-power-sources.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

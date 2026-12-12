@@ -1,0 +1,23 @@
+{
+  "id": "wheel-rotational-dynamics",
+  "slug": "wheel-rotational-dynamics",
+  "title": "Wheel Rotational Dynamics",
+  "description": "Documentation outline for Wheel Rotational Dynamics.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "wheel-rotational-dynamics.md"
+    }
+  ]
+}

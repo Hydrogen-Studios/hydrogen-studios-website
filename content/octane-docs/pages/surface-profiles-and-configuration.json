@@ -1,0 +1,23 @@
+{
+  "id": "surface-profiles-and-configuration",
+  "slug": "surface-profiles-and-configuration",
+  "title": "Surface Profiles and Configuration",
+  "description": "Documentation outline for Surface Profiles and Configuration.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "surface-profiles-and-configuration.md"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "project-specialization-specification",
+  "slug": "project-specialization-specification",
+  "title": "Project Specialization Specification",
+  "description": "Documentation outline for Project Specialization Specification.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "project-specialization-specification.md"
+    }
+  ]
+}

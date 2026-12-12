@@ -1,0 +1,23 @@
+{
+  "id": "modifier-targets-and-operations",
+  "slug": "modifier-targets-and-operations",
+  "title": "Modifier Targets and Operations",
+  "description": "Documentation outline for Modifier Targets and Operations.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "modifier-targets-and-operations.md"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "coupling-configuration",
+  "slug": "coupling-configuration",
+  "title": "Coupling Configuration",
+  "description": "Documentation outline for Coupling Configuration.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "coupling-configuration.md"
+    }
+  ]
+}

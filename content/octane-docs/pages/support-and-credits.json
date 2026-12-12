@@ -1,0 +1,23 @@
+{
+  "id": "support-and-credits",
+  "slug": "support-and-credits",
+  "title": "Support and Credits",
+  "description": "Documentation outline for Support and Credits.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "support-and-credits.md"
+    }
+  ]
+}

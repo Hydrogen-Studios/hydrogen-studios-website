@@ -1,0 +1,23 @@
+{
+  "id": "vehicle-audio",
+  "slug": "vehicle-audio",
+  "title": "Vehicle Audio",
+  "description": "Documentation outline for Vehicle Audio.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "vehicle-audio.md"
+    }
+  ]
+}

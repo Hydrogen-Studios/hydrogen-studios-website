@@ -1,0 +1,23 @@
+{
+  "id": "vehicle-editor-and-authoring-workflow",
+  "slug": "vehicle-editor-and-authoring-workflow",
+  "title": "Vehicle Editor and Authoring Workflow",
+  "description": "Documentation outline for Vehicle Editor and Authoring Workflow.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "vehicle-editor-and-authoring-workflow.md"
+    }
+  ]
+}

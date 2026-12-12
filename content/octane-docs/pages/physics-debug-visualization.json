@@ -1,0 +1,23 @@
+{
+  "id": "physics-debug-visualization",
+  "slug": "physics-debug-visualization",
+  "title": "Physics Debug Visualization",
+  "description": "Documentation outline for Physics Debug Visualization.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "physics-debug-visualization.md"
+    }
+  ]
+}

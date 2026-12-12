@@ -1,0 +1,23 @@
+{
+  "id": "assistance-configuration-and-coordination",
+  "slug": "assistance-configuration-and-coordination",
+  "title": "Assistance Configuration and Coordination",
+  "description": "Documentation outline for Assistance Configuration and Coordination.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "assistance-configuration-and-coordination.md"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "powertrain-telemetry",
+  "slug": "powertrain-telemetry",
+  "title": "Powertrain Telemetry",
+  "description": "Documentation outline for Powertrain Telemetry.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "powertrain-telemetry.md"
+    }
+  ]
+}

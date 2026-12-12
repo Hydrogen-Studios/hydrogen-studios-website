@@ -1,0 +1,23 @@
+{
+  "id": "tuning-for-different-input-devices",
+  "slug": "tuning-for-different-input-devices",
+  "title": "Tuning for Different Input Devices",
+  "description": "Documentation outline for Tuning for Different Input Devices.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "tuning-for-different-input-devices.md"
+    }
+  ]
+}

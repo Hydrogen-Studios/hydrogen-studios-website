@@ -1,0 +1,23 @@
+{
+  "id": "performance-issues-and-bug-reporting",
+  "slug": "performance-issues-and-bug-reporting",
+  "title": "Performance Issues and Bug Reporting",
+  "description": "Documentation outline for Performance Issues and Bug Reporting.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "performance-issues-and-bug-reporting.md"
+    }
+  ]
+}

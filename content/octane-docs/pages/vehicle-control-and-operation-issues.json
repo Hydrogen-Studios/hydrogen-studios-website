@@ -1,0 +1,23 @@
+{
+  "id": "vehicle-control-and-operation-issues",
+  "slug": "vehicle-control-and-operation-issues",
+  "title": "Vehicle Control and Operation Issues",
+  "description": "Documentation outline for Vehicle Control and Operation Issues.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "vehicle-control-and-operation-issues.md"
+    }
+  ]
+}

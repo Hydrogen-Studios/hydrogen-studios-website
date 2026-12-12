@@ -1,0 +1,23 @@
+{
+  "id": "damage-and-external-physics-integration",
+  "slug": "damage-and-external-physics-integration",
+  "title": "Damage and External Physics Integration",
+  "description": "Documentation outline for Damage and External Physics Integration.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "damage-and-external-physics-integration.md"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "physical-assistance-systems",
+  "slug": "physical-assistance-systems",
+  "title": "Physical Assistance Systems",
+  "description": "Documentation outline for Physical Assistance Systems.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "physical-assistance-systems.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

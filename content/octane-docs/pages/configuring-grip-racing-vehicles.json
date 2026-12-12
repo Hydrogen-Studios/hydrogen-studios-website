@@ -1,0 +1,23 @@
+{
+  "id": "configuring-grip-racing-vehicles",
+  "slug": "configuring-grip-racing-vehicles",
+  "title": "Configuring Grip Racing Vehicles",
+  "description": "Documentation outline for Configuring Grip Racing Vehicles.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "configuring-grip-racing-vehicles.md"
+    }
+  ]
+}

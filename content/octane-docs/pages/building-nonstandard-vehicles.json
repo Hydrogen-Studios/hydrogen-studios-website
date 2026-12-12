@@ -1,0 +1,23 @@
+{
+  "id": "building-nonstandard-vehicles",
+  "slug": "building-nonstandard-vehicles",
+  "title": "Building Nonstandard Vehicles",
+  "description": "Documentation outline for Building Nonstandard Vehicles.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "building-nonstandard-vehicles.md"
+    }
+  ]
+}

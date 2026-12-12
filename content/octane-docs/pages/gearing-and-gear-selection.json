@@ -1,0 +1,23 @@
+{
+  "id": "gearing-and-gear-selection",
+  "slug": "gearing-and-gear-selection",
+  "title": "Gearing and Gear Selection",
+  "description": "Documentation outline for Gearing and Gear Selection.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "gearing-and-gear-selection.md"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "building-forced-induction-vehicles",
+  "slug": "building-forced-induction-vehicles",
+  "title": "Building Forced Induction Vehicles",
+  "description": "Documentation outline for Building Forced Induction Vehicles.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "building-forced-induction-vehicles.md"
+    }
+  ]
+}

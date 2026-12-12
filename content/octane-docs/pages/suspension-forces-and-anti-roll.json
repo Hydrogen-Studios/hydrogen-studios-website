@@ -1,0 +1,23 @@
+{
+  "id": "suspension-forces-and-anti-roll",
+  "slug": "suspension-forces-and-anti-roll",
+  "title": "Suspension Forces and Anti-Roll",
+  "description": "Documentation outline for Suspension Forces and Anti-Roll.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "suspension-forces-and-anti-roll.md"
+    }
+  ]
+}

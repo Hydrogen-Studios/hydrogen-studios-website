@@ -1,0 +1,23 @@
+{
+  "id": "configuration-and-simulation-state-access",
+  "slug": "configuration-and-simulation-state-access",
+  "title": "Configuration and Simulation State Access",
+  "description": "Documentation outline for Configuration and Simulation State Access.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "configuration-and-simulation-state-access.md"
+    }
+  ]
+}

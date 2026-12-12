@@ -1,0 +1,23 @@
+{
+  "id": "driving-and-testing-your-vehicle",
+  "slug": "driving-and-testing-your-vehicle",
+  "title": "Driving and Testing Your Vehicle",
+  "description": "Documentation outline for Driving and Testing Your Vehicle.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "driving-and-testing-your-vehicle.md"
+    }
+  ]
+}

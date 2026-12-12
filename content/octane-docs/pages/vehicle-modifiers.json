@@ -1,0 +1,26 @@
+{
+  "id": "vehicle-modifiers",
+  "slug": "vehicle-modifiers",
+  "title": "Vehicle Modifiers",
+  "description": "Documentation outline for Vehicle Modifiers.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "vehicle-modifiers.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

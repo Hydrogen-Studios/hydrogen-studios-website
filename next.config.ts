@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
         { source: "/", has: artistHost, destination: "/artist/index.html" },
         { source: "/favicon.ico", has: artistHost, destination: "/artist/favicon.ico" },
         { source: "/artist", destination: "/artist/index.html" },
+        { source: "/octane/docs", destination: "/octane-docs/generated/index.html" },
+        { source: "/octane/docs/:slug", destination: "/octane-docs/generated/:slug.html" },
       ],
       afterFiles: [],
       fallback: [],

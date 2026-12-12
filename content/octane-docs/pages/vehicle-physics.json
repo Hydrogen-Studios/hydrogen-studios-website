@@ -1,0 +1,26 @@
+{
+  "id": "vehicle-physics",
+  "slug": "vehicle-physics",
+  "title": "Vehicle Physics",
+  "description": "Documentation outline for Vehicle Physics.",
+  "pageType": "category",
+  "status": "draft",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": "2026-12-12",
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "vehicle-physics.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

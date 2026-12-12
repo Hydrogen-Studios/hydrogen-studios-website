@@ -1,0 +1,26 @@
+{
+  "id": "driver-assistance",
+  "slug": "driver-assistance",
+  "title": "Driver Assistance",
+  "description": "Documentation outline for Driver Assistance.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "driver-assistance.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

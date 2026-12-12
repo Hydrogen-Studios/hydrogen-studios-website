@@ -1,0 +1,23 @@
+{
+  "id": "control-configuration-and-telemetry-recording",
+  "slug": "control-configuration-and-telemetry-recording",
+  "title": "Control, Configuration and Telemetry Recording",
+  "description": "Documentation outline for Control, Configuration and Telemetry Recording.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "control-configuration-and-telemetry-recording.md"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "vehicle-control-and-assistance-api",
+  "slug": "vehicle-control-and-assistance-api",
+  "title": "Vehicle Control and Assistance API",
+  "description": "Documentation outline for Vehicle Control and Assistance API.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "vehicle-control-and-assistance-api.md"
+    }
+  ]
+}

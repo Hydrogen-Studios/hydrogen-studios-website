@@ -1,0 +1,23 @@
+{
+  "id": "mathematical-and-simulation-foundations",
+  "slug": "mathematical-and-simulation-foundations",
+  "title": "Mathematical and Simulation Foundations",
+  "description": "Documentation outline for Mathematical and Simulation Foundations.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "mathematical-and-simulation-foundations.md"
+    }
+  ]
+}

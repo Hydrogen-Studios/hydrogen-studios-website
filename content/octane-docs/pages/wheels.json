@@ -1,0 +1,26 @@
+{
+  "id": "wheels",
+  "slug": "wheels",
+  "title": "Wheels",
+  "description": "Documentation outline for Wheels.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "wheels.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

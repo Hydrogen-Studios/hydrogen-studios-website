@@ -1,0 +1,23 @@
+{
+  "id": "torque-distribution-and-differential-locking",
+  "slug": "torque-distribution-and-differential-locking",
+  "title": "Torque Distribution and Differential Locking",
+  "description": "Documentation outline for Torque Distribution and Differential Locking.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "torque-distribution-and-differential-locking.md"
+    }
+  ]
+}

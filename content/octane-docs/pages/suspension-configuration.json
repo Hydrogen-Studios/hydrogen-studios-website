@@ -1,0 +1,23 @@
+{
+  "id": "suspension-configuration",
+  "slug": "suspension-configuration",
+  "title": "Suspension Configuration",
+  "description": "Documentation outline for Suspension Configuration.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "suspension-configuration.md"
+    }
+  ]
+}

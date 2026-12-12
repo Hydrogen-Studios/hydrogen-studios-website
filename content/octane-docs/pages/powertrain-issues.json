@@ -1,0 +1,23 @@
+{
+  "id": "powertrain-issues",
+  "slug": "powertrain-issues",
+  "title": "Powertrain Issues",
+  "description": "Documentation outline for Powertrain Issues.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "powertrain-issues.md"
+    }
+  ]
+}

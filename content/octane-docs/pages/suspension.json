@@ -1,0 +1,27 @@
+{
+  "id": "suspension",
+  "slug": "suspension",
+  "title": "Suspension",
+  "description": "Documentation outline for Suspension.",
+  "pageType": "category",
+  "status": "draft",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": "2026-12-12",
+  "icon": "suspension",
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "suspension.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

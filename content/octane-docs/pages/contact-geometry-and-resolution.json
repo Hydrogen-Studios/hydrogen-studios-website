@@ -1,0 +1,18 @@
+{
+  "id": "contact-geometry-and-resolution",
+  "slug": "contact-geometry-and-resolution",
+  "title": "Contact Geometry and Resolution",
+  "description": "Understand how OCTANE resolves wheel-contact position, normal, interference, multiple samples, and contact loss.",
+  "pageType": "page",
+  "status": "draft",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": "2026-12-12",
+  "related": [],
+  "content": [
+    {
+      "type": "markdown-file",
+      "file": "contact-geometry-and-resolution.md"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "vehicle-ownership-and-persistence",
+  "slug": "vehicle-ownership-and-persistence",
+  "title": "Vehicle Ownership and Persistence",
+  "description": "Documentation outline for Vehicle Ownership and Persistence.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "vehicle-ownership-and-persistence.md"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "launch-and-torque-management",
+  "slug": "launch-and-torque-management",
+  "title": "Launch and Torque Management",
+  "description": "Documentation outline for Launch and Torque Management.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "launch-and-torque-management.md"
+    }
+  ]
+}

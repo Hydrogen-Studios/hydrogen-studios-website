@@ -1,0 +1,23 @@
+{
+  "id": "configuring-drift-vehicles",
+  "slug": "configuring-drift-vehicles",
+  "title": "Configuring Drift Vehicles",
+  "description": "Documentation outline for Configuring Drift Vehicles.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "configuring-drift-vehicles.md"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "wheel-contact",
+  "slug": "wheel-contact",
+  "title": "Wheel Contact",
+  "description": "Overview of OCTANE's wheel-contact models, shared contact requirements, configuration scope, and subsystem interactions.",
+  "pageType": "category",
+  "status": "draft",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": "2026-12-12",
+  "related": [],
+  "content": [
+    {
+      "type": "markdown-file",
+      "file": "wheel-contact.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

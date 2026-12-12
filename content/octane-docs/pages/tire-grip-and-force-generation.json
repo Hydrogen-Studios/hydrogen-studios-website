@@ -1,0 +1,23 @@
+{
+  "id": "tire-grip-and-force-generation",
+  "slug": "tire-grip-and-force-generation",
+  "title": "Tire Grip and Force Generation",
+  "description": "Documentation outline for Tire Grip and Force Generation.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "tire-grip-and-force-generation.md"
+    }
+  ]
+}

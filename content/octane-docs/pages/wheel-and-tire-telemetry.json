@@ -1,0 +1,23 @@
+{
+  "id": "wheel-and-tire-telemetry",
+  "slug": "wheel-and-tire-telemetry",
+  "title": "Wheel and Tire Telemetry",
+  "description": "Documentation outline for Wheel and Tire Telemetry.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "wheel-and-tire-telemetry.md"
+    }
+  ]
+}

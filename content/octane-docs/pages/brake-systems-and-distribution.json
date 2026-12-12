@@ -1,0 +1,23 @@
+{
+  "id": "brake-systems-and-distribution",
+  "slug": "brake-systems-and-distribution",
+  "title": "Brake Systems and Distribution",
+  "description": "Documentation outline for Brake Systems and Distribution.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "brake-systems-and-distribution.md"
+    }
+  ]
+}

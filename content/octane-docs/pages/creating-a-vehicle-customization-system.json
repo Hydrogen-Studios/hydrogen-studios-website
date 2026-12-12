@@ -1,0 +1,23 @@
+{
+  "id": "creating-a-vehicle-customization-system",
+  "slug": "creating-a-vehicle-customization-system",
+  "title": "Creating a Vehicle Customization System",
+  "description": "Documentation outline for Creating a Vehicle Customization System.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "creating-a-vehicle-customization-system.md"
+    }
+  ]
+}

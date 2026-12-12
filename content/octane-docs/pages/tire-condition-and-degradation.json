@@ -1,0 +1,23 @@
+{
+  "id": "tire-condition-and-degradation",
+  "slug": "tire-condition-and-degradation",
+  "title": "Tire Condition and Degradation",
+  "description": "Documentation outline for Tire Condition and Degradation.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "tire-condition-and-degradation.md"
+    }
+  ]
+}

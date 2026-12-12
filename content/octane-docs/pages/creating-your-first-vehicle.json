@@ -1,0 +1,23 @@
+{
+  "id": "creating-your-first-vehicle",
+  "slug": "creating-your-first-vehicle",
+  "title": "Creating Your First Vehicle",
+  "description": "Documentation outline for Creating Your First Vehicle.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "creating-your-first-vehicle.md"
+    }
+  ]
+}

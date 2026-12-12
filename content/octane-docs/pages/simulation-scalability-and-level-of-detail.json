@@ -1,0 +1,23 @@
+{
+  "id": "simulation-scalability-and-level-of-detail",
+  "slug": "simulation-scalability-and-level-of-detail",
+  "title": "Simulation Scalability and Level of Detail",
+  "description": "Documentation outline for Simulation Scalability and Level of Detail.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "simulation-scalability-and-level-of-detail.md"
+    }
+  ]
+}

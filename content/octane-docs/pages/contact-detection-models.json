@@ -1,0 +1,18 @@
+{
+  "id": "contact-detection-models",
+  "slug": "contact-detection-models",
+  "title": "Contact Detection Models",
+  "description": "Compare OCTANE's five approved wheel-contact model families, their intended geometry, configuration scope, and limitations.",
+  "pageType": "page",
+  "status": "draft",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": "2026-12-12",
+  "related": [],
+  "content": [
+    {
+      "type": "markdown-file",
+      "file": "contact-detection-models.md"
+    }
+  ]
+}

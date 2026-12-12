@@ -1,0 +1,23 @@
+{
+  "id": "system-diagnostics",
+  "slug": "system-diagnostics",
+  "title": "System Diagnostics",
+  "description": "Documentation outline for System Diagnostics.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "system-diagnostics.md"
+    }
+  ]
+}

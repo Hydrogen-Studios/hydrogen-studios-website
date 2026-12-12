@@ -1,0 +1,26 @@
+{
+  "id": "clutches-and-coupling",
+  "slug": "clutches-and-coupling",
+  "title": "Clutches and Coupling",
+  "description": "Documentation outline for Clutches and Coupling.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "clutches-and-coupling.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

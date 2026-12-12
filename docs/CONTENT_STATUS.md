@@ -1,3 +1,42 @@
+# OCTANE documentation preview — 2026-12-12
+
+The consolidated outline contains eight groups, 213 pages, and 714 sections.
+Each page has one Markdown file; sections are anchored headings within it.
+Pages are generated from JSON and Markdown using `npm run docs:build`; see
+[OCTANE_DOCS_AUTHORING.md](./OCTANE_DOCS_AUTHORING.md). The earlier preview
+pages and redirects were discarded at the user's request. The new pages are
+planned placeholders, not confirmation of product features. As requested, all generated
+pages are public and indexable, and search includes planned and draft pages;
+status-based publication filtering is not implemented.
+
+The standalone HTML documentation preview is served at `/octane/docs` from `public/octane-docs/`, with a link from the OCTANE product page. Its handbook-derived styling and embedded Anton/Bai Jamjuree fonts are independent of the main site's typography. The overview, quick setup guide, nested vehicle-system categories, sample references, and related-topic links demonstrate layout and navigation only; installation instructions, settings, and technical content remain unverified and pending.
+
+The Wheel Alignment page demonstrates nested Markdown headings in its
+page-specific table of contents; its technical content remains unverified.
+
+Article last-updated dates are maintained manually alongside the preview content.
+Article descriptions sit below the subdued last-updated and reading-time metadata, using the body text size.
+
+Some categories retain their existing decorative icons beside their article titles.
+
+The preview uses a shared type scale: 16px for reading copy and content titles, 14px for navigation and supporting details, and a separate hierarchy for section, responsive page, and responsive hero headings. Deep sidebar labels wrap, with compact nested indentation.
+
+Reading copy uses the softer theme text color, while article headings and emphasized text retain the primary foreground.
+
+Its light theme uses a cooler, darker green accent and a matching recolored copy of the supplied OCTANE logo on a light surface. Desktop sidebars have equal widths, keeping the existing center content width centered.
+
+Both themes use restrained OCTANE-inspired ambient lighting and surface gradients, including in the search modal and selected results; the hero and article headings remain free of localized background gradients. The light theme retains its accessible green accent.
+
+Preview callouts have a square green left accent, no other borders, and fade into the page toward the right.
+
+Sidebar topic numbers use a hierarchical manual-style sequence (for example, 2, 2.1, and 2.1.1); the documentation overview remains unnumbered. Selected topics share the same outlined treatment at every nesting level.
+
+Sidebar category links span the full row, with a separate arrow control for
+expansion. The chevron flips vertically and the nested list animates unless reduced motion
+is requested.
+
+Article headings are uppercase, with their full hierarchy shown in header breadcrumbs and the current page highlighted in green. Documentation links to the `/octane/docs` homepage, topic ancestors link to their pages, and group labels are non-clickable. The homepage breadcrumb displays only Documentation; older `#overview` links still work.
+
 # OCTANE specialization section — 2026-12-10
 
 Added Optimization after the original Integration chapter, using the existing chapter navigation and scroll spy. Integration retains its two-by-two grid, including multiplayer and initial scope; Optimization is the only new navigation entry. Chapter anchor offsets account for both sticky navigation layers.

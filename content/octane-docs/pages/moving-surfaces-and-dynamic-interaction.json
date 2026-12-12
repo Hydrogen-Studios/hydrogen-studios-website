@@ -1,0 +1,18 @@
+{
+  "id": "moving-surfaces-and-dynamic-interaction",
+  "slug": "moving-surfaces-and-dynamic-interaction",
+  "title": "Moving Surfaces and Dynamic Interaction",
+  "description": "Learn how moving-surface velocity, surface identity, and eligible reciprocal reactions relate to OCTANE wheel contact.",
+  "pageType": "page",
+  "status": "draft",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": "2026-12-12",
+  "related": [],
+  "content": [
+    {
+      "type": "markdown-file",
+      "file": "moving-surfaces-and-dynamic-interaction.md"
+    }
+  ]
+}

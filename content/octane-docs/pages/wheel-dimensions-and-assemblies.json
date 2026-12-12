@@ -1,0 +1,23 @@
+{
+  "id": "wheel-dimensions-and-assemblies",
+  "slug": "wheel-dimensions-and-assemblies",
+  "title": "Wheel Dimensions and Assemblies",
+  "description": "Documentation outline for Wheel Dimensions and Assemblies.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "wheel-dimensions-and-assemblies.md"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "engine-mounting-and-reaction-moments",
+  "slug": "engine-mounting-and-reaction-moments",
+  "title": "Engine Mounting and Reaction Moments",
+  "description": "Documentation outline for Engine Mounting and Reaction Moments.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "engine-mounting-and-reaction-moments.md"
+    }
+  ]
+}

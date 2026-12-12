@@ -1,0 +1,23 @@
+{
+  "id": "network-architecture-and-authority",
+  "slug": "network-architecture-and-authority",
+  "title": "Network Architecture and Authority",
+  "description": "Documentation outline for Network Architecture and Authority.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "network-architecture-and-authority.md"
+    }
+  ]
+}

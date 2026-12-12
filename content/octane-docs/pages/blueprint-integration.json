@@ -1,0 +1,26 @@
+{
+  "id": "blueprint-integration",
+  "slug": "blueprint-integration",
+  "title": "Blueprint Integration",
+  "description": "Documentation outline for Blueprint Integration.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "blueprint-integration.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "intake-pressure-and-engine-performance",
+  "slug": "intake-pressure-and-engine-performance",
+  "title": "Intake Pressure and Engine Performance",
+  "description": "Documentation outline for Intake Pressure and Engine Performance.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "intake-pressure-and-engine-performance.md"
+    }
+  ]
+}

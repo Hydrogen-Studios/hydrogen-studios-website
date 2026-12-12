@@ -1,0 +1,26 @@
+{
+  "id": "transmission",
+  "slug": "transmission",
+  "title": "Transmission",
+  "description": "Documentation outline for Transmission.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "transmission.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

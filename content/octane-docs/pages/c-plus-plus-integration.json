@@ -1,0 +1,26 @@
+{
+  "id": "c-plus-plus-integration",
+  "slug": "c-plus-plus-integration",
+  "title": "C++ Integration",
+  "description": "Documentation outline for C++ Integration.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "c-plus-plus-integration.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

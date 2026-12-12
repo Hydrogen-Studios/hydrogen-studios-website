@@ -1,0 +1,23 @@
+{
+  "id": "vehicle-stabilization",
+  "slug": "vehicle-stabilization",
+  "title": "Vehicle Stabilization",
+  "description": "Documentation outline for Vehicle Stabilization.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "vehicle-stabilization.md"
+    }
+  ]
+}

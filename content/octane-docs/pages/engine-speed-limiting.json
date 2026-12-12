@@ -1,0 +1,23 @@
+{
+  "id": "engine-speed-limiting",
+  "slug": "engine-speed-limiting",
+  "title": "Engine Speed Limiting",
+  "description": "Documentation outline for Engine Speed Limiting.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "engine-speed-limiting.md"
+    }
+  ]
+}

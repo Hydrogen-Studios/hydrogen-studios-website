@@ -1,0 +1,23 @@
+{
+  "id": "external-physics-and-vehicle-interaction",
+  "slug": "external-physics-and-vehicle-interaction",
+  "title": "External Physics and Vehicle Interaction",
+  "description": "Documentation outline for External Physics and Vehicle Interaction.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "external-physics-and-vehicle-interaction.md"
+    }
+  ]
+}

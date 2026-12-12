@@ -1,0 +1,26 @@
+{
+  "id": "telemetry",
+  "slug": "telemetry",
+  "title": "Telemetry",
+  "description": "Documentation outline for Telemetry.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "telemetry.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

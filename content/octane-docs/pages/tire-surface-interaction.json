@@ -1,0 +1,23 @@
+{
+  "id": "tire-surface-interaction",
+  "slug": "tire-surface-interaction",
+  "title": "Tire-Surface Interaction",
+  "description": "Documentation outline for Tire-Surface Interaction.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "tire-surface-interaction.md"
+    }
+  ]
+}

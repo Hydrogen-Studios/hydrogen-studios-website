@@ -1,0 +1,23 @@
+{
+  "id": "introduction",
+  "slug": "introduction",
+  "title": "Introduction",
+  "description": "Documentation outline for Introduction.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "introduction.md"
+    }
+  ]
+}

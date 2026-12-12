@@ -1,0 +1,23 @@
+{
+  "id": "surface-presentation-integration",
+  "slug": "surface-presentation-integration",
+  "title": "Surface Presentation Integration",
+  "description": "Documentation outline for Surface Presentation Integration.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "surface-presentation-integration.md"
+    }
+  ]
+}

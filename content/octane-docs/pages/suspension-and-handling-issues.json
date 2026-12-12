@@ -1,0 +1,23 @@
+{
+  "id": "suspension-and-handling-issues",
+  "slug": "suspension-and-handling-issues",
+  "title": "Suspension and Handling Issues",
+  "description": "Documentation outline for Suspension and Handling Issues.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "suspension-and-handling-issues.md"
+    }
+  ]
+}

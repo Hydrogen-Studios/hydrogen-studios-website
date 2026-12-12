@@ -1,0 +1,23 @@
+{
+  "id": "vehicle-architecture",
+  "slug": "vehicle-architecture",
+  "title": "Vehicle Architecture",
+  "description": "Documentation outline for Vehicle Architecture.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "vehicle-architecture.md"
+    }
+  ]
+}

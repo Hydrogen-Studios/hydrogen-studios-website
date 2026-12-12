@@ -1,0 +1,23 @@
+{
+  "id": "classes-and-interfaces",
+  "slug": "classes-and-interfaces",
+  "title": "Classes and Interfaces",
+  "description": "Documentation outline for Classes and Interfaces.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "classes-and-interfaces.md"
+    }
+  ]
+}

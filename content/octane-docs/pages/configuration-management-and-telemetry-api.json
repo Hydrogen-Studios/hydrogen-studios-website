@@ -1,0 +1,23 @@
+{
+  "id": "configuration-management-and-telemetry-api",
+  "slug": "configuration-management-and-telemetry-api",
+  "title": "Configuration, Management and Telemetry API",
+  "description": "Documentation outline for Configuration, Management and Telemetry API.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "configuration-management-and-telemetry-api.md"
+    }
+  ]
+}

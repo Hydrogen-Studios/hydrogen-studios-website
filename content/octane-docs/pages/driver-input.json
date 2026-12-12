@@ -1,0 +1,26 @@
+{
+  "id": "driver-input",
+  "slug": "driver-input",
+  "title": "Driver Input",
+  "description": "Documentation outline for Driver Input.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "driver-input.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

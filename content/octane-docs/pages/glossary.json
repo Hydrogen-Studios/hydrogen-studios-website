@@ -1,0 +1,23 @@
+{
+  "id": "glossary",
+  "slug": "glossary",
+  "title": "Glossary",
+  "description": "Documentation outline for Glossary.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "glossary.md"
+    }
+  ]
+}

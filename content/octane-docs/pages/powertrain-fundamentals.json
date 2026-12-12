@@ -1,0 +1,23 @@
+{
+  "id": "powertrain-fundamentals",
+  "slug": "powertrain-fundamentals",
+  "title": "Powertrain Fundamentals",
+  "description": "Documentation outline for Powertrain Fundamentals.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "powertrain-fundamentals.md"
+    }
+  ]
+}

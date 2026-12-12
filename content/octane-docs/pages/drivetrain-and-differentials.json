@@ -1,0 +1,26 @@
+{
+  "id": "drivetrain-and-differentials",
+  "slug": "drivetrain-and-differentials",
+  "title": "Drivetrain and Differentials",
+  "description": "Documentation outline for Drivetrain and Differentials.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "drivetrain-and-differentials.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

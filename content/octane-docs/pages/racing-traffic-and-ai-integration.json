@@ -1,0 +1,23 @@
+{
+  "id": "racing-traffic-and-ai-integration",
+  "slug": "racing-traffic-and-ai-integration",
+  "title": "Racing, Traffic and AI Integration",
+  "description": "Documentation outline for Racing, Traffic and AI Integration.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "racing-traffic-and-ai-integration.md"
+    }
+  ]
+}

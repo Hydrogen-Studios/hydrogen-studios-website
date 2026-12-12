@@ -1,0 +1,26 @@
+{
+  "id": "diagnostics-and-visualization",
+  "slug": "diagnostics-and-visualization",
+  "title": "Diagnostics and Visualization",
+  "description": "Documentation outline for Diagnostics and Visualization.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "diagnostics-and-visualization.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

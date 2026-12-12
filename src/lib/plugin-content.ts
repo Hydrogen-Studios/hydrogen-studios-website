@@ -35,6 +35,7 @@ export const plugins: Record<PluginContent["id"], PluginContent> = {
     id: "octane",
     title: ["OCTANE", "Vehicle Physics"],
     summary: "A comprehensive modular vehicle physics framework for Unreal Engine, positioned around accessible simcade handling.",
+    documentation: "/octane/docs",
     specifications: [
       ["Engine version", "Unreal Engine 5.8+"],
       ["System", "Vehicle physics"],

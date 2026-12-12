@@ -1,0 +1,23 @@
+{
+  "id": "compatibility-and-updating",
+  "slug": "compatibility-and-updating",
+  "title": "Compatibility and Updating",
+  "description": "Documentation outline for Compatibility and Updating.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "compatibility-and-updating.md"
+    }
+  ]
+}

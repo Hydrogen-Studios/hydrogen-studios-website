@@ -1,0 +1,23 @@
+{
+  "id": "brake-control-and-configuration",
+  "slug": "brake-control-and-configuration",
+  "title": "Brake Control and Configuration",
+  "description": "Documentation outline for Brake Control and Configuration.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "brake-control-and-configuration.md"
+    }
+  ]
+}

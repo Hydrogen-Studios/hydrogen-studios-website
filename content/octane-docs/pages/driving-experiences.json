@@ -1,0 +1,26 @@
+{
+  "id": "driving-experiences",
+  "slug": "driving-experiences",
+  "title": "Driving Experiences",
+  "description": "Documentation outline for Driving Experiences.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "driving-experiences.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

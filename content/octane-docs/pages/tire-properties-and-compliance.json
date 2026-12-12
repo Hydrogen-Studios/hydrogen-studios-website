@@ -1,0 +1,23 @@
+{
+  "id": "tire-properties-and-compliance",
+  "slug": "tire-properties-and-compliance",
+  "title": "Tire Properties and Compliance",
+  "description": "Documentation outline for Tire Properties and Compliance.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "tire-properties-and-compliance.md"
+    }
+  ]
+}

@@ -1,0 +1,777 @@
+{
+  "groups": [
+    {
+      "title": "GET STARTED",
+      "pages": [
+        {
+          "id": "introduction"
+        },
+        {
+          "id": "getting-started",
+          "children": [
+            {
+              "id": "installation"
+            },
+            {
+              "id": "creating-your-first-vehicle"
+            },
+            {
+              "id": "driving-and-testing-your-vehicle"
+            }
+          ]
+        },
+        {
+          "id": "vehicle-fundamentals",
+          "children": [
+            {
+              "id": "vehicle-architecture"
+            },
+            {
+              "id": "coordinate-systems-and-units"
+            },
+            {
+              "id": "vehicle-configuration-hierarchy"
+            },
+            {
+              "id": "vehicle-lifecycle"
+            },
+            {
+              "id": "simulation-model-selection"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SIMULATION",
+      "pages": [
+        {
+          "id": "vehicle-physics",
+          "children": [
+            {
+              "id": "chassis-and-mass-properties"
+            },
+            {
+              "id": "wheel-contact",
+              "children": [
+                {
+                  "id": "contact-detection-models"
+                },
+                {
+                  "id": "contact-geometry-and-resolution"
+                },
+                {
+                  "id": "moving-surfaces-and-dynamic-interaction"
+                },
+                {
+                  "id": "wheel-contact-configuration"
+                }
+              ]
+            },
+            {
+              "id": "suspension",
+              "children": [
+                {
+                  "id": "suspension-geometry"
+                },
+                {
+                  "id": "springs-and-dampers"
+                },
+                {
+                  "id": "suspension-travel-and-ride-height"
+                },
+                {
+                  "id": "suspension-forces-and-anti-roll"
+                },
+                {
+                  "id": "suspension-configuration"
+                }
+              ]
+            },
+            {
+              "id": "wheel-alignment"
+            },
+            {
+              "id": "wheels",
+              "children": [
+                {
+                  "id": "wheel-dimensions-and-assemblies"
+                },
+                {
+                  "id": "wheel-rotational-dynamics"
+                },
+                {
+                  "id": "wheel-resistance"
+                }
+              ]
+            },
+            {
+              "id": "tires",
+              "children": [
+                {
+                  "id": "tire-properties-and-compliance"
+                },
+                {
+                  "id": "tire-slip"
+                },
+                {
+                  "id": "tire-friction-models"
+                },
+                {
+                  "id": "tire-grip-and-force-generation"
+                },
+                {
+                  "id": "advanced-tire-dynamics"
+                },
+                {
+                  "id": "tire-condition-and-degradation"
+                },
+                {
+                  "id": "tire-configuration"
+                }
+              ]
+            },
+            {
+              "id": "surface-interaction",
+              "children": [
+                {
+                  "id": "surface-profiles-and-configuration"
+                },
+                {
+                  "id": "tire-surface-interaction"
+                },
+                {
+                  "id": "surface-presentation-integration"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "powertrain",
+          "children": [
+            {
+              "id": "powertrain-fundamentals"
+            },
+            {
+              "id": "internal-combustion-engine",
+              "children": [
+                {
+                  "id": "engine-performance-characteristics"
+                },
+                {
+                  "id": "throttle-and-torque-response"
+                },
+                {
+                  "id": "engine-operating-behavior"
+                },
+                {
+                  "id": "engine-rotational-dynamics"
+                },
+                {
+                  "id": "engine-speed-limiting"
+                },
+                {
+                  "id": "engine-mounting-and-reaction-moments"
+                },
+                {
+                  "id": "engine-configuration"
+                }
+              ]
+            },
+            {
+              "id": "forced-induction",
+              "children": [
+                {
+                  "id": "intake-pressure-and-engine-performance"
+                },
+                {
+                  "id": "turbochargers"
+                },
+                {
+                  "id": "superchargers"
+                },
+                {
+                  "id": "engine-performance-management"
+                }
+              ]
+            },
+            {
+              "id": "alternative-power-sources",
+              "children": [
+                {
+                  "id": "electric-motors"
+                },
+                {
+                  "id": "fuel-and-energy-management"
+                }
+              ]
+            },
+            {
+              "id": "clutches-and-coupling",
+              "children": [
+                {
+                  "id": "friction-clutches"
+                },
+                {
+                  "id": "clutch-control-and-launch-behavior"
+                },
+                {
+                  "id": "torque-converters"
+                },
+                {
+                  "id": "coupling-configuration"
+                }
+              ]
+            },
+            {
+              "id": "transmission",
+              "children": [
+                {
+                  "id": "transmission-types"
+                },
+                {
+                  "id": "gearing-and-gear-selection"
+                },
+                {
+                  "id": "shifting-and-transmission-control"
+                },
+                {
+                  "id": "transmission-configuration"
+                }
+              ]
+            },
+            {
+              "id": "drivetrain-and-differentials",
+              "children": [
+                {
+                  "id": "drivetrain-layouts"
+                },
+                {
+                  "id": "differential-models"
+                },
+                {
+                  "id": "torque-distribution-and-differential-locking"
+                },
+                {
+                  "id": "drivetrain-configuration-and-losses"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vehicle-control",
+          "children": [
+            {
+              "id": "driver-input",
+              "children": [
+                {
+                  "id": "input-devices-and-integration"
+                },
+                {
+                  "id": "input-processing-and-configuration"
+                },
+                {
+                  "id": "ai-and-external-vehicle-control"
+                }
+              ]
+            },
+            {
+              "id": "steering",
+              "children": [
+                {
+                  "id": "steering-geometry-and-layouts"
+                },
+                {
+                  "id": "steering-response-and-configuration"
+                }
+              ]
+            },
+            {
+              "id": "braking",
+              "children": [
+                {
+                  "id": "brake-systems-and-distribution"
+                },
+                {
+                  "id": "brake-control-and-configuration"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "driver-assistance",
+          "children": [
+            {
+              "id": "physical-assistance-systems",
+              "children": [
+                {
+                  "id": "braking-and-traction-assistance"
+                },
+                {
+                  "id": "electronic-stability-control-esc"
+                },
+                {
+                  "id": "launch-and-torque-management"
+                }
+              ]
+            },
+            {
+              "id": "gameplay-assistance-systems",
+              "children": [
+                {
+                  "id": "steering-and-drift-assistance"
+                },
+                {
+                  "id": "vehicle-stabilization"
+                }
+              ]
+            },
+            {
+              "id": "assistance-configuration-and-coordination"
+            }
+          ]
+        },
+        {
+          "id": "environmental-physics",
+          "children": [
+            {
+              "id": "aerodynamics"
+            },
+            {
+              "id": "external-physics-and-vehicle-interaction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "AUTHORING",
+      "pages": [
+        {
+          "id": "vehicle-authoring",
+          "children": [
+            {
+              "id": "vehicle-editor-and-authoring-workflow"
+            },
+            {
+              "id": "creating-vehicle-definitions"
+            },
+            {
+              "id": "vehicle-specifications-and-validation"
+            }
+          ]
+        },
+        {
+          "id": "configuration-management",
+          "children": [
+            {
+              "id": "configuration-resolution-and-inheritance"
+            },
+            {
+              "id": "profiles-presets-and-global-settings"
+            },
+            {
+              "id": "runtime-configuration-and-reinitialization"
+            }
+          ]
+        },
+        {
+          "id": "vehicle-library",
+          "children": [
+            {
+              "id": "vehicle-registration-and-discovery"
+            },
+            {
+              "id": "vehicle-spawning-and-management"
+            }
+          ]
+        },
+        {
+          "id": "vehicle-modifiers",
+          "children": [
+            {
+              "id": "creating-modifier-assets"
+            },
+            {
+              "id": "modifier-targets-and-operations"
+            },
+            {
+              "id": "modifier-composition-and-validation"
+            },
+            {
+              "id": "modifier-persistence-and-integration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "INTEGRATION",
+      "pages": [
+        {
+          "id": "presentation-and-effects",
+          "children": [
+            {
+              "id": "vehicle-animation"
+            },
+            {
+              "id": "vehicle-audio"
+            },
+            {
+              "id": "vehicle-visual-effects"
+            },
+            {
+              "id": "vehicle-hud-integration"
+            },
+            {
+              "id": "force-feedback-integration"
+            }
+          ]
+        },
+        {
+          "id": "blueprint-integration",
+          "children": [
+            {
+              "id": "blueprint-vehicle-control-and-state"
+            },
+            {
+              "id": "blueprint-configuration-and-vehicle-management"
+            },
+            {
+              "id": "blueprint-extension-points"
+            }
+          ]
+        },
+        {
+          "id": "c-plus-plus-integration",
+          "children": [
+            {
+              "id": "c-plus-plus-setup-and-public-interfaces"
+            },
+            {
+              "id": "configuration-and-simulation-state-access"
+            },
+            {
+              "id": "extending-octane-in-c-plus-plus"
+            }
+          ]
+        },
+        {
+          "id": "gameplay-integration",
+          "children": [
+            {
+              "id": "vehicle-ownership-and-persistence"
+            },
+            {
+              "id": "vehicle-customization-and-progression"
+            },
+            {
+              "id": "racing-traffic-and-ai-integration"
+            },
+            {
+              "id": "damage-and-external-physics-integration"
+            }
+          ]
+        },
+        {
+          "id": "multiplayer",
+          "children": [
+            {
+              "id": "network-architecture-and-authority"
+            },
+            {
+              "id": "network-synchronization-and-correction"
+            },
+            {
+              "id": "remote-vehicle-presentation"
+            },
+            {
+              "id": "multiplayer-performance-and-troubleshooting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "OPTIMIZATION",
+      "pages": [
+        {
+          "id": "simulation-and-performance",
+          "children": [
+            {
+              "id": "physics-execution-and-reliability"
+            },
+            {
+              "id": "simulation-lifecycle"
+            },
+            {
+              "id": "simulation-scalability-and-level-of-detail"
+            },
+            {
+              "id": "profiling-and-performance-optimization"
+            }
+          ]
+        },
+        {
+          "id": "project-specialization",
+          "children": [
+            {
+              "id": "project-specialization-specification"
+            },
+            {
+              "id": "optimization-levels"
+            },
+            {
+              "id": "specialized-derivative-workflow"
+            },
+            {
+              "id": "specialization-validation-and-compatibility"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "TOOLS",
+      "pages": [
+        {
+          "id": "telemetry",
+          "children": [
+            {
+              "id": "chassis-and-suspension-telemetry"
+            },
+            {
+              "id": "wheel-and-tire-telemetry"
+            },
+            {
+              "id": "powertrain-telemetry"
+            },
+            {
+              "id": "control-configuration-and-telemetry-recording"
+            }
+          ]
+        },
+        {
+          "id": "diagnostics-and-visualization",
+          "children": [
+            {
+              "id": "physics-debug-visualization"
+            },
+            {
+              "id": "system-diagnostics"
+            }
+          ]
+        },
+        {
+          "id": "testing-tools",
+          "children": [
+            {
+              "id": "dynamometer"
+            },
+            {
+              "id": "vehicle-testing-and-evaluation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "LEARN",
+      "pages": [
+        {
+          "id": "building-vehicles",
+          "children": [
+            {
+              "id": "building-conventional-passenger-vehicles"
+            },
+            {
+              "id": "building-forced-induction-vehicles"
+            },
+            {
+              "id": "building-nonstandard-vehicles"
+            }
+          ]
+        },
+        {
+          "id": "vehicle-tuning",
+          "children": [
+            {
+              "id": "chassis-and-suspension-tuning"
+            },
+            {
+              "id": "wheel-and-tire-tuning"
+            },
+            {
+              "id": "powertrain-tuning"
+            },
+            {
+              "id": "steering-and-brake-tuning"
+            },
+            {
+              "id": "handling-balance-and-stability"
+            }
+          ]
+        },
+        {
+          "id": "driving-experiences",
+          "children": [
+            {
+              "id": "configuring-simulation-fidelity"
+            },
+            {
+              "id": "configuring-grip-racing-vehicles"
+            },
+            {
+              "id": "configuring-drift-vehicles"
+            },
+            {
+              "id": "configuring-rally-and-off-road-vehicles"
+            },
+            {
+              "id": "configuring-everyday-road-vehicles"
+            },
+            {
+              "id": "tuning-for-different-input-devices"
+            }
+          ]
+        },
+        {
+          "id": "gameplay-tutorials",
+          "children": [
+            {
+              "id": "creating-a-vehicle-selection-menu"
+            },
+            {
+              "id": "creating-a-vehicle-customization-system"
+            },
+            {
+              "id": "creating-vehicle-presentation-systems"
+            },
+            {
+              "id": "creating-multiplayer-vehicles"
+            }
+          ]
+        },
+        {
+          "id": "troubleshooting",
+          "children": [
+            {
+              "id": "installation-and-configuration-issues"
+            },
+            {
+              "id": "vehicle-control-and-operation-issues"
+            },
+            {
+              "id": "powertrain-issues"
+            },
+            {
+              "id": "suspension-and-handling-issues"
+            },
+            {
+              "id": "integration-and-presentation-issues"
+            },
+            {
+              "id": "performance-issues-and-bug-reporting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "REFERENCE",
+      "pages": [
+        {
+          "id": "technical-reference",
+          "children": [
+            {
+              "id": "mathematical-and-simulation-foundations"
+            },
+            {
+              "id": "chassis-and-suspension-mathematics"
+            },
+            {
+              "id": "wheel-and-tire-mathematics"
+            },
+            {
+              "id": "engine-and-forced-induction-mathematics"
+            },
+            {
+              "id": "drivetrain-mathematics"
+            },
+            {
+              "id": "vehicle-control-and-environmental-mathematics"
+            },
+            {
+              "id": "numerical-methods-and-model-validation"
+            }
+          ]
+        },
+        {
+          "id": "api-reference",
+          "children": [
+            {
+              "id": "blueprint-api-reference",
+              "children": [
+                {
+                  "id": "vehicle-and-chassis-api"
+                },
+                {
+                  "id": "suspension-wheel-and-tire-api"
+                },
+                {
+                  "id": "powertrain-api"
+                },
+                {
+                  "id": "vehicle-control-and-assistance-api"
+                },
+                {
+                  "id": "configuration-management-and-telemetry-api"
+                }
+              ]
+            },
+            {
+              "id": "c-plus-plus-api-reference",
+              "children": [
+                {
+                  "id": "classes-and-interfaces"
+                },
+                {
+                  "id": "structures-and-enumerations"
+                },
+                {
+                  "id": "functions-delegates-and-modules"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product-resources",
+          "children": [
+            {
+              "id": "release-notes-and-changelog"
+            },
+            {
+              "id": "compatibility-and-updating"
+            },
+            {
+              "id": "example-projects"
+            },
+            {
+              "id": "development-roadmap"
+            },
+            {
+              "id": "glossary"
+            },
+            {
+              "id": "support-and-credits"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

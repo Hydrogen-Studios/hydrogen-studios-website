@@ -46,3 +46,6 @@ next-env.d.ts
 /docs/previews/speedbreak-six-concepts.zip
 /docs/previews/speedbreak-landing/*
 !/docs/previews/speedbreak-landing/final.jpg
+
+# Generated OCTANE documentation pages.
+/public/octane-docs/generated/

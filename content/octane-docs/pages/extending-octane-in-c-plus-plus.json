@@ -1,0 +1,23 @@
+{
+  "id": "extending-octane-in-c-plus-plus",
+  "slug": "extending-octane-in-c-plus-plus",
+  "title": "Extending OCTANE in C++",
+  "description": "Documentation outline for Extending OCTANE in C++.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "extending-octane-in-c-plus-plus.md"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "configuration-resolution-and-inheritance",
+  "slug": "configuration-resolution-and-inheritance",
+  "title": "Configuration Resolution and Inheritance",
+  "description": "Documentation outline for Configuration Resolution and Inheritance.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "configuration-resolution-and-inheritance.md"
+    }
+  ]
+}

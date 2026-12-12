@@ -1,0 +1,23 @@
+{
+  "id": "electronic-stability-control-esc",
+  "slug": "electronic-stability-control-esc",
+  "title": "Electronic Stability Control (ESC)",
+  "description": "Documentation outline for Electronic Stability Control (ESC).",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "electronic-stability-control-esc.md"
+    }
+  ]
+}

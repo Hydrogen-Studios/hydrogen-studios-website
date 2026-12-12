@@ -1,0 +1,27 @@
+{
+  "id": "powertrain",
+  "slug": "powertrain",
+  "title": "Powertrain",
+  "description": "Documentation outline for Powertrain.",
+  "pageType": "category",
+  "status": "draft",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": "2026-12-12",
+  "icon": "powertrain",
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "powertrain.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

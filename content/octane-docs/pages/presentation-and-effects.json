@@ -1,0 +1,26 @@
+{
+  "id": "presentation-and-effects",
+  "slug": "presentation-and-effects",
+  "title": "Presentation and Effects",
+  "description": "Documentation outline for Presentation and Effects.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "presentation-and-effects.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

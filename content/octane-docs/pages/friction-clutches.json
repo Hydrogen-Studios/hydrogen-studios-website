@@ -1,0 +1,23 @@
+{
+  "id": "friction-clutches",
+  "slug": "friction-clutches",
+  "title": "Friction Clutches",
+  "description": "Documentation outline for Friction Clutches.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "friction-clutches.md"
+    }
+  ]
+}

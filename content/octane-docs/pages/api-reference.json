@@ -1,0 +1,26 @@
+{
+  "id": "api-reference",
+  "slug": "api-reference",
+  "title": "API Reference",
+  "description": "Documentation outline for API Reference.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "api-reference.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}

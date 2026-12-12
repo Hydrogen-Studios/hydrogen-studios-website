@@ -1,0 +1,23 @@
+{
+  "id": "chassis-and-mass-properties",
+  "slug": "chassis-and-mass-properties",
+  "title": "Chassis and Mass Properties",
+  "description": "Documentation outline for Chassis and Mass Properties.",
+  "pageType": "page",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "chassis-and-mass-properties.md"
+    }
+  ]
+}

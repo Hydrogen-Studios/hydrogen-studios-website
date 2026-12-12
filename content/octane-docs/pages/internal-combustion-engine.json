@@ -1,0 +1,26 @@
+{
+  "id": "internal-combustion-engine",
+  "slug": "internal-combustion-engine",
+  "title": "Internal Combustion Engine",
+  "description": "Documentation outline for Internal Combustion Engine.",
+  "pageType": "category",
+  "status": "planned",
+  "featureStatus": "unknown",
+  "dateCreated": null,
+  "lastModified": null,
+  "related": [],
+  "content": [
+    {
+      "type": "callout",
+      "title": "Planned documentation",
+      "text": "Content and product details are not yet confirmed."
+    },
+    {
+      "type": "markdown-file",
+      "file": "internal-combustion-engine.md"
+    },
+    {
+      "type": "children"
+    }
+  ]
+}
